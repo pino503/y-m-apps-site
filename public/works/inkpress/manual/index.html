@@ -58,7 +58,7 @@
   <h1 style="margin:0 0 8px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:clamp(34px,6vw,54px);color:#3F4042;letter-spacing:.02em;line-height:1.16;">InkPress 取扱説明書</h1>
   <p style="max-width:580px;margin:18px auto 22px;font-size:16px;line-height:2;color:#56575A;">BOOX などの E-ink（電子ペーパー）端末に最適化した、PDF・コミック・自炊書籍のための<strong style="color:#46474A;font-weight:700;">静かなビューア</strong>です。残像やちらつきを抑え、紙のように落ち着いて読めます。</p>
   <div style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;">
-    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">バージョン 1.3.7</span>
+    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">バージョン 1.3.8</span>
     <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">対応 Android 8.0 以上</span>
   </div>
 </header>
@@ -163,7 +163,7 @@
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>並べ替え・整理</h3>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>上部の<strong style="color:#46474A;font-weight:700;">並べ替えアイコン</strong>で、名前（A-Z / Z-A）・日付（新しい / 古い）・<strong style="color:#46474A;font-weight:700;">カスタム（手動）</strong>を選べます。</li>
-    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">ドラッグ＆ドロップ</strong>：本を長押ししてドラッグで並べ替え。本を別の本に重ねると<strong style="color:#46474A;font-weight:700;">フォルダが作成</strong>されます（自動でカスタム順に切替）。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">ドラッグ＆ドロップ</strong>：本を長押ししてドラッグで並べ替え。本を別の本に重ねると<strong style="color:#46474A;font-weight:700;">フォルダが作成</strong>されます（自動でカスタム順に切替）。長押しすると本に枠が出て少し浮き、「離すとメニュー・動かすと移動」と表示されます。そのまま離すとメニュー、指を動かすと移動です。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">複数選択</strong>：本を長押し →「複数選択」で、まとめて操作できます。</li>
   </ul>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>本ごとのメニュー（長押し）</h3>
@@ -173,6 +173,7 @@
     <span style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:10px;padding:8px 14px;font-size:14px;color:#5C5746;">表紙：ページ指定／トリミング</span>
     <span style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:10px;padding:8px 14px;font-size:14px;color:#5C5746;">名前変更</span>
     <span style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:10px;padding:8px 14px;font-size:14px;color:#5C5746;">情報（ファイル詳細）</span>
+    <span style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:10px;padding:8px 14px;font-size:14px;color:#5C5746;">この本の記録を残す</span>
     <span style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:10px;padding:8px 14px;font-size:14px;color:#5C5746;">履歴から削除</span>
     <span style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:10px;padding:8px 14px;font-size:14px;color:#5C5746;">削除</span>
   </div>
@@ -186,6 +187,7 @@
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>表紙サイズは<strong style="color:#46474A;font-weight:700;">小／中／大</strong>から選べます（設定 → 本棚とファイル。設定ホーム上部の「お気に入り設定」に置いておけば、そこからも変えられます）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>サムネイル下の<strong style="color:#46474A;font-weight:700;">ファイル名・拡張子の表示</strong>は個別に ON/OFF できます。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">先頭の連番を隠す</strong>（設定 → 本棚とファイル）：「001_」のような並べるための番号を、名前の表示から外します。並び順は名前順のままです。</li>
   </ul>
 </section>
 
@@ -233,7 +235,7 @@
   </div>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>拡大・表示</h3>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
-    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">ピンチ</strong>で拡大縮小（最大 4 倍）、<strong style="color:#46474A;font-weight:700;">ダブルタップ</strong>で全体表示に戻す（拡大の解除）。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">ピンチ</strong>で拡大縮小（最大 4 倍）、<strong style="color:#46474A;font-weight:700;">ダブルタップ</strong>で全体表示に戻す（拡大の解除）。ダブルタップで戻るのは指で広げて拡大しているときだけで、それ以外は左右のタップで指を離した瞬間にめくれます。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">自動トリミング（Auto Crop）</strong>：余白を検出して自動で拡大し、文字を大きく表示します（リーダーのメニューボタン）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">ズーム／位置ロック</strong>：拡大率と位置を固定し、全ページを同じ枠で読みます（自炊本の余白カットに便利）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">クイック調整</strong>：コントラスト／彩度／モノクロをその場でプレビューしながら調整できます。</li>
@@ -243,6 +245,7 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">中央タップ</strong>で上下のメニューバーを表示。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">目次（TOC）</strong>：PDF の目次タブと<strong style="color:#46474A;font-weight:700;">サムネイル一覧タブ</strong>からジャンプ。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">ページ番号ジャンプ</strong>：番号を入力して移動。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">「最初から」ボタン</strong>：下のメニューの左端にあり、1 ページ目に戻ります（狭い画面では「1」と書いた紙のアイコンになります）。</li>
   </ul>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>進捗の保存</h3>
   <p style="margin:0;font-size:15.5px;line-height:1.9;color:#56575A;">読書位置はアプリを切り替えたり画面が消えたときに自動保存され、次回は続きから開けます（「設定 → 読む → 最後に読んだ本をすぐ開く」で起動時に自動で開くこともできます）。</p>
@@ -333,6 +336,7 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">消しゴム・投げ縄</strong>：描き込みを消す、範囲選択して移動・削除（サイズ調整可）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">注釈リスト（本内）</strong>：その本のしおり・メモ・手書きを一覧表示してジャンプ。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">全注釈ビュー（横断）</strong>：ライブラリ上部の注釈アイコンから、<strong style="color:#46474A;font-weight:700;">全ての本</strong>の注釈をタブ（すべて／しおり／メモ／手書き／履歴）で横断表示。件数バッジつき。フォルダ移動などで切れたリンクは「再リンク」で復旧できます。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">読書記録</strong>：最後のページに出る「この本の記録を残す」（または本棚の長押しメニュー）から、読み始めた日・読み終えた日・★（半分刻み）・感想・好きなページ（しおりから選ぶ）を残せます。読むたびに回数が積み重なり、マイノートの「読了」タブに月ごとに並びます。案内は「設定 → 読む → 最後のページで読書記録の案内を出す」で出さないようにできます。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">エクスポート／インポート</strong>：全注釈＋履歴＋表紙を JSON で書き出し・取り込み（端末の移行用。「設定 → データのバックアップ」）。</li>
   </ul>
 </section>
@@ -463,9 +467,9 @@
       <th style="text-align:left;padding:12px 14px;background:#FFF3C9;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;border-bottom:2px solid #F0DC93;border-top-right-radius:10px;">中身</th>
     </tr></thead>
     <tbody>
-      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">本棚とファイル</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">本棚フォルダの変更・追加、本棚の表示形式（グリッド／リスト）、表紙サイズ（小／中／大）、ファイル名・拡張子の表示、ファイルごと完全に消せるようにする、隠した本を元に戻す</td></tr>
+      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">本棚とファイル</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">本棚フォルダの変更・追加、本棚の表示形式（グリッド／リスト）、表紙サイズ（小／中／大）、ファイル名・拡張子の表示、ファイルごと完全に消せるようにする、隠した本を元に戻す、先頭の連番を隠す</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">フォルダロック</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">PIN の設定・変更、指紋・顔での解除、鍵がかかり直すタイミング、PIN のリセット（→ 08章）</td></tr>
-      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">読む</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">最後に読んだ本をすぐ開く、スワイプでめくる、めくりアニメーション、音量ボタンの向きを反転、最初から見開きで開く、横向きにしたら自動で見開き、スリープ（画面消灯）ボタンを表示、タップめくりもスライド、左右タップの反応範囲（15〜45%）</td></tr>
+      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">読む</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">最後に読んだ本をすぐ開く、スワイプでめくる、めくりアニメーション、音量ボタンの向きを反転、最初から見開きで開く、横向きにしたら自動で見開き、スリープ（画面消灯）ボタンを表示、タップめくりもスライド、左右タップの反応範囲（15〜45%）、最後のページで読書記録の案内を出す</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">画面と見え方</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">アプリのテーマ（ライト／ダーク／システム）、読書画面の背景色（白／黒）、ページの描き方（高画質／速さ優先）、E-inkリフレッシュと書き直す頻度（→ 06章）</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">クラウドと同期</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">Dropbox・自宅サーバー / NAS の接続、読書位置の同期、しおり・メモ・手書きの同期、クラウドの本の開き方（→ 09章）</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">ウィジェット</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">背景の透過、背景の濃さ、文字サイズ。プレビューを見ながら調整できます（→ 10章）</td></tr>
@@ -521,7 +525,7 @@
 <footer style="text-align:center;padding:34px 20px 6px;margin-top:4px;border-top:1px solid #ECE3D0;">
   <img src="/assets/inkpress-manual/icons/coffee.svg" alt="" style="width:30px;height:30px;display:block;margin:0 auto 12px;opacity:.7;">
   <p style="margin:0 auto;max-width:520px;font-size:15px;line-height:1.9;color:#56575A;">開発を応援いただける方は、アプリ内<strong style="color:#46474A;font-weight:700;">「設定 → 使い方とサポート → Ko-fi で開発を応援する」</strong>からどうぞ。いつもありがとうございます。</p>
-  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.3.7 ・ E-ink PDF / Comic Viewer</div>
+  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.3.8 ・ E-ink PDF / Comic Viewer</div>
 </footer>
 
 </td></tr></tbody>
