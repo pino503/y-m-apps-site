@@ -16,7 +16,7 @@ const target = new URL(work ? "/#works/" + work.slug : "/", Astro.site);
           : <img class="pino" width="78" height="60" src="/assets/harbor/header-pino.png" alt="" />}
         <p class="destination">{work?.name ?? "Y.M Apps"}</p>
         <h1>移動しました</h1>
-        <p>3秒後に{work ? "新しい作品ページ" : "ぴのくんの港町"}を開きます。</p>
+        <p>3秒後に{work ? "新しい作品ページ" : "新しいトップページ"}を開きます。</p>
         <a href={target.href} data-astro-reload>今すぐ移動する <span aria-hidden="true">→</span></a>
       </div>
     </div>

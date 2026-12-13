@@ -5,8 +5,8 @@ import harbor from "../harbor/view.html?raw";
 import works from "../harbor/works.json";
 import details from "../harbor/details.json";
 
-const title = "Y.M Apps ｜ ぴのくんの港町";
-const description = "PINOが作ったアプリ、ゲーム、LINEスタンプとnote記事を紹介する港町。ぴのくんと一緒にお店を巡ったり、桟橋で釣りをしたりできます。";
+const title = "Y.M Apps";
+const description = "PINOが作ったアプリ、ゲーム、LINEスタンプを紹介しています。制作の裏話や使い方をまとめたnote記事も読めます。";
 const canonical = new URL("/", Astro.site).href;
 const shareImage = new URL("/assets/hero/poster-1120.png", Astro.site).href;
 ---
@@ -28,6 +28,7 @@ const shareImage = new URL("/assets/hero/poster-1120.png", Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
     <title>{title}</title>
     <script is:inline>
       const harborHour = new Date().getHours();
@@ -39,7 +40,7 @@ const shareImage = new URL("/assets/hero/poster-1120.png", Astro.site).href;
     <noscript>
       <section class="layout plain-index">
         <h1>Y.M Apps</h1>
-        <p>港町で遊ぶにはJavaScriptを有効にしてください。</p>
+        <p>ぴのくんと遊ぶにはJavaScriptを有効にしてください。</p>
         <ul>
           {works.map(({ name, slug }) => (
             <li><a href={["pinpon-dasher", "rune-row"].includes(slug)
