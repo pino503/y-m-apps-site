@@ -326,12 +326,13 @@ function mainStreet(g,day,t,seen){
   g.restore()
  }
 }
+function strideAt(x){return Math.floor(x/12)%2}
 function paintTown(g,w,day,t,x,offset,walking,flip,seen){
  g.save();g.translate(-offset,0);
  mainStreet(g,day,t,seen);
  portDecor(g,400,day,t,true);
  const r=pen(g);r(x-10,110,20,2,colors(day).wood2);
- const step=Math.floor(x/12)%2;
+ const step=strideAt(x);
  littlePino(g,x-13,81-(walking?step:0),walking?step+2:t%36===32?1:0,flip);
  if(!walking){
   const y=71+(t%10<4?1:0);
@@ -636,7 +637,7 @@ document.addEventListener('visibilitychange',setHarborTime);
 const crossed=$('#sound-mark').getAttribute('d');
 // Short, locally embedded ElevenLabs cues. Never contact a service during playback.
 
-const levels={cursor:.14,confirm:.14,back:.17,cat:.165,paper:.28,stamp:.235,splash:.21,bite:.16,door:.19,reward:.205};
+const levels={cursor:.14,confirm:.14,back:.17,cat:.165,paper:.28,stamp:.235,paw:.095,splash:.21,bite:.16,door:.19,reward:.205};
 const cueBuffers=new Map(),liveCues=new Set();
 let generation=0,previousCue='',lastCueAt=-100;
 function muteCues(){
@@ -661,14 +662,28 @@ async function playFX(name,rate=1){
  const at=performance.now(),token=generation;
  if(previousCue===name&&at-lastCueAt<65)return;
  previousCue=name;lastCueAt=at;
- const buffer=await soundBuffer(name);
+ const footstep=name==='paw';
+ const buffer=await soundBuffer(footstep?'stamp':name);
  if(!buffer||generation!==token||!cueAllowed()||performance.now()-at>500)return;
+ if(footstep&&(performance.now()-at>60||pass.open||dlg.open||town.hidden||!pier.hidden||motion.matches))return;
  for(const other of liveCues)if(other.cue===name||liveCues.size>=4){other.stop();liveCues.delete(other)}
  const src=audio.createBufferSource(),gain=audio.createGain();
  src.buffer=buffer;src.cue=name;src.playbackRate.value=rate;
- gain.gain.value=levels[name];src.connect(gain).connect(audio.destination);
- src.onended=()=>{liveCues.delete(src);src.disconnect();gain.disconnect()};
- liveCues.add(src);src.start()
+ gain.gain.value=levels[name];
+ gain.connect(audio.destination);
+ let filter;
+ if(footstep){
+  // A soft, short tap from the existing ElevenLabs stamp, without its sharp tail.
+  filter=audio.createBiquadFilter();
+  filter.type='lowpass';filter.frequency.value=1150;filter.Q.value=.35;
+  src.connect(filter).connect(gain);
+  gain.gain.setValueAtTime(levels.paw,audio.currentTime+.035);
+  gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.092);
+ }else src.connect(gain);
+ src.onended=()=>{liveCues.delete(src);src.disconnect();filter?.disconnect();gain.disconnect()};
+ liveCues.add(src);
+ if(footstep){src.start(0,.013);src.stop(audio.currentTime+.095)}
+ else src.start()
 }
 $('#film-player').addEventListener('play',muteCues);
 window.addEventListener('pagehide',muteCues);
@@ -717,7 +732,7 @@ function award(i){
  const el=i===3?$('#book-status'):$('.serial');
  if(!motion.matches)el.animate([{transform:'scale(1)'},{transform:'scale(1.12) rotate(-4deg)'},{transform:'scale(1)'}],{duration:500,delay:150});
 }
-let lastWalkTime=0,walkFrame=0;
+let lastWalkTime=0,walkFrame=0,lastTap=-Infinity,alternatePaw=false;
 function walkAgain(){walkFrame=0;if(!town.hidden&&!dlg.open&&!pass.open)paint()}
 function paint(){
  const day=dayNow(),compact=matchMedia('(max-width:760px)').matches,w=compact?182:256;
@@ -742,7 +757,15 @@ function paint(){
    const distance=Math.abs(target-px);
    const speed=distance>112?345:205;
    const advance=Math.min(distance,Math.floor(speed*elapsed/1000));
-   if(advance){px+=advance*dir;lastWalkTime=now}
+   if(advance){
+    const wasRaised=strideAt(px);
+    px+=advance*dir;lastWalkTime=now;
+    // Sound only on a visible landing, skipping alternate strides during a sprint.
+    if(wasRaised&&!strideAt(px)&&now-lastTap>=105&&cueAllowed()&&!pass.open&&!dlg.open){
+     alternatePaw=!alternatePaw;lastTap=now;
+     playFX('paw',alternatePaw?.77:.84);
+    }
+   }
   }
   const walking=px!==target;
   if(walking&&!walkFrame)walkFrame=requestAnimationFrame(walkAgain);
@@ -783,7 +806,7 @@ function showTown(i=0,instant=false){
  }
  lastWalkTime=0;
  town.hidden=false;$('.title').hidden=picker.hidden=true;place=go;
- setKeys();playFX('door',.96+place*.04)
+ setKeys()
 }
 function toTitle(){
  $('.title').hidden=false;town.hidden=picker.hidden=true;place=0;setKeys();playFX('back')
@@ -2146,7 +2169,7 @@ function enterPier(){
  if(dlg.open){history.replaceState(null,'','#top');readRoute()}
  if(!picker.hidden)showTown(place,true);
  pier.hidden=false;
- setPierPhase('idle');playFX('door');
+ setPierPhase('idle');
  const glass=$('.case').getBoundingClientRect();
  if(glass.top<0||glass.bottom>innerHeight)$('.case').scrollIntoView({block:'center',behavior:'instant'});
  $('#cast').focus({preventScroll:true})

@@ -1,0 +1,149 @@
+/* Light from the upper left. Thickness scales with the controls, not the viewport height. */
+.case {
+  --u: clamp(.74px, .084vw, 1.32px);
+  --lip: #eefef2;
+  --under: #538b82;
+  --seam: #406967;
+  --side: #79a99e;
+  --well: #76aba3;
+  --ledge: #4e7c76;
+  --pad-side: #112532;
+  --pad-rim: #4d6673;
+  --print: #c2d6d8;
+  --shadow-tint: #050c17ab;
+  border-color:var(--rim);
+  background:
+    radial-gradient(ellipse 75% 115% at 4% -20%, #ffffff21, transparent 72%),
+    linear-gradient(154deg,var(--shell-hi),var(--shell) 55%,var(--shell-lo));
+  box-shadow:
+    inset 0 calc(2 * var(--u)) 0 var(--lip),
+    inset calc(2 * var(--u)) calc(5 * var(--u)) calc(2 * var(--u)) var(--glint),
+    inset calc(6 * var(--u)) calc(10 * var(--u)) calc(14 * var(--u)) #fff8db1c,
+    inset calc(-2 * var(--u)) calc(-5 * var(--u)) 0 var(--ridge),
+    inset calc(-5 * var(--u)) calc(-10 * var(--u)) calc(8 * var(--u)) #07283036,
+    0 calc(3 * var(--u)) 0 var(--seam),
+    0 calc(9 * var(--u)) 0 var(--side),
+    0 calc(12 * var(--u)) 0 var(--under),
+    0 calc(13 * var(--u)) 0 1px var(--rim),
+    0 calc(15 * var(--u)) calc(5 * var(--u)) -1px #07152359,
+    calc(4 * var(--u)) calc(24 * var(--u)) calc(27 * var(--u)) calc(-10 * var(--u)) var(--shadow-tint);
+}
+[data-paper] .case {
+  --lip: #83a797;
+  --under: #0a252c;
+  --side: #184346;
+  --seam: #061f26;
+  --well: #12383a;
+  --ledge: #061d24;
+  --pad-side: #a39b7d;
+  --pad-rim: #fffef2;
+  --print: #787961;
+  --shadow-tint: #3e392954;
+}
+@media (max-width:760px) {
+  .case {--u: clamp(.68px,.202vw,1.15px)}
+}
+
+/* A rounded raised rim and a shallow recess for the glass. */
+.case .screen {
+  border-color:#0c1e24;
+  background:linear-gradient(140deg,#344a4e 0%,#21353c 40%,#12232c 84%);
+  box-shadow:
+    0 calc(-2 * var(--u)) calc(2 * var(--u)) #14233399,
+    0 calc(2 * var(--u)) calc(1.5 * var(--u)) var(--glint),
+    inset 0 1px 0 #ffffff44,
+    inset 0 calc(3 * var(--u)) calc(4 * var(--u)) #9db3ad30,
+    inset 0 calc(-3 * var(--u)) calc(3 * var(--u)) #030c1b75;
+}
+.case .glass {
+  box-shadow:0 calc(-2 * var(--u)) calc(2 * var(--u)) #020c15cc,0 calc(2 * var(--u)) 1px #b3c8ce50;
+}
+.case .glass::after {
+  box-shadow:inset 0 0 0 calc(1.5 * var(--u)) #071723cc,inset 0 calc(4 * var(--u)) calc(7 * var(--u)) #02142570;
+  background:linear-gradient(125deg,#ffffff0c,transparent 34%);
+}
+.case .power::before {
+  border-color:#743b34;
+  background:radial-gradient(circle at 34% 27%,#fff4bc 4%,#ffad73 19%,#ff5544 48%,#e22c1f 79%);
+  box-shadow:0 1px 1px var(--glint),0 -1px 2px #111a2c88,0 0 calc(8 * var(--u)) #ff5c34ba;
+}
+.case .speaker i {
+  background:linear-gradient(90deg,#0a202a,#152c32);
+  box-shadow:inset 1px 2px 2px #021320c2,0 1px 1px var(--glint);
+}
+
+/* Controls sit inside moulded wells. */
+.case .pad, .case .keyset {
+  background:linear-gradient(156deg,var(--well),var(--pit) 78%);
+  box-shadow:
+    inset 0 1px 1px var(--ledge),
+    inset calc(1.5 * var(--u)) calc(4 * var(--u)) calc(6 * var(--u)) #021c2b56,
+    0 calc(2 * var(--u)) calc(1.5 * var(--u)) var(--glint);
+}
+.case .keyset {background:linear-gradient(185deg,var(--well),var(--pit))}
+.case .cross {
+  --rise: calc(5 * var(--u));
+  filter:drop-shadow(0 var(--rise) 0 var(--pad-side)) drop-shadow(0 2px 0 #091722) drop-shadow(1px 2px 2px #00162391);
+  transform:translateY(calc(-2 * var(--u))) perspective(420px);
+  transition:transform 80ms ease-out, filter 80ms ease-out;
+}
+.case .cross button, .case .hub {
+  border-color:#0d2530;
+  background-color:var(--key);
+  background-image:linear-gradient(150deg,var(--keyhi),var(--key) 50%,color-mix(in srgb,var(--key),#071e25 12%));
+  background-origin:border-box;
+  background-size:300% 300%;
+  box-shadow:none;
+}
+.case #up {background-position:50% 0;box-shadow:inset 0 calc(3 * var(--u)) var(--pad-rim)}
+.case #left {background-position:0 50%;box-shadow:inset 0 calc(3 * var(--u)) var(--pad-rim)}
+.case #right {background-position:100% 50%;box-shadow:inset 0 calc(3 * var(--u)) var(--pad-rim)}
+.case #down {background-position:50% 100%}
+.case .hub {background-position:50% 50%}
+.case .cross button::after {border-bottom-color:var(--print)}
+.case .cross:has(button:active,button.hit) {
+  --rise:calc(2 * var(--u));
+  transform:translateY(var(--u)) perspective(420px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+}
+.case .cross:has(#up:is(:active,.hit)) {--pitch:4deg}
+.case .cross:has(#down:is(:active,.hit)) {--pitch:-4deg}
+.case .cross:has(#left:is(:active,.hit)) {--yaw:-4deg}
+.case .cross:has(#right:is(:active,.hit)) {--yaw:4deg}
+.case .cross button:is(:active,.hit)::after {border-bottom-color:white}
+[data-paper] .case .cross button:is(:active,.hit)::after {border-bottom-color:#384333}
+
+/* Unrotate the button face inside its angled socket, keeping the shadows vertical. */
+.case .key, .case #b {
+  color:#fff8ea;
+  text-shadow:0 .14cqw #b53e3a;
+  --cap-hi:#ff9a80;
+  --cap:#ff6959;
+  --cap-lo:#ec5042;
+  --barrel:#b43b31;
+  --outline:#461e23;
+  --press:0px;
+  --lift:calc(5 * var(--u) - var(--press));
+  background:radial-gradient(ellipse 88% 78% at 36% 20%,var(--cap-hi),var(--cap) 62%,var(--cap-lo));
+  border-color:var(--outline);
+  box-shadow:
+    inset 0 calc(2 * var(--u)) calc(1 * var(--u)) #fff9e287,
+    inset 0 calc(-2 * var(--u)) calc(3 * var(--u)) #66112222,
+    0 var(--lift) 0 -1px var(--barrel),
+    0 calc(var(--lift) + 1px) 0 var(--outline),
+    1px calc(var(--lift) + 3px) calc(4 * var(--u)) #08152988;
+  translate:none;
+  transform:rotate(29deg) translateY(calc(var(--press) - 3 * var(--u)));
+  transition:transform 78ms ease-out,box-shadow 78ms ease-out,filter 78ms;
+}
+.case #b {--cap-hi:#64929a;--cap:#386a75;--cap-lo:#305665;--barrel:#173b4e;--outline:#0c2330;text-shadow:0 .14cqw #204459}
+[data-paper] .case #b {--cap-hi:#ffde85;--cap:#ffc550;--cap-lo:#eaa037;--barrel:#ac5b25;--outline:#4b321c;color:#41311a;text-shadow:0 .14cqw #fff2ac}
+.case .key:is(:active,.hit),.case #b:is(:active,.hit) {--press:calc(4 * var(--u));filter:brightness(.97)}
+.case .aux button::before {
+  border-color:#203742;
+  --lift:calc(3 * var(--u));
+  background:linear-gradient(#698f91,#3f686f);
+  box-shadow:inset 0 1px #ffffff7d,0 var(--lift) 0 #112d36,0 calc(var(--lift) + 2px) 3px #00101f80;
+  transition:translate 75ms,box-shadow 75ms;
+}
+[data-paper] .case .aux button::before {background:linear-gradient(#dcdcc3,#a9af93)}
+.case .aux button:is(:active,.hit)::before {--lift:1px;translate:0 calc(3 * var(--u) - 1px)}
