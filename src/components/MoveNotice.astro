@@ -1,0 +1,98 @@
+---
+import works from "../harbor/works.json";
+
+// Leave manuals, guides, translations and other subpages on their original URLs.
+const path = Astro.url.pathname;
+const slug = path.match(/^\/works\/([^/]+)\/?$/)?.[1];
+const work = works.find(item => item.slug === slug);
+const target = new URL(work ? "/#works/" + work.slug : "/", Astro.site);
+---
+{(path === "/" || work) && (
+  <template id="harbor-move-template" data-work={work?.slug}>
+    <div id="harbor-move" lang="ja">
+      <div class="ticket">
+        {work
+          ? <img width="72" height="72" src={work.icon} alt="" />
+          : <img class="pino" width="78" height="60" src="/assets/harbor/header-pino.png" alt="" />}
+        <p class="destination">{work?.name ?? "Y.M Apps"}</p>
+        <h1>移動しました</h1>
+        <p>3秒後に{work ? "新しい作品ページ" : "ぴのくんの港町"}を開きます。</p>
+        <a href={target.href} data-astro-reload>今すぐ移動する <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </template>
+)}
+<script is:inline data-astro-rerun>
+  (() => {
+    const template = document.getElementById("harbor-move-template");
+    if (!template || document.getElementById("harbor-move")) return;
+    const isWork = !!template.dataset.work;
+    if (!isWork && location.hostname !== "y-m-apps-site.pages.dev") return;
+    // Some sections (videos, game instructions, FAQ) are still linked from the new site.
+    if (isWork && location.hash && location.hash !== "#top") return;
+
+    const notice = template.content.firstElementChild.cloneNode(true);
+    const link = notice.querySelector("a");
+    link.search = location.search;
+    if (!isWork) link.hash = location.hash;
+    document.body.prepend(notice);
+
+    const timer = window.setTimeout(() => {
+      if (notice.isConnected) location.replace(link.href);
+    }, 3000);
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      clearTimeout(timer);
+      location.replace(link.href);
+    });
+  })();
+</script>
+<style is:global>
+  @font-face {
+    font-family: HarborMove;
+    src: url(/assets/harbor/dotgothic16.woff2) format("woff2");
+    font-display: swap;
+  }
+  body:has(> #harbor-move) > :not(#harbor-move) { display: none !important; }
+  #harbor-move {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    overflow: auto;
+    display: flex;
+    padding: 22px;
+    background: radial-gradient(#285161 1px, transparent 1.3px) 0 0 / 16px 16px, #112536;
+    font: 500 15px/1.65 system-ui, sans-serif;
+    text-align: center;
+    color: #fff7df;
+  }
+  #harbor-move .ticket {
+    width: min(100%, 400px);
+    margin: auto;
+    padding: 32px 14px 36px;
+    border: 2px solid #6fd7c4;
+    border-radius: 18px;
+    box-shadow: 0 6px #071826, inset 0 0 0 6px #172e40;
+    background: #1b394c;
+  }
+  #harbor-move img { display: block; margin: auto; border-radius: 16px; object-fit: cover; }
+  #harbor-move img.pino { image-rendering: pixelated; border-radius: 0; }
+  #harbor-move p { color: #e3f2ff; margin: 0; font-size: 14px; }
+  #harbor-move .destination { margin-top: 12px; color: #8df2db; font-size: 17px; font-weight: 700; }
+  #harbor-move h1 { margin: 6px 0 12px; font: 700 clamp(26px, 7vw, 36px)/1.4 HarborMove, monospace; color: inherit; }
+  #harbor-move a {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 10px 24px;
+    background: #ffdb87;
+    color: #122a39;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 4px #b8793b;
+  }
+  #harbor-move a:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+  #harbor-move a:active { transform: translateY(3px); box-shadow: 0 1px #b8793b; }
+</style>

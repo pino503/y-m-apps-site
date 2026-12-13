@@ -19,7 +19,7 @@
 
   const updateVisits = createVisitorCounter({
     hostname: location.hostname,
-    getElement: () => document.getElementById('visit-count'),
+    getElement: () => document.getElementById('harbor-move') ? null : document.getElementById('visit-count'),
     request: (url: string) => fetch(url, { signal: AbortSignal.timeout(8000) }),
   });
   document.addEventListener('astro:page-load', updateVisits);

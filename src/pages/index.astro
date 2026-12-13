@@ -1,4 +1,5 @@
 ---
+import MoveNotice from "../components/MoveNotice.astro";
 import "../harbor/home.css";
 import harbor from "../harbor/view.html?raw";
 import works from "../harbor/works.json";
@@ -34,6 +35,7 @@ const shareImage = new URL("/assets/hero/poster-1120.png", Astro.site).href;
     </script>
   </head>
   <body id="top">
+    <MoveNotice />
     <noscript>
       <section class="layout plain-index">
         <h1>Y.M Apps</h1>
@@ -49,14 +51,16 @@ const shareImage = new URL("/assets/hero/poster-1120.png", Astro.site).href;
     </noscript>
     <Fragment set:html={harbor} />
     <script>
-      import "../harbor/home.js";
       import { createVisitorCounter } from "../scripts/visits-client.js";
 
-      createVisitorCounter({
-        hostname: location.hostname,
-        getElement: () => document.getElementById("visit-count"),
-        request: (url: string) => fetch(url, { signal: AbortSignal.timeout(8000) }),
-      })();
+      if (!document.getElementById("harbor-move")) {
+        import("../harbor/home.js");
+        createVisitorCounter({
+          hostname: location.hostname,
+          getElement: () => document.getElementById("visit-count"),
+          request: (url: string) => fetch(url, { signal: AbortSignal.timeout(8000) }),
+        })();
+      }
     </script>
   </body>
 </html>

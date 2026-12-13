@@ -3132,7 +3132,7 @@ function renderWork(n){
   link.textContent=label;link.insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>');
   dest.append(link);
  });
- if(!d.links.length){const paused=document.createElement('strong');paused.textContent=a.slug==='gtdmemo'?'ストア未公開':'配布休止中';dest.append(paused)}
+ if(d.status){const paused=document.createElement('strong');paused.textContent=d.status;dest.append(paused)}
  $('.guide .guide-head span').textContent=['','できること','遊び方','こんなときに'][a.cat];
  const guide=$('#guide-content');
  guide.replaceChildren();

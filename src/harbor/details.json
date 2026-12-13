@@ -25,6 +25,10 @@
       [
         "取扱説明書を読む",
         "https://ymapps.app/works/inkpress/manual/"
+      ],
+      [
+        "English",
+        "https://ymapps.app/works/inkpress/en"
       ]
     ],
     "shots": [
@@ -702,7 +706,8 @@
         626,
         1536
       ]
-    ]
+    ],
+    "status": "ストア未公開"
   },
   "kirokunavi": {
     "platform": "Android",
@@ -722,7 +727,12 @@
         "一日分の記録から、日報に使える文章を作成できます。"
       ]
     ],
-    "links": [],
+    "links": [
+      [
+        "お問い合わせ",
+        "https://ymapps.app/contact?from=kirokunavi"
+      ]
+    ],
     "shots": [
       [
         "/assets/harbor/real/kirokunavi-demo-phrases.webp",
@@ -735,7 +745,8 @@
         780,
         1688
       ]
-    ]
+    ],
+    "status": "配布休止中"
   },
   "pinpon-dasher": {
     "kind": "3Dアクション",
