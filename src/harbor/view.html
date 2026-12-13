@@ -1,0 +1,290 @@
+<header><a class="logo" href="#top" aria-label="Y.M Apps"><canvas id="head" width="26" height="20"></canvas><canvas id="mark"></canvas></a>
+<div class="actions"><nav id="nav" aria-label="メニュー"><a href="#works">作品一覧</a><a href="#apps">アプリ</a><a href="#games">ゲーム</a><a href="#stickers">スタンプ</a><a href="#writings">note記事</a><a href="#about">PINOについて</a><a href="#postbox">お問い合わせ</a></nav>
+<div class="controls"><div class="timebox"><button id="tone" class="round" aria-label="朝に切り替える"><svg aria-hidden="true" class="icon sun-glyph" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M1 12h2m18 0h2M12 1v2m0 18v2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><svg aria-hidden="true" class="icon moon-glyph" viewBox="0 0 24 24"><path d="M20.9 14A9.4 9.4 0 0 1 10 3.1 9.22 9.22 0 1 0 20.9 14Z M17 2v5m-2.5-2.5h5M21 8v2m-1-1h2"/></svg></button><button id="auto-tone" type="button" title="端末の時刻に合わせる（6時から18時は朝の景色）" aria-label="時刻に合わせて自動で切り替える" aria-pressed="true">自動</button></div><button class="sound" aria-label="効果音" title="効果音の切り替え" aria-pressed="false"><svg viewBox="0 0 21 18" width="21" height="18" fill="currentColor" aria-hidden="true"><path d="M1 6h4V4h2V2h3v14H7v-2H5v-2H1z"/><path id="sound-mark" d="M13 6h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/></svg><span>OFF</span></button></div>
+<button class="round menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+<main>
+<section class="case" aria-label="作品を選べるゲーム機">
+<div class="grip"><span class="power">POWER</span><div class="pad"><div class="cross">
+<button id="up" aria-label="前のジャンル" title="前のジャンル"></button><button id="left" aria-label="前の作品"></button><span class="hub"></span><button id="right" aria-label="次の作品"></button><button id="down" aria-label="次のジャンル" title="次のジャンル"></button></div></div>
+<div class="aux"><button id="select" aria-label="おまかせで作品を選ぶ" title="おまかせ">SELECT</button><button id="startkey" aria-label="港町へ、または決定">START</button></div></div>
+<div class="screen">
+<div class="glass" aria-label="左右でお店や作品を選びます。Aで決定、Bで戻ります。SELECTはおまかせ。">
+<canvas id="harbor" height="124" aria-hidden="true"></canvas>
+<div id="pier" hidden aria-label="ぴのくんの釣り桟橋" role="group">
+ <canvas id="pier-art" height="124" width="256" aria-hidden="true"></canvas>
+ <div class="pier-menu">
+  <button id="pier-prev" aria-label="港の本屋さんへ"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button id="cast"><b>A</b><span aria-live="polite">ちょっと釣りしていく？</span></button>
+  <button id="pier-next" aria-label="アプリ工房へ"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <div id="catch-card" hidden role="status">
+  <canvas width="32" height="22" aria-hidden="true"></canvas>
+  <div><small></small><strong></strong><span></span></div>
+ </div>
+ <div class="pier-bottom"><button id="pier-exit">B　戻る</button><button id="pier-album" aria-haspopup="dialog">図鑑を開く</button></div>
+</div>
+
+<button id="letter" hidden aria-label="届いた絵はがきを開く" title="絵はがきを開く"></button><a class="shop" id="bookshop" href="#writings" aria-label="港の本屋さんでnote記事を読む"><span>港の本屋さん</span></a>
+<button class="shop" id="gameshop" aria-label="ゲーム屋でゲームを選ぶ"><span>ゲーム屋</span></button>
+<div class="title"><h1 aria-label="Y.M Apps"><canvas id="word"></canvas></h1>
+<p class="tagline">静かな道具と、小さな遊びを。</p>
+<button id="start" aria-label="START 港町を歩く"><canvas></canvas></button></div>
+<div id="selection" hidden>
+<button id="pick-back" aria-label="港町へ戻る">‹ 港町</button><span id="count"></span>
+<div class="pick"><button class="step" id="prev" aria-label="戻る"><svg viewBox="0 0 6 10"><path d="M6 0H4v2H2v2H0v2h2v2h2v2h2z" fill="currentColor"/></svg></button>
+<button id="chosen" aria-label="選んだ作品を開く"></button>
+<button class="step" id="next" aria-label="進む"><svg viewBox="0 0 6 10"><path d="M0 0H2v2H4v2H6v2H4v2H2v2H0z" fill="currentColor"/></svg></button></div>
+<h2 id="game-title" aria-live="polite"></h2>
+<div class="help"><span><b>◀ ▶</b> 選ぶ</span><span><b>A</b> 決定</span><span><b>B</b> 戻る</span></div>
+</div>
+<div id="town" hidden>
+ <div class="street"><canvas id="street-art" height="124" aria-hidden="true"></canvas>
+  <button class="store-front" data-shop="0" aria-label="アプリ工房に入る。アプリ" style="left:0%"><span class="store-name">アプリ工房</span></button>
+  <button class="store-front" data-shop="1" aria-label="ゲーム屋に入る。ゲーム" style="left:25%"><span class="store-name">ゲーム屋</span></button>
+  <button class="store-front" data-shop="2" aria-label="スタンプ郵便局に入る。スタンプ" style="left:50%"><span class="store-name">スタンプ郵便局</span></button>
+  <button class="store-front" data-shop="3" aria-label="港の本屋さんに入る。note記事" style="left:75%"><span class="store-name">港の本屋さん</span></button>
+
+ </div>
+ <div class="shop-controls">
+  <button id="go-left" aria-label="左の店に移動"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button id="enter-shop" aria-live="polite"><b>A</b><span></span></button>
+  <button id="go-right" aria-label="右の店に移動"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <div class="town-map" role="group" aria-label="移動先"><button aria-label="アプリ工房へ歩く。アプリ" title="アプリ工房（アプリ）" data-walk="0"><i></i></button><button aria-label="ゲーム屋へ歩く。ゲーム" title="ゲーム屋（ゲーム）" data-walk="1"><i></i></button><button aria-label="スタンプ郵便局へ歩く。スタンプ" title="スタンプ郵便局（スタンプ）" data-walk="2"><i></i></button><button aria-label="港の本屋さんへ歩く。note記事" title="港の本屋さん（note記事）" data-walk="3"><i></i></button><button id="map-fish" aria-label="釣り桟橋へ" title="釣り桟橋"><canvas width="32" height="22"></canvas></button></div>
+</div>
+<button class="cat" title="ぴのくん" aria-label="ぴのくんをジャンプさせる"><canvas width="26" height="30" id="pino"></canvas></button>
+</div>
+</div>
+<div class="grip"><div class="keyset"><button class="key" id="b" aria-label="B 戻る">B</button><button class="key" id="a" aria-label="A 決定">A</button></div>
+<div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+
+<div class="travel-row layout">
+ <button id="walk" class="flex"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill="#489692" d="M0 14h20v2H0zm2-2h16v2H2"/><path fill="#223e48" d="M5 14v-3h1V8H5V7h1V4H5V3h2V2h2V1h2v1h2v1h2v1h-1v3h1v1h-1v3h1v3z"/><path fill="#f5634e" d="M6 3h8v1H6zm1 5h6v2H7zm-1 4h8v2H6z"/><path fill="#fff9dc" d="M7 10h6v2H7z"/><path fill="#ffbd38" d="M8 5h4v2H8zM2 5h3v1H2zm13 0h3v1h-3z"/></svg><span>ぴのくんの港町</span></button>
+ <button id="fish" class="flex"><canvas width="32" height="22" aria-hidden="true"></canvas><span>釣りに行く</span></button>
+
+<span id="how-to">4軒を巡ると、絵はがきが届きます。</span>
+ <button id="passport" class="flex" aria-haspopup="dialog"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg><span>旅の手帳</span><b>0/4</b></button>
+</div>
+<section id="works" class="works layout">
+<div class="pages">
+<h2 class="label"><svg aria-hidden="true" viewBox="0 0 14 14" shape-rendering="crispEdges"><path fill="#d95549" d="M1 2h2V1h3v1h2V1h3v1h2v5h-1v1h-1v1h-1v1H9v1H8v1H6v-1H5v-1H4V9H3V8H2V7H1Z"/><path fill="#ffdb9d" d="M3 3h2v1H4v1H3Z"/></svg><span id="aisle">港の商店街</span> <span id="shown" aria-live="polite" aria-atomic="true"></span></h2>
+<div class="filters" role="group" aria-label="作品の種類">
+<button aria-pressed="true" data-filter="0"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M3 3h6.8v6.8H3zM14 3h6.8v6.8H14zM3 14h6.8v6.8H3zM14 14h6.8v6.8H14z"/></svg>すべて</button><button aria-pressed="false" data-filter="1"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3zm2.5 16.3h3"/></svg>アプリ</button><button aria-pressed="false" data-filter="2"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M8 5.5h8q4 0 5 5l1.1 5.1c.8 4.3-2.5 5.3-4.5 2.8l-2.8-3.2H9.2l-2.8 3.2c-2 2.5-5.3 1.5-4.5-2.8L3 10.5q1-5 5-5ZM6 10.7h4M8 8.7v4M14.7 11.7h.1M17.2 9.5h.1"/></svg>ゲーム</button><button aria-pressed="false" data-filter="3"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M21.4 12c0-5.4-4.2-9.6-9.4-9.6a9.6 9.6 0 0 0 0 19.2q2.1 0 4-1.1l4.6-4.6q.8-1.5.8-3.9zM14.9 20.8V18q0-3 3.1-3h3M8.4 9h.1M15.3 9h.1M9.5 12q2.5 2.4 5 0"/></svg>スタンプ</button>
+</div>
+</div><div class="gallery"></div>
+
+</section>
+<section id="writings" class="layout">
+<div class="trip-links">
+ <button class="flex" id="return-town"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>港町へ戻る</button>
+ <button class="trip-status flex" id="book-status" aria-haspopup="dialog"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg><span></span></button>
+</div>
+
+<div class="book-heading">
+<h2 class="label"><svg aria-hidden="true" viewBox="0 0 18 16" shape-rendering="crispEdges"><path fill="#a94a41" d="M0 3h18v11h-7v1H7v-1H0Z"/><path fill="#ffce6d" d="M1 1h6v1h4V1h6v11h-6v1H7v-1H1Z"/><path fill="#915332" d="M8 2h2v11H8zM3 4h3v1H3zm9 0h3v1h-3zM3 7h3v1H3zm9 0h3v1h-3z"/></svg>港の本屋さん</h2>
+<a class="notelink flex" href="https://note.com/y_m656" target="_blank" rel="noopener">PINOのnote <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+<div class="shopfront">
+<div class="shelf-side">
+<div class="shop-art">
+<canvas id="library" width="160" height="60" aria-hidden="true"></canvas><button id="shopkeeper" aria-label="ぴのくんに記事を選んでもらう" title="ぴのくんにおまかせ"><canvas id="keeper" width="26" height="30"></canvas></button>
+</div>
+<div class="rack" aria-label="note記事の背表紙" role="group"></div>
+<div class="shelf-base"><button id="prev-note" aria-label="前の記事"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b id="page-no"></b><button id="next-note" aria-label="次の記事"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+<div class="paper">
+<div class="note-info" aria-live="polite" aria-atomic="true">
+<div class="note-meta"><span id="note-genre"></span><time id="note-date"></time></div>
+<h3 id="note-title"></h3><p id="note-description"></p>
+</div>
+<button id="note-pin" aria-label="しおりを挟む" title="しおりを挟む" aria-pressed="false"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/></svg></button>
+<div class="note-actions"><a id="read-note" class="cta" target="_blank" rel="noopener">noteで読む <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="flex" id="random-note"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 7h.5m9 0h.5M7 17h.5m9 0h.5M11.8 12h.4"/></svg>ぴのくんにおまかせ</button></div>
+</div>
+</div>
+<div id="saved-notes" hidden><span><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/></svg>しおり</span><div></div></div>
+<details id="note-all"><summary><span class="flex"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg>note記事一覧<span id="total-notes"></span></span><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary><div class="all-list"></div></details>
+</section>
+<div class="layout below" id="harbor-end">
+ <section id="about" aria-labelledby="studio-title">
+  <h2 id="studio-title"><svg aria-hidden="true" viewBox="0 0 22 20" shape-rendering="crispEdges"><path fill="#e99b59" d="M4 0h14v1h2v13h-2v1h-5v2h5v2H4v-2h5v-2H3v-1H2V1h2z"/><path fill="#ffe6a3" d="M4 0h14v1h1v12H2V1h2z"/><path fill="#194452" d="M4 2h13v9H4z"/><path fill="#a6e5ba" d="M5 4h2v1h1v1h1v1H8v1H7v1H5V8h1V7h1V6H6V5H5zm5 4h5v1h-5z"/></svg>PINOの仕事部屋<small>PINOについて</small></h2>
+  <div class="studio-game coast-frame">
+   <div class="studio-layer">
+    <canvas id="studio-view" width="180" height="94" role="img" aria-label="海が見える机で、ぴのくんがパソコンに向かっています"></canvas>
+    <button class="spot" data-toy="pc" aria-label="パソコンの画面をのぞく" aria-pressed="false"></button>
+    <button class="spot" data-toy="pino" aria-label="ぴのくんをなでる" aria-pressed="false"></button>
+    <button class="spot" data-toy="game" aria-label="ゲーム機で遊ぶ" aria-pressed="false"></button>
+    <button class="spot" data-toy="coffee" aria-label="コーヒーでひと休み" aria-pressed="false"></button>
+    <button id="studio-time" aria-label="ランプで朝と夜を切り替える"></button>
+   </div>
+  </div>
+  <div class="studio-bio">
+   <p class="who">PINOです。福祉の現場で働きながら、AIを相棒にアプリやゲーム、<span>LINEスタンプ</span>を作っています。</p>
+   <p class="who">きっかけはいつも「自分がほしい」です。<br>同じものを探していた人に<span>使ってもらえたらうれしいです。</span></p>
+   <div class="social"><a target="_blank" rel="noopener" class="flex moretext" href="https://x.com/Pinopino503">X<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a target="_blank" rel="noopener" class="flex moretext" href="https://note.com/y_m656">note<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a target="_blank" rel="noopener" class="flex moretext" href="https://pinopino503.itch.io/">itch.io<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a target="_blank" rel="noopener" class="flex moretext" href="https://store.line.me/stickershop/author/1039160/ja">LINE STORE<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+ </section>
+ <section id="postbox" aria-labelledby="postbox-title">
+  <span id="contact" aria-hidden="true"></span>
+  <h2 id="postbox-title"><svg aria-hidden="true" viewBox="0 0 20 19" shape-rendering="crispEdges"><path fill="#bd3d38" d="M2 2h16v1h2v13h-2v1H2v-1H0V3h2z"/><path fill="#ffedbe" d="M1 4h18v11H1z"/><path fill="#e75d46" d="M1 4h2v1h2v1h2v1h2v1h2V7h2V6h2V5h2V4h2v2h-2v1h-2v1h-2v1h-2v2H9V9H7V8H5V7H3V6H1z"/></svg>港のポスト<small>お問い合わせ</small></h2>
+  <button id="seabird" class="coast-frame" aria-label="カモメの配達を見る" aria-busy="false">
+   <canvas id="post-view" width="180" height="76" aria-hidden="true"></canvas>
+  </button>
+  <form id="contact-form" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSe68WZMRc79v9TfTqvTdm9RLC1DjTcQEBrnVbYEaYjTOMNV-g/formResponse" accept-charset="UTF-8" target="_blank" rel="noopener noreferrer" aria-labelledby="postbox-title" novalidate>
+   <div id="cf-compose">
+    <div class="cf-split">
+     <label>お名前 <small>任意</small><input type="text" autocomplete="name" id="cf-name" name="entry.1951498699"></label>
+     <label>お問い合わせの種類<select id="cf-type" name="entry.2040029710">
+      <option value="">選択なし</option><option>不具合報告</option><option>感想</option><option>改善アイデア</option><option>制作のご相談</option><option>その他</option>
+     </select></label>
+    </div>
+    <label>メールアドレス <small>返信をご希望の方のみ</small><input type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" id="cf-email" name="entry.1884459089" aria-describedby="cf-email-error"></label>
+    <p id="cf-email-error" class="cf-error" hidden></p>
+    <label>メッセージ <small class="cf-required">必須</small><textarea rows="4" id="cf-message" name="entry.243419386" required aria-describedby="cf-message-error"></textarea></label>
+    <p id="cf-message-error" class="cf-error" hidden></p>
+    <input id="cf-trap" class="cf-trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="cf-row">
+     <a class="cf-privacy" target="_blank" rel="noopener noreferrer" href="https://ymapps.app/privacy">プライバシー <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     <button type="button" id="cf-check" class="mail-action">内容を確認する <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+   </div>
+   <div id="cf-review" hidden>
+    <h3 tabindex="-1" id="cf-heading">送信内容の確認</h3>
+    <dl>
+     <div><dt>お名前</dt><dd data-preview="cf-name"></dd></div>
+     <div><dt>種類</dt><dd data-preview="cf-type"></dd></div>
+     <div><dt>メール</dt><dd data-preview="cf-email"></dd></div>
+     <div class="cf-body"><dt>メッセージ</dt><dd data-preview="cf-message"></dd></div>
+    </dl>
+    <p id="cf-result" role="status"></p>
+    <div class="cf-row">
+     <button id="cf-edit" type="button">書き直す</button>
+     <button type="submit" class="mail-action" id="cf-submit" disabled><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>送信する</button>
+     <button id="cf-new" type="button" class="mail-action" hidden>新しく書く</button>
+    </div>
+   </div>
+  </form>
+
+  <svg class="inkmark" aria-hidden="true" viewBox="0 0 108 72" fill="none" stroke="currentColor" stroke-width="2.4">
+   <circle cx="34" cy="36" r="30"/><circle cx="34" cy="36" r="26"/>
+   <g fill="currentColor" stroke="none"><path d="M28 31h12l4 22H24zM26 27h16v3H26zm2-6 6-5 6 5v5h-3v-4h-6v4h-3zM21 52h26v3H21z"/><path fill="#fff4d6" d="M28 34h12l1 4H27zm-2 8h16l1 4H25zm6 7h4v5h-4z"/></g>
+   <path d="M25 25l-7-3m7 6h-9m27-3 7-3m-7 6h9M54 33c19-8 31 4 50-4M54 40c19-8 31 4 50-4M54 47c19-8 31 4 50-4"/>
+  </svg>
+ </section>
+</div>
+
+</main>
+
+<dialog id="fishbook" class="pino-book" aria-labelledby="fishbook-title">
+ <div class="port-head"><h2 id="fishbook-title">おさかな図鑑</h2><b id="collection-score"></b>
+  <button class="port-x" aria-label="図鑑を閉じる"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div id="specimen" role="status"><canvas width="32" height="22" aria-hidden="true"></canvas>
+  <div><small></small><h3></h3><p></p></div></div>
+ <div class="port-label"><h3>桟橋で見つけたもの</h3><span id="catch-sum"></span></div>
+ <div id="collection" role="group" aria-label="魚とおまけ"></div>
+ <p class="fish-hint">季節や朝と夜で、釣れる魚が変わるよ。</p>
+ <p class="store-alert" hidden>この環境では、ページを閉じると記録が消えます。</p>
+ <div class="fest-controls"><button id="fish-on" class="port-action">釣りに行く</button></div>
+</dialog>
+
+<dialog id="logbook" aria-labelledby="journal-title">
+ <div class="journal-head"><h2 id="journal-title">旅の手帳</h2><button aria-label="手帳を閉じる" id="shut"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <p id="instructions"></p>
+ <div id="stamps"><button data-place="0" class="seal seal-0"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 1h18v11H1zm2 2v7h14V3zM8 12h4v2h4v1H4v-1h4z"/><path d="M6 4h2v1H6v1H5v1h1v1h2v1H6V8H4V5h2zm6 0h2v1h2v3h-2v1h-2V8h2V7h1V6h-1V5h-2zm-2 0h1v3h-1v2H9V6h1z"/></svg></span><b>アプリ工房</b></button>
+<button data-place="1" class="seal seal-1"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M3 3h5v1h4V3h5v2h1v2h1v6h-1v1h-3v-1h-1v-1h-1v-1H7v1H6v1H5v1H2v-1H1V7h1V5h1zM5 5v2H3v2h2v2h2V9h2V7H7V5zm10 1v2h2V6zm-3 2v2h2V8z"/></svg></span><b>ゲーム屋</b></button>
+<button data-place="2" class="seal seal-2"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 2h18v13H1zm2 2v1h2v1h2v1h2v1h2V7h2V6h2V5h2V4zm0 3v6h14V7h-2v1h-2v1h-2v1H9V9H7V8H5V7z"/></svg></span><b>スタンプ郵便局</b></button>
+<button data-place="3" class="seal seal-3"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M0 4h2V2h6v1h4V2h6v2h2v10h-7v1H7v-1H0zm3 0v8h5v1h1V5H7V4zm14 0h-4v1h-2v8h1v-1h5z"/><path d="M4 6h3v1H4zm0 3h3v1H4zm9-3h3v1h-3zm0 3h3v1h-3z"/></svg></span><b>港の本屋さん</b></button></div>
+ <section id="postcard" hidden>
+  <div class="card-options"><h3>ぴのくんからの絵はがき</h3><button id="flip-time"></button></div>
+  <canvas width="1200" height="780" id="souvenir" role="img" aria-label="海辺のぴのくんから届いた旅の記念の絵はがき"></canvas>
+  <button class="cta" id="save-card"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>絵はがきを保存</button>
+ </section>
+ <button id="to-town" class="flex"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill="#489692" d="M0 14h20v2H0zm2-2h16v2H2"/><path fill="#223e48" d="M5 14v-3h1V8H5V7h1V4H5V3h2V2h2V1h2v1h2v1h2v1h-1v3h1v1h-1v3h1v3z"/><path fill="#f5634e" d="M6 3h8v1H6zm1 5h6v2H7zm-1 4h8v2H6z"/><path fill="#fff9dc" d="M7 10h6v2H7z"/><path fill="#ffbd38" d="M8 5h4v2H8zM2 5h3v1H2zm13 0h3v1h-3z"/></svg>港町を歩く<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+ <button id="book-fish" class="flex" aria-haspopup="dialog"><canvas width="32" height="22" aria-hidden="true"></canvas>おさかな図鑑 <b></b>›</button>
+ <p id="memory" hidden>この環境では、手帳の記録はページを閉じるまで残ります。</p>
+</dialog>
+
+<footer class="layout">
+ <a class="footerlink" href="#top">© Y.M Apps</a>
+ <span class="harbor-visits">VISITORS <b id="visit-count" data-visitor-count>······</b></span>
+ <div class="harbor-links">
+  <a href="/writings">note記事一覧</a>
+  <a href="#postbox">お問い合わせ</a>
+  <a href="/privacy">プライバシー</a>
+  <a href="/privacy/en" lang="en">Privacy (EN)</a>
+ </div>
+</footer>
+<dialog id="manual" aria-labelledby="detail-name">
+<div class="detail-bar">
+<button id="return" class="flex"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>戻る</button>
+<button class="trip-status flex serial" aria-label="旅の手帳を見る" aria-haspopup="dialog"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg><span></span></button>
+<button type="button" class="flex" id="back-to-title" hidden><span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><div><span id="work-no"></span><button type="button" id="prev-work" aria-label="前の作品"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="next-work" aria-label="次の作品"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+<div class="detailwrap">
+<div class="work-hero">
+<div class="boxart">
+<div class="box-top"><span id="format"></span><span class="pins" aria-hidden="true"></span></div>
+<div class="jacket"></div>
+<div class="edge"><i></i><b id="cartridge-id"></b><i></i></div>
+</div>
+<div class="synopsis">
+<p id="kind"></p>
+<h2 id="detail-name" tabindex="-1"></h2>
+<p id="lead"></p>
+<div id="destinations"></div>
+<div class="jump-links"><button type="button" class="flex" id="jump-album"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 16 5-5 6 6 4-4 5 5"/><circle cx="16" cy="9" r="1.5"/></svg><span></span></button><button id="film-start" class="flex" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 6.7v10.6L17 12Z"/></svg>全機能ガイドを再生 <b>11:25</b></button></div>
+</div>
+</div>
+<section class="album" aria-labelledby="album-title" tabindex="-1">
+  <div class="album-toolbar">
+    <h3 class="guide-head" id="album-title"><canvas width="33" height="32" id="pino-photo" aria-hidden="true"></canvas><span></span></h3>
+    <div class="album-counter">
+      <span id="album-count" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" id="prev-shot" aria-controls="album-shots" aria-label="前の画面"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" id="next-shot" aria-controls="album-shots" aria-label="次の画面"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="frames">
+    <div id="album-shots"></div>
+    <div id="wide-index" hidden></div>
+  </div>
+</section>
+
+<section id="film" aria-labelledby="film-title" hidden>
+  <div class="film-titlebar">
+    <h3 id="film-title" class="guide-head"><svg viewBox="0 0 18 14" aria-hidden="true"><rect x="1" y="1" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 4v6l5-3z" fill="currentColor"/></svg>InkPress 全機能ガイド</h3>
+    <span>Ver. 1.4.0　/　11分25秒</span>
+  </div>
+  <div class="film-layout">
+    <div class="reel">
+      <video id="film-player" aria-label="InkPress 1.4.0 全機能ガイド" width="1280" height="720" playsinline controls preload="none" tabindex="0"></video>
+      <div class="film-caption"><span id="film-current"></span><button id="captions" type="button" aria-pressed="false" aria-label="日本語字幕">字幕 OFF</button></div>
+      <p id="film-error" role="status" hidden>この画面で再生できない場合は、動画ファイルを直接開けます。<a href="/videos/inkpress-guide-1.4.0.mp4" target="_blank" rel="noopener">動画を開く ↗</a></p>
+    </div>
+    <details id="film-index" open>
+      <summary>目次 <span>全22章</span></summary>
+      <div id="chapter-list" role="group" aria-label="章を選んで再生"></div>
+    </details>
+  </div>
+</section>
+
+<section class="guide">
+<h3 class="guide-head"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg><span></span></h3>
+<div id="guide-content"></div>
+</section>
+
+<div class="detail-foot"><button id="to-works" class="flex"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M3 3h6.8v6.8H3zM14 3h6.8v6.8H14zM3 14h6.8v6.8H3zM14 14h6.8v6.8H14z"/></svg>作品一覧へ</button><button id="turn-page" class="flex"><div><small>次の作品</small><span></span></div><div id="next-jacket"></div><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</div>
+</dialog>
+<dialog id="lightbox" aria-labelledby="view-title">
+  <div class="view-tools">
+    <strong id="view-title"></strong>
+    <button id="view-size" class="flex" type="button" aria-pressed="false"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M9.5 3a6.5 6.5 0 1 0 .01 13.01A6.5 6.5 0 1 0 9.5 3ZM15 15l6 6M6 9.5h7M9.5 6v7"/></svg><span>2倍に拡大</span></button>
+    <button class="exit round" type="button" aria-label="閉じる"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div id="view-pan"><img alt="" draggable="false"></div>
+  <div class="zoomnav">
+    <button type="button" aria-label="前の画像"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div aria-live="polite" aria-atomic="true"><b></b><span></span><button type="button" id="view-guide" hidden><svg viewBox="0 0 10 12" width="10" aria-hidden="true"><path d="M1 0v12l9-6Z" fill="currentColor"/></svg>動画で見る <strong></strong></button></div>
+    <button type="button" aria-label="次の画像"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</dialog>

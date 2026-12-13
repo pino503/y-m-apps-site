@@ -1,0 +1,848 @@
+{
+  "inkpress": {
+    "platform": "Android",
+    "kind": "読書アプリ",
+    "lead": "家では電子ペーパー、外ではスマホ。\nどちらも読みかけのページから。",
+    "features": [
+      [
+        "手持ちの本をひとつの本棚に",
+        "PDFや漫画の画像、ZIPやRARにまとめた本をそのまま開けます。"
+      ],
+      [
+        "本に合わせてめくり方を変える",
+        "雑誌は見開きで、縦に長い漫画はスクロールで。電子ペーパーに合わせて文字の濃さも調整できます。"
+      ],
+      [
+        "続きを別の端末で読む",
+        "Dropboxを使うと、読んだ位置や書き込みが端末間でそろいます。気になるページにはしおりも残せます。"
+      ]
+    ],
+    "links": [
+      [
+        "Google Playで見る",
+        "https://play.google.com/store/apps/details?id=io.github.pino503.inkpress"
+      ],
+      [
+        "取扱説明書を読む",
+        "https://ymapps.app/works/inkpress/manual/"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/ink/shelf.webp",
+        "表紙が並ぶ本棚"
+      ],
+      [
+        "/assets/harbor/ink/menu14.webp",
+        "「旅ねこ」の読書画面"
+      ],
+      [
+        "/assets/harbor/ink/continuous.webp",
+        "本ごとの読書設定"
+      ],
+      [
+        "/assets/harbor/ink/picker.webp",
+        "5色のしおり"
+      ],
+      [
+        "/assets/harbor/ink/pen2.webp",
+        "手書きメモとペンの色"
+      ],
+      [
+        "/assets/harbor/ink/finaledit.webp",
+        "読了の記録と好きなページ"
+      ]
+    ],
+    "chapters": [
+      2,
+      1,
+      4,
+      7,
+      8,
+      9
+    ],
+    "sizes": [
+      [
+        1440,
+        3120
+      ],
+      [
+        1440,
+        3120
+      ],
+      [
+        1440,
+        3120
+      ],
+      [
+        1440,
+        3120
+      ],
+      [
+        1440,
+        3120
+      ],
+      [
+        1440,
+        3120
+      ]
+    ]
+  },
+  "yojineko": {
+    "platform": "ブラウザ",
+    "kind": "3Dクライミング",
+    "lead": "本棚を飛び越えたら、次の足場は空に浮かぶティーカップ。小さな猫と宇宙を目指そう。",
+    "features": [
+      [
+        "相棒を選ぶ",
+        "PUNIPO版では、10匹の猫から一緒に登る相棒を選べます。"
+      ],
+      [
+        "狙って、離して、ジャンプ",
+        "PUNIPO版は画面を長押しし、指をずらして方向を決めます。指を離すと猫がジャンプします。"
+      ],
+      [
+        "パソコンで登る",
+        "itch.io版では左右キーで移動、スペースキーでジャンプ。足場の端では上キーでつかまれます。"
+      ]
+    ],
+    "links": [
+      [
+        "PUNIPOで遊ぶ",
+        "https://punipo.com/game/941"
+      ],
+      [
+        "itch.ioで遊ぶ",
+        "https://pinopino503.itch.io/yojineko"
+      ],
+      [
+        "紹介動画を見る",
+        "https://ymapps.app/works/yojineko/#punipo"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/games/yoji-charge.webp",
+        "家具を伝って上へ"
+      ],
+      [
+        "/assets/harbor/games/yoji-tower.webp",
+        "雲の町で次の足場を狙う"
+      ],
+      [
+        "/assets/harbor/games/yoji-space.png",
+        "宇宙ではロケットも足場に"
+      ]
+    ],
+    "notice": "画像はPUNIPO版です。",
+    "sizes": [
+      [
+        450,
+        800
+      ],
+      [
+        450,
+        800
+      ],
+      [
+        450,
+        800
+      ]
+    ]
+  },
+  "playcord": {
+    "platform": "ブラウザ体験版",
+    "kind": "野球スカウトゲーム",
+    "lead": "あの日、あなたが指名した選手はどうなった？ 入団から引退まで、ひとりの野球人生を追いかけます。",
+    "features": [
+      [
+        "全国を視察する",
+        "「スカウトを始める」を押して、地図から視察先を選びます。同じ選手を何度も見ると、実力が少しずつ分かってきます。"
+      ],
+      [
+        "ドラフトで指名する",
+        "集めた情報を頼りに、球団に迎えたい選手を指名。ほかの球団と重なれば、くじ引きです。"
+      ],
+      [
+        "引退まで見届ける",
+        "試合はおまかせで、初タイトルや移籍のたびにニュースが届きます。引退後は選手名鑑で全シーズンの成績を振り返れます。"
+      ]
+    ],
+    "links": [
+      [
+        "itch.ioで体験版を遊ぶ",
+        "https://pinopino503.itch.io/playcord-demo"
+      ],
+      [
+        "紹介動画を見る",
+        "https://ymapps.app/works/playcord/#movie"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/play/f000586.jpg",
+        "地図で視察先を選ぶ"
+      ],
+      [
+        "/assets/harbor/play/f000990.jpg",
+        "ドラフト候補を視察する"
+      ],
+      [
+        "/assets/harbor/play/f007500.jpg",
+        "ドラフト会議の指名結果"
+      ],
+      [
+        "/assets/harbor/play/f008125.jpg",
+        "担当選手のシーズン成績"
+      ],
+      [
+        "/assets/harbor/play/f011100.jpg",
+        "引退後の選手一覧"
+      ]
+    ],
+    "sizes": [
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        1920
+      ]
+    ]
+  },
+  "rainwiper": {
+    "platform": "Chrome拡張",
+    "kind": "天気と環境音",
+    "lead": "窓の外で雨が降り始めると、いつものブラウザにもぽつぽつと水滴が。",
+    "features": [
+      [
+        "実際の天気とつなぐ",
+        "場所を設定すると、雨が降り始めたら画面にも雨が降り、やむと止まります。"
+      ],
+      [
+        "ワイパーでひと拭き",
+        "小さな水滴がくっついて流れ落ちます。ワイパーを動かせば視界がさっと晴れます。"
+      ],
+      [
+        "好きな雨音をつくる",
+        "霧雨、雷雨、雪など7種類の天気から選べます。雨音、ワイパー音、雷の音量は別々に調整できます。"
+      ]
+    ],
+    "links": [
+      [
+        "Chrome ウェブストアで見る",
+        "https://chromewebstore.google.com/detail/rainwiper/idmfgbdnebcjmndcmnfllhfidaakccmh"
+      ],
+      [
+        "紹介動画を見る",
+        "https://youtu.be/m_QvdxGifgM"
+      ],
+      [
+        "制作の話を読む",
+        "https://note.com/y_m656/n/n673462bf744d"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/rainwiper/demo1.webp",
+        "写真に浮かぶ水滴"
+      ],
+      [
+        "/assets/harbor/rainwiper/demo2.webp",
+        "天気予報にも雨が降る"
+      ],
+      [
+        "/assets/harbor/rainwiper/demo3.webp",
+        "雨の日のコーヒー店"
+      ]
+    ],
+    "sizes": [
+      [
+        1280,
+        800
+      ],
+      [
+        800,
+        500
+      ],
+      [
+        800,
+        500
+      ]
+    ]
+  },
+  "mound-swindler": {
+    "platform": "ブラウザ",
+    "kind": "盗塁ゲーム",
+    "lead": "ボークが消えた2077年。8人のクセ者投手を相手に、3アウトまでに何回盗める？",
+    "features": [
+      [
+        "一塁からリードする",
+        "画面を長押しすると塁から離れ、指を離すと戻ります。パソコンではスペースキーを使います。"
+      ],
+      [
+        "本気の一投を見抜く",
+        "投手ごとに、本塁へ投げるときだけ出るクセがあります。見破れなかったらベンチからのヒントに注目。"
+      ],
+      [
+        "二塁へ走る",
+        "ここだと思ったら右へスワイプ。パソコンなら右キーで盗塁です。"
+      ]
+    ],
+    "links": [
+      [
+        "PUNIPOで遊ぶ",
+        "https://punipo.com/game/889"
+      ],
+      [
+        "紹介動画を見る",
+        "https://ymapps.app/works/mound-swindler/#movie"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/mound-swindler/shot1_joint.jpg",
+        "関節投手の変則フォーム"
+      ],
+      [
+        "/assets/harbor/mound-swindler/shot2_balloon.jpg",
+        "ふくらむ風船投手"
+      ],
+      [
+        "/assets/harbor/mound-swindler/shot3_robo.jpg",
+        "両腕を上げるロボ投手"
+      ]
+    ],
+    "sizes": [
+      [
+        1280,
+        720
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1280,
+        720
+      ]
+    ]
+  },
+  "pinokun-stamps": {
+    "platform": "LINE",
+    "kind": "スタンプ・絵文字",
+    "lead": "遊びに誘うときも、ちょっと返事に迷うときも。ぴのくんたちがトークにひょっこり。",
+    "features": [
+      [
+        "友達を誘う",
+        "「友達と遊ぼう」シリーズには、ぴのくんのスタンプが24種類。"
+      ],
+      [
+        "相づちを返す",
+        "いつもの会話には「ぴのくんの使いやすいスタンプ」や「トーイくんの日常」から、今の気持ちに合う一枚を。"
+      ],
+      [
+        "文の間に白ネコを添える",
+        "もう少し小さく気持ちを添えたいときは、文字と並べられる白ネコの絵文字もあります。"
+      ]
+    ],
+    "links": [
+      [
+        "LINE STOREで見る",
+        "https://store.line.me/stickershop/author/1039160/ja"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/stamps/asobou/1.webp",
+        "ぴのくんと友達を誘おう"
+      ],
+      [
+        "/assets/harbor/stamps/toy/1.png",
+        "トーイくんの日常"
+      ],
+      [
+        "/assets/harbor/stamps/shironeko/1.png",
+        "白ネコの絵文字"
+      ]
+    ],
+    "sizes": [
+      [
+        370,
+        320
+      ],
+      [
+        370,
+        320
+      ],
+      [
+        180,
+        180
+      ]
+    ]
+  },
+  "kikulog": {
+    "platform": "ブラウザ",
+    "kind": "面談記録ツール",
+    "lead": "話を聞きながら答えを選んでいくと、面談が終わるころには記録の下書きができています。",
+    "features": [
+      [
+        "順番に沿って話を聞く",
+        "準備から記録づくりまで、5つの段階で進めます。質問や声かけのヒントも表示されます。"
+      ],
+      [
+        "記録をその場で仕上げる",
+        "入力した回答から文章ができあがります。言い回しを直したら、コピーして使えます。"
+      ],
+      [
+        "履歴を書き出す",
+        "端末のブラウザに保存された面談の履歴を、表計算ソフトで扱えるCSV形式で書き出せます。"
+      ]
+    ],
+    "links": [
+      [
+        "キクログを開く",
+        "https://kikulog.pages.dev"
+      ],
+      [
+        "使い方を読む",
+        "https://ymapps.app/works/kikulog/guide/"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/real/kikulog-start.webp",
+        "面談の種類を選ぶ"
+      ],
+      [
+        "/assets/harbor/real/kikulog-questions.webp",
+        "質問と声かけの例"
+      ],
+      [
+        "/assets/harbor/real/kikulog-mobile.webp",
+        "スマホで面談を始める"
+      ]
+    ],
+    "phoneFirst": 2,
+    "sizes": [
+      [
+        1440,
+        960
+      ],
+      [
+        1440,
+        960
+      ],
+      [
+        780,
+        1688
+      ]
+    ]
+  },
+  "zansetsu": {
+    "platform": "ブラウザ",
+    "kind": "対戦アクション",
+    "lead": "月夜の境内で、一対一の勝負。制限時間は30秒。",
+    "features": [
+      [
+        "まずは指南へ",
+        "「指南」から実践稽古を選ぶと、師範と一緒にゲームの基本操作を練習できます。"
+      ],
+      [
+        "画面のボタンで遊ぶ",
+        "スマホでは左右ボタンで移動。「上」「中」「下」のボタンでキャラクターの構えを切り替えます。"
+      ],
+      [
+        "百人斬りに挑戦",
+        "次々と相手が現れる連戦モードです。10人ごとに名のある剣客が登場し、全国ランキングで記録を競えます。"
+      ]
+    ],
+    "links": [
+      [
+        "ブラウザで遊ぶ",
+        "https://pino503.github.io/zansetsu-web/"
+      ],
+      [
+        "itch.ioで遊ぶ",
+        "https://pinopino503.itch.io/zansetsu"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/zansetsu/shot-title.webp",
+        "月夜の境内へ"
+      ],
+      [
+        "/assets/harbor/zansetsu/shot-kengo.webp",
+        "16人の剣豪から選ぶ"
+      ],
+      [
+        "/assets/harbor/zansetsu/shot-survival.webp",
+        "百人斬りモード"
+      ]
+    ],
+    "sizes": [
+      [
+        960,
+        540
+      ],
+      [
+        960,
+        540
+      ],
+      [
+        960,
+        540
+      ]
+    ]
+  },
+  "okusuri-nonde": {
+    "platform": "ブラウザ",
+    "kind": "タイミングゲーム",
+    "lead": "猫が口を開けた、その一瞬。たった1錠をめぐるドット絵のタイミング勝負です。",
+    "features": [
+      [
+        "照準を止める",
+        "横、縦の順に照準を止めます。スマホは決定ボタン、パソコンはクリックかスペースキーで操作します。"
+      ],
+      [
+        "タイミングを合わせる",
+        "猫の口が開いたらゲーム内のお薬を落とし、最後にゲージに合わせて口を閉じます。"
+      ],
+      [
+        "何匹まで続く？",
+        "3匹成功するごとにスピードが上がります。3回続けて失敗すると、猫が逃げてゲーム終了です。"
+      ]
+    ],
+    "links": [
+      [
+        "itch.ioで遊ぶ",
+        "https://pinopino503.itch.io/okusuri-nonde"
+      ],
+      [
+        "操作方法を見る",
+        "https://ymapps.app/works/okusuri-nonde/#how-to-play"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/real/okusuri-gameplay.jpg",
+        "猫が口を開ける瞬間を待とう"
+      ]
+    ],
+    "sizes": [
+      [
+        1280,
+        720
+      ]
+    ]
+  },
+  "cosmo-cleaner": {
+    "platform": "ブラウザ",
+    "kind": "宇宙清掃ゲーム",
+    "lead": "宇宙に漂うゴミを回収し、基地へ持ち帰って愛機を育てよう。",
+    "features": [
+      [
+        "指を動かして回収",
+        "画面をドラッグすると、動きながらゴミを吸い込みます。パソコンならマウスを押したまま移動できます。"
+      ],
+      [
+        "満タンになる前に帰ろう",
+        "積み荷が増えるほど動きが重くなります。中央の基地に入ると、集めたゴミを自動で降ろせます。"
+      ],
+      [
+        "清掃チームを育てる",
+        "強化カードを選んで、吸い込める範囲を広げたり、近くのゴミを集める掃除ドローンを仲間にしたりできます。"
+      ]
+    ],
+    "links": [
+      [
+        "itch.ioで遊ぶ",
+        "https://pinopino503.itch.io/cosmo-cleaner"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/games/cosmo-magnet.webp",
+        "基地のそばで宇宙ゴミを吸引"
+      ],
+      [
+        "/assets/harbor/games/cosmo-upgrade.png",
+        "基地で強化する装備を選ぶ"
+      ],
+      [
+        "/assets/harbor/games/cosmo-shot.png",
+        "ボスに向かって圧縮弾を発射"
+      ]
+    ],
+    "sizes": [
+      [
+        808,
+        648
+      ],
+      [
+        808,
+        648
+      ],
+      [
+        808,
+        648
+      ]
+    ]
+  },
+  "sidewalk-defender": {
+    "platform": "ブラウザ",
+    "kind": "アーケードアクション",
+    "lead": "モンスターが夜の歩道を爆走中。ジャンプ、パンチ、キックで歩道の平和を守ろう。",
+    "features": [
+      [
+        "タイミングを合わせる",
+        "迫ってくる相手に合わせて3つのアクションを使い分けます。スマホでも遊べます。"
+      ],
+      [
+        "コンボをつなぐ",
+        "連続で技を決めてゲージをためると、フィーバーが始まります。無敵の間にスコアを伸ばしましょう。"
+      ],
+      [
+        "ボスに挑む",
+        "ステージが進むとボスが登場。レベルが上がるたびに手ごわくなります。"
+      ]
+    ],
+    "links": [
+      [
+        "itch.ioで遊ぶ",
+        "https://pinopino503.itch.io/sidewalk-defender"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/games/sidewalk-1.png",
+        "コンボで敵を倒す"
+      ],
+      [
+        "/assets/harbor/games/sidewalk-2.png",
+        "攻撃をチャージ"
+      ],
+      [
+        "/assets/harbor/games/sidewalk-3.png",
+        "フィーバーでボスに挑む"
+      ]
+    ],
+    "sizes": [
+      [
+        480,
+        820
+      ],
+      [
+        480,
+        820
+      ],
+      [
+        480,
+        820
+      ]
+    ]
+  },
+  "gtdmemo": {
+    "platform": "Android",
+    "kind": "タスク管理",
+    "lead": "頭の中の「あとでやろう」を書き出して、まずは次の一歩を決める。",
+    "features": [
+      [
+        "まずは一か所に書く",
+        "やることもアイデアも、いったん受信箱に。予定や資料、いつかやりたいことに後から仕分けられます。"
+      ],
+      [
+        "最初の一歩を決める",
+        "端末内のAIが、仕分け先と最初に手をつける作業を提案します。自分で選ぶこともできます。"
+      ],
+      [
+        "一週間を振り返る",
+        "終えた作業と持ち越した作業を週ごとに確認。毎日続けたい習慣はカレンダー上で振り返れます。"
+      ]
+    ],
+    "links": [],
+    "shots": [
+      [
+        "/assets/harbor/apps/gtdmemo-inbox.jpg",
+        "受信箱から仕分ける"
+      ],
+      [
+        "/assets/harbor/apps/gtdmemo-habits.jpg",
+        "毎日の習慣をカレンダーで"
+      ],
+      [
+        "/assets/harbor/apps/gtdmemo-review.jpg",
+        "一週間を振り返る"
+      ]
+    ],
+    "sizes": [
+      [
+        626,
+        1536
+      ],
+      [
+        626,
+        1536
+      ],
+      [
+        626,
+        1536
+      ]
+    ]
+  },
+  "kirokunavi": {
+    "platform": "Android",
+    "kind": "福祉事業所の記録",
+    "lead": "朝の予定確認から一日の記録、日報の下書きまでをスマホで。",
+    "features": [
+      [
+        "今日の予定を開く",
+        "曜日ごとの予定をもとに、その日の一覧が自動で並びます。"
+      ],
+      [
+        "タップで記録する",
+        "体調や作業内容を選び、必要に応じて定型文を添えます。入力の進み具合も確認できます。"
+      ],
+      [
+        "日報をまとめる",
+        "一日分の記録から、日報に使える文章を作成できます。"
+      ]
+    ],
+    "links": [],
+    "shots": [
+      [
+        "/assets/harbor/real/kirokunavi-demo-phrases.webp",
+        "定型文を選んで記録に追加"
+      ]
+    ],
+    "notice": "画面の記録は説明用の架空のデータです。",
+    "sizes": [
+      [
+        780,
+        1688
+      ]
+    ]
+  },
+  "pinpon-dasher": {
+    "kind": "3Dアクション",
+    "platform": "ブラウザ",
+    "lead": "ピンポン！ ドアが開いたとき、玄関には誰もいない。門限までに何軒回れる？",
+    "links": [
+      [
+        "PUNIPOで遊ぶ",
+        "https://punipo.com/game/1038"
+      ]
+    ],
+    "features": [
+      [
+        "光る玄関を探す",
+        "画面の左下をドラッグして住宅街を走ろう。玄関に近づいたら「ピンポン」をタップ。"
+      ],
+      [
+        "自販機の裏に滑り込む",
+        "ドアが開く前に物陰へ。住人に見つかると、そこからは追いかけっこです。"
+      ],
+      [
+        "門限を延ばす",
+        "チャイムを鳴らすと残り時間が増えます。気づかれずに隠れたら、さらに時間をもらえます。"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/games/pinpon-dasher-title.jpg",
+        "門限までの挑戦、スタート！"
+      ],
+      [
+        "/assets/harbor/games/pinpon-dasher-town.jpg",
+        "光る玄関を探して走ろう"
+      ],
+      [
+        "/assets/harbor/games/pinpon-dasher-chase.jpg",
+        "自販機の裏でかくれんぼ成功"
+      ]
+    ],
+    "phoneFirst": 1,
+    "sizes": [
+      [
+        780,
+        1580
+      ],
+      [
+        780,
+        1580
+      ],
+      [
+        780,
+        1580
+      ]
+    ]
+  },
+  "rune-row": {
+    "kind": "五目並べRPG",
+    "platform": "ブラウザ",
+    "lead": "相手のリーチを岩で塞ぐ？ 魔法で石を奪う？ ゴブリンから魔王まで、6体の魔物と盤上で勝負。",
+    "links": [
+      [
+        "PUNIPOで遊ぶ",
+        "https://punipo.com/game/991"
+      ]
+    ],
+    "features": [
+      [
+        "金の石を5つ並べる",
+        "縦、横、斜めのどれかに5つそろうと魔物を攻撃。紫の石が5つ並ぶと、こちらがダメージを受けます。"
+      ],
+      [
+        "石を置く前に魔法を使う",
+        "石を置くたびに魔力がたまります。岩で相手の一手を防いだり、一度に石を2つ置いたりできます。"
+      ],
+      [
+        "装備でルールを変える",
+        "勝ったら3つの報酬からひとつを選ぼう。斜めに4つで攻撃できる羅針盤や、岩も自分の石に数える大槌が手に入ります。"
+      ]
+    ],
+    "shots": [
+      [
+        "/assets/harbor/games/rune-row-title.jpg",
+        "冒険のはじまり"
+      ],
+      [
+        "/assets/harbor/games/rune-row-battle.jpg",
+        "赤いマスがゴブリンのリーチ"
+      ],
+      [
+        "/assets/harbor/rune/rune-row-reward.webp",
+        "勝利の報酬はどれにする？"
+      ]
+    ],
+    "phoneFirst": 1,
+    "sizes": [
+      [
+        780,
+        1580
+      ],
+      [
+        780,
+        1580
+      ],
+      [
+        780,
+        1580
+      ]
+    ]
+  }
+}

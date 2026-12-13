@@ -1,0 +1,122 @@
+[
+  {
+    "name": "InkPress",
+    "cat": 1,
+    "desc": "スマホや電子ペーパー端末で、漫画やPDFの続きを読む。",
+    "slug": "inkpress",
+    "icon": "/assets/harbor/apps/inkpress-icon.png",
+    "hero": "/assets/harbor/heroes/inkpress.webp"
+  },
+  {
+    "name": "ピンポンダッシャー！！",
+    "slug": "pinpon-dasher",
+    "desc": "チャイムを鳴らして、ドアが開く前に隠れろ！",
+    "cat": 2,
+    "icon": "/assets/harbor/games/pinpon-dasher-icon.png",
+    "hero": "/assets/harbor/heroes/pinpon-dasher.webp"
+  },
+  {
+    "name": "Rune Row",
+    "slug": "rune-row",
+    "desc": "金の石を5つ並べて魔物と戦う、五目並べのRPG。",
+    "cat": 2,
+    "icon": "/assets/harbor/games/rune-row-icon.png",
+    "hero": "/assets/harbor/heroes/rune-row.webp"
+  },
+  {
+    "name": "よじねこ！",
+    "cat": 2,
+    "desc": "猫になって、部屋の中から宇宙までよじ登る。",
+    "slug": "yojineko",
+    "icon": "/assets/harbor/yojineko-icon.jpg",
+    "hero": "/assets/harbor/heroes/yojineko.webp"
+  },
+  {
+    "name": "PLAYCORD",
+    "cat": 2,
+    "desc": "スカウトした選手の野球人生を、引退まで見届ける。",
+    "slug": "playcord",
+    "icon": "/assets/harbor/apps/playcord-scout-icon.webp",
+    "hero": "/assets/harbor/heroes/playcord.webp"
+  },
+  {
+    "name": "雨ふりブラウザ",
+    "cat": 1,
+    "desc": "いつものブラウザに雨が降る。水滴をワイパーでひと拭き。",
+    "slug": "rainwiper",
+    "icon": "/assets/harbor/apps/rainwiper-icon.png",
+    "hero": "/assets/harbor/heroes/rainwiper.webp"
+  },
+  {
+    "name": "マウンドの詐欺師",
+    "cat": 2,
+    "desc": "ピッチャーのクセを見抜いて、二塁を盗め。",
+    "slug": "mound-swindler",
+    "icon": "/assets/harbor/mound-swindler/icon.png",
+    "hero": "/assets/harbor/heroes/mound-swindler.webp"
+  },
+  {
+    "name": "LINEスタンプと絵文字",
+    "cat": 3,
+    "desc": "ひとこと添えたいときに、ぴのくんの出番。",
+    "slug": "pinokun-stamps",
+    "icon": "/assets/harbor/apps/pinokun-stamps-icon.webp",
+    "hero": "/assets/harbor/stamps/asobou/1.webp"
+  },
+  {
+    "name": "キクログ",
+    "cat": 1,
+    "desc": "面談の話を聞きながら、その場で記録をつくる。",
+    "slug": "kikulog",
+    "icon": "/assets/harbor/apps/kikulog-icon.webp",
+    "hero": "/assets/harbor/heroes/kikulog.webp"
+  },
+  {
+    "name": "斬刹 -ZANSETSU-",
+    "cat": 2,
+    "desc": "月夜の果たし合い。間合いを計って、一太刀で決める。",
+    "slug": "zansetsu",
+    "icon": "/assets/harbor/apps/zansetsu-icon.webp",
+    "hero": "/assets/harbor/heroes/zansetsu.webp"
+  },
+  {
+    "name": "おくすり、のんで。",
+    "cat": 2,
+    "desc": "たった一錠が、こんなにむずかしい。",
+    "slug": "okusuri-nonde",
+    "icon": "/assets/harbor/okusuri/gameplay.webp",
+    "hero": "/assets/harbor/heroes/okusuri-nonde.webp"
+  },
+  {
+    "name": "COSMO CLEANER",
+    "cat": 2,
+    "desc": "宇宙ゴミを集めて、清掃機をパワーアップ。",
+    "slug": "cosmo-cleaner",
+    "icon": "/assets/harbor/apps/cosmo-cleaner-icon.webp",
+    "hero": "/assets/harbor/heroes/cosmo-cleaner.webp"
+  },
+  {
+    "name": "Sidewalk Defender",
+    "cat": 2,
+    "desc": "歩道の平和を守る、80年代風アーケードゲーム。",
+    "slug": "sidewalk-defender",
+    "icon": "/assets/harbor/apps/sidewalk-defender-cover.png",
+    "hero": "/assets/harbor/heroes/sidewalk-defender.webp"
+  },
+  {
+    "name": "GTDメモ",
+    "cat": 1,
+    "desc": "頭の中を、すっきり整理。ストア未公開。",
+    "slug": "gtdmemo",
+    "icon": "/assets/harbor/apps/gtdmemo-icon.webp",
+    "hero": "/assets/harbor/heroes/gtdmemo.webp"
+  },
+  {
+    "name": "きろくナビ",
+    "cat": 1,
+    "desc": "体温や作業、送迎の記録をひとつの画面に。現在は配布を休止しています。",
+    "slug": "kirokunavi",
+    "icon": "/assets/harbor/apps/kirokunavi-icon.webp",
+    "hero": "/assets/harbor/heroes/kirokunavi.webp"
+  }
+]
