@@ -693,7 +693,8 @@ function badges(){
  $('#passport span').textContent=done?'絵はがき':'旅の手帳';
  $('#passport').classList.toggle('complete',done);
  $('#letter').hidden=!done||$('.title').hidden;
- $('#instructions').textContent=done?'4軒のスタンプがそろいました。港町から、お手紙です。':'工房、ゲーム屋、郵便局で作品をひとつずつ開いて、港の本屋さんでnote記事をのぞいてね。4つ集めると、ぴのくんから絵はがきが届くよ。';
+ $('#instructions').hidden=done;
+ if(!done)$('#instructions').textContent='工房、ゲーム屋、郵便局で作品をひとつずつ開いて、港の本屋さんでnote記事をのぞいてね。4つ集めると、お礼の絵はがきが届きます。';
  $('#postcard').hidden=!done;
  seals.forEach((b,i)=>{
   b.dataset.earned=seen.has(i);
@@ -843,28 +844,118 @@ function decide(){
 function jump(){
  cat.classList.remove('jump');void cat.offsetWidth;cat.classList.add('jump');cat.onanimationend=()=>cat.classList.remove('jump')
 }
+// Each card borrows the actual scene and palette from the game.
+const postcards = [
+ {
+  id:'seaside', name:'海辺',
+  draw(g,day){
+   waterfront(g,224,day,2,4);
+   portDecor(g,224,day,2,false);
+   littlePino(g,47,80);
+  },
+  crop:[0,6,224,112]
+ },
+ {
+  id:'fishing', name:'桟橋で釣り',
+  draw(g,day){
+   drawPier(g,224,day,17,'wait',1,eventToday());
+  },
+  crop:[0,8,224,112]
+ },
+ {
+  id:'bookshop', name:'本屋さん',
+  draw(g,day){
+   drawLibrary(g,day);
+   littlePino(g,67,25,day?0:1);
+   tile(g,69,46,[
+    'ggggggggg....ggggggggg',
+    'gwwwwwwwwggggwwwwwwwwg',
+    'gwwwwwwwwwwwwwwwwrrwwg',
+    'gwwbbbbbwwwwwwbbbrrwwg',
+    'gwwwwwwwwwbbwwwwwrrwwg',
+    'gwwbbbbwwwbbwwbbbbwwwg',
+    'gwwwwwwwwwbbwwwwwwwwwg',
+    'gggggggggwwwwggggggggg',
+    '.........gggg.........'
+   ],{g:fir,w:egg,r:red,b:'#deb583'});
+  },
+  crop:[24,2,112,56]
+ },
+ {
+  id:'studio', name:'仕事部屋',
+  draw(g,day){
+   drawStudio(g,day,day?8:21,day?'pc':'coffee');
+  },
+  crop:[10,8,160,80]
+ }
+];
+const thankYouLetter = [
+ 'スタンプ全部集めてくださったんですね！',
+ '自分が作ったものを、こうして誰かが見に来てくれる。',
+ 'やっぱり、うれしいです。',
+ '遊びに来てくれて、ありがとうございました！',
+];
+let postcardIndex=0;
 function souvenir(){
  const a=$('#souvenir'),g=a.getContext('2d'),r=pen(g);
- g.imageSmoothingEnabled=false;r(0,0,1200,780,'#fffaf0');
- const scene=sheet(226,124),ctx=scene.getContext('2d');
- waterfront(ctx,226,cardDay,2,4);portDecor(ctx,226,cardDay,2,false);littlePino(ctx,47,80);
- g.drawImage(scene,35,35,1130,620);
- const logo=$('#word');g.drawImage(logo,600-2*logo.width,136,logo.width*4,logo.height*4);
- g.fillStyle=ink;g.font='bold 34px dot, sans-serif';g.textAlign='left';
- g.fillText('遊びにきてくれて、ありがとう。また港でね。',42,731);
- g.fillStyle='#a54536';g.font='bold 32px dot, sans-serif';g.textAlign='right';g.fillText('ぴのくん より',1158,731);
+ const card=postcards[postcardIndex];
+ const scene=sheet(224,124);
+ card.draw(scene.getContext('2d'),cardDay);
+ g.imageSmoothingEnabled=false;
+ r(0,0,a.width,a.height,'#fffaec');
+ g.drawImage(scene,...card.crop,40,36,1120,560);
+
+ // Keep the four lines and the signature in the PNG as well as the screen reader text.
+ g.fillStyle=ink;
+ g.font='bold 44px dot, sans-serif';
+ g.textAlign='left';
+ thankYouLetter.forEach((line,i)=>g.fillText(line,49,663+65*i,1102));
+ g.drawImage($('#head'),930,897,78,60);
+ g.textAlign='left';g.fillStyle=fir;g.font='bold 48px dot, sans-serif';
+ g.fillText('PINO',1026,949);
+
+ const which=cardDay?'朝':'夜';
+ $('#card-index').textContent=(postcardIndex+1)+' / '+postcards.length;
+ $('#card-title').textContent=card.name+'・'+which;
  $('#flip-time').textContent=cardDay?'夜の絵へ':'朝の絵へ';
- a.setAttribute('aria-label',(cardDay?'朝':'夜')+'の港の絵はがき。遊びにきてくれて、ありがとう。また港でね。ぴのくん より。')
+ a.setAttribute('aria-label',card.name+'、'+which+'の絵はがき。\n'+thankYouLetter.join('\n')+'\n\nPINO');
 }
 function openPass(){
  playFX('paper');stopLine();refreshRecord();badges();pass.showModal();pass.scrollTop=0;
- if(seen.size===4){cardDay=dayNow();souvenir();document.fonts.ready.then(()=>{if(pass.open)souvenir()})}
+ if(seen.size===4){
+  cardDay=dayNow();
+  souvenir();
+  document.fonts.ready.then(()=>{if(pass.open)souvenir()});
+ }
 }
+function turnCard(step){
+ postcardIndex=(postcardIndex+step+postcards.length)%postcards.length;
+ souvenir();playFX('paper');
+}
+$('#card-prev').onclick=()=>turnCard(-1);
+$('#card-next').onclick=()=>turnCard(1);
 $('#flip-time').onclick=()=>{cardDay=!cardDay;souvenir();playFX('paper')};
+$('#postcard').addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();turnCard(e.key==='ArrowLeft'?-1:1);
+});
+let cardTouch;
+$('#souvenir').addEventListener('touchstart',e=>{
+ cardTouch=e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+$('#souvenir').addEventListener('touchend',e=>{
+ if(!cardTouch||e.touches.length)return;
+ const dx=e.changedTouches[0].clientX-cardTouch.clientX;
+ const dy=e.changedTouches[0].clientY-cardTouch.clientY;
+ cardTouch=null;
+ if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.4)turnCard(dx<0?1:-1);
+},{passive:true});
 $('#save-card').onclick=()=>{
- const a=document.createElement('a');a.download='PINO-'+(cardDay?'morning':'night')+'.png';
+ const a=document.createElement('a');
+ a.download='PINO-'+postcards[postcardIndex].id+'-'+(cardDay?'morning':'night')+'.png';
  a.href=$('#souvenir').toDataURL('image/png');a.click()
 };
+
 $('#walk').onclick=()=>{if(!pier.hidden){leavePier();return}if(town.hidden)teleport(place);else toTitle()};
 $('#passport').onclick=$('.serial').onclick=$('#book-status').onclick=$('#letter').onclick=openPass;
 $('#shut').onclick=()=>pass.close();

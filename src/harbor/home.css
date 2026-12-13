@@ -486,8 +486,16 @@ html:has(#logbook[open]){overflow:hidden}
 #to-town{justify-content:center;margin:14px auto 0;font-weight:740}
 #postcard{margin-top:16px}
 .card-options h3{font:700 18px/1.4 var(--mono);margin:0}
-#souvenir{width:100%;box-shadow:0 3px 5px #4d382838;margin:12px 0}
-#flip-time{border-color:#5b5147;background:#fffbec;box-shadow:none;font:700 13px/1.7 var(--mono);white-space:nowrap}
+#souvenir{width:100%;box-shadow:0 3px 5px #4d382838;margin:12px 0;touch-action:pan-y pinch-zoom;image-rendering:auto}
+.card-pager{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.card-pager button{display:grid;place-items:center;width:44px;height:40px;background:#fffbed;border:2px solid #214d50;border-radius:9px;box-shadow:0 3px #214d50;color:#214d50}
+.card-pager button:hover{background:#ffe0a1}
+.card-pager button:active{transform:translateY(2px);box-shadow:0 1px #214d50}
+.card-pager [role=status]{font:700 16px/1.5 var(--mono);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .8em}
+#card-index{font-size:14px;color:#a04335;white-space:nowrap}
+#card-title{white-space:nowrap}
+@media(max-width:365px){.card-pager [role=status]{font-size:14px;gap:0 .4em}#card-index{font-size:12px}}
+#flip-time{min-height:38px;border-color:#5b5147;background:#fffbec;box-shadow:none;font:700 13px/1.7 var(--mono);white-space:nowrap}
 #save-card{margin:18px auto 0;font-weight:bold;background:#264f50;color:white;box-shadow:0 3px #19344a;font-size:15px}
 #save-card:hover{background:#34716b}
 @media(max-width:960px){.travel-row{font-size:14px}#town{font-size:1.65cqw}#how-to{font-size:12px}}
