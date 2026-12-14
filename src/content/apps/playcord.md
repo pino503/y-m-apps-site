@@ -2,14 +2,11 @@
 title: PLAYCORD
 tagline: スカウトした1人の野球人生を、引退まで見届ける。
 world: playcord
-platform: Webゲーム（体験版）
-badges: ["ブラウザ体験版", "スカウトシム", "ドット絵"]
-storeUrl: https://pinopino503.itch.io/playcord-demo
-storeLabel: itch.ioで体験版を遊ぶ
+platform: Androidゲーム（準備中）
+badges: ["スカウトシム", "ドット絵"]
+unpublished: true
 order: 2.1
 category: game
-isNew: true
-version: "2.0.1"
 iconImage: /assets/apps/playcord-scout-icon.png
 coverImage: /assets/hero/playcord-scout-hero.jpg
 features:
@@ -24,4 +21,3 @@ features:
 ---
 
 自分がスカウトした選手は、どんな野球人生を歩むのか。それを最後まで見届けるための野球ゲームです。
-ブラウザ体験版では、最初に指名した1人の入団から引退までを遊べます。

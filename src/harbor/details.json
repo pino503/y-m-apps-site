@@ -155,7 +155,7 @@
     ]
   },
   "playcord": {
-    "platform": "ブラウザ体験版",
+    "platform": "Android版 準備中",
     "kind": "野球スカウトゲーム",
     "lead": "あの日、あなたが指名した選手はどうなった？ 入団から引退まで、ひとりの野球人生を追いかけます。",
     "features": [
@@ -173,10 +173,6 @@
       ]
     ],
     "links": [
-      [
-        "itch.ioで体験版を遊ぶ",
-        "https://pinopino503.itch.io/playcord-demo"
-      ],
       [
         "紹介動画を見る",
         "https://ymapps.app/works/playcord/#movie"
