@@ -42,6 +42,33 @@
 <title>InkPress 使用说明书</title>
 <style>.doc a.toc-link:hover{border-color:#FFD84D;background:#FFFBEF;transform:translateY(-1px)}</style>
 <style id="manual-wrap">.doc-frame{table-layout:fixed}.doc td,.doc th,.doc a,.doc span,.doc p,.doc li,.doc h1,.doc h2,.doc h3,.doc div{overflow-wrap:anywhere;hyphens:auto}</style>
+<style>
+.doc .jump,.doc .qa-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 22px;padding:0;list-style:none}
+.doc .jump a,.doc .qa-links a,.doc .return a{display:block;box-sizing:border-box;min-height:44px;padding:11px 12px;border-radius:10px;border:1px solid #dfcfab;background:#fffdf6;color:#51401c;line-height:1.55;font-size:15px;text-underline-offset:3px}
+.doc .jump a{font-weight:700;background:#fff3c9}
+.doc .return{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.doc .qa-card p,.doc .qa-card div{min-width:0}
+.doc .qa-card p{font-size:16px!important}
+.doc a:focus-visible,.doc .qa-card:target{outline:2px solid #594313;outline-offset:2px}
+.doc [id]{scroll-margin-top:10px}
+.doc a{color:#654800}
+.doc .toc-link span:first-child{color:#866400!important}
+.doc .manual-langs a{color:#695125!important}
+.doc .manual-langs span{background:#fff3c9!important;color:#473605!important}
+@media screen and (max-width:680px){
+.doc{padding:14px 10px!important}
+.doc section[id^=s]{padding:22px 14px!important}
+.doc .jump,.doc .qa-links,.doc .toc-block>div{grid-template-columns:1fr!important}
+.doc .qa-card{padding:15px 10px!important}
+.doc section table{width:100%!important;table-layout:fixed;min-width:0!important}
+.doc section td,.doc section th{white-space:normal!important;padding:9px 6px!important}
+.doc section td:first-child,.doc section th:first-child{width:35%!important}
+.doc [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+.doc h2{font-size:20px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.jump,.return,.qa-links{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -58,16 +85,17 @@
   <h1 style="margin:0 0 8px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:clamp(34px,6vw,54px);color:#3F4042;letter-spacing:.02em;line-height:1.16;">InkPress 使用说明书</h1>
   <p style="max-width:580px;margin:18px auto 22px;font-size:16px;line-height:2;color:#56575A;">为 BOOX 等墨水屏（电子纸）设备优化的 PDF、漫画与扫描书 <strong style="color:#46474A;font-weight:700;">安静阅读器</strong> 。它能抑制残影和闪烁，让你像读纸书一样平静地阅读。</p>
   <div style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;">
-    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">版本 1.3.8</span>
+    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">版本 1.4.0</span>
     <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">需要 Android 8.0 及以上</span>
   </div>
 </header>
 
 <div style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:16px;padding:16px 22px;margin:0 0 32px;border-left:5px solid #FFD84D;">
-  <p style="margin:0;font-size:15.5px;line-height:1.85;color:#5C5746;">本说明书涵盖所有功能。可从 <strong style="color:#46474A;font-weight:700;">目录</strong> 直接跳到需要的主题。</p>
+  <p style="margin:0;font-size:15.5px;line-height:1.85;color:#5C5746;">第一次使用？先选择书架，或直接点选下面的操作。</p>
+<nav class="jump"><a href="#s2">选择书架</a><a href="#find">搜索书籍和文件夹</a><a href="#s4">阅读（阅读界面操作）</a><a href="#s12">常见问题（FAQ）</a></nav>
 </div>
 
-<section class="toc-block" style="margin:0 0 36px;">
+<section id="toc" class="toc-block" style="margin:0 0 36px;">
   <h2 style="margin:0 0 16px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:22px;color:#46474A;display:flex;align-items:center;gap:10px;"><span style="width:9px;height:24px;border-radius:4px;background:#FFD84D;display:inline-block;"></span>目录</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;">
     <a class="toc-link" href="#s1" style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:11px 15px;"><span style="flex:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#D9B41E;font-size:15px;min-width:22px;">01</span><span style="font-size:14.5px;color:#4A4B4D;">支持的文件与设备</span></a>
@@ -111,7 +139,7 @@
     </div>
     <div style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:16px;padding:18px 20px;border-top:4px solid #FFD84D;box-shadow:0 2px 12px rgba(140,115,60,.05);">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:22px;height:22px;flex:none;"><span style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#46474A;">云端同步</span></div>
-      <p style="margin:0;font-size:13.5px;line-height:1.75;color:#6A6B6E;">连接 Dropbox 或 WebDAV（例如家用 NAS），就能在多台设备上接着阅读。</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.75;color:#6A6B6E;">Dropbox 可同步阅读进度和笔记。WebDAV 可以打开书籍，但不同步阅读进度。</p>
     </div>
   </div>
 </section>
@@ -127,6 +155,7 @@
     <li style="position:relative;padding-left:24px;font-size:16px;line-height:1.85;color:#56575A;"><span style="position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">支持设备</strong>：Android 8.0 及以上。针对 BOOX/Onyx 等墨水屏设备优化（普通 Android 设备也能使用）。</li>
     <li style="position:relative;padding-left:24px;font-size:16px;line-height:1.85;color:#56575A;"><span style="position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>加密的 PDF 只需输入 <strong style="color:#46474A;font-weight:700;">密码</strong>即可打开。</li>
   </ul>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s2" data-screen-label="02 Getting started" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -134,7 +163,7 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">2</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">开始使用（设置书库）</h2><img src="/assets/inkpress-manual/icons/new_folder.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">首次启动时会出现 <strong style="color:#46474A;font-weight:700;">入门引导</strong>：(1) 选择书架、(2) 打开书、(3) 点击左右翻页阅读。之后可在“设置 → 帮助与支持 → 再看一次入门引导”中重新查看。</p>
+  <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">设置 → 帮助与支持 → 再看一次入门引导</p>
   <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">首次使用的引导画面，以及书架为空时，会出现示例书<strong style="color:#46474A;font-weight:700;">《旅猫　隔壁镇的面包》</strong>（彩色漫画・15 页）。点击“用这本书试试阅读体验”即可直接在阅读界面打开。示例书以设备语言显示，不会留在书架、阅读记录或小组件中。</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 22px;">
     <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:14px;text-align:center;break-inside:avoid;"><div style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:10px;height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;"><img src="/assets/inkpress-manual/icons/onboard_library.svg" alt="" style="height:52px;width:auto;"></div><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:11px;color:#D9B41E;letter-spacing:.06em;margin-bottom:2px;">STEP 1</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;color:#46474A;">选择书架</div></div>
@@ -143,10 +172,11 @@
   </div>
   <h3 style="margin:22px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>添加书库文件夹</h3>
   <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;">
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">1</span>在空白界面点击“选择文件夹”，或前往“设置 → 书架与文件 → 更换书架 / 添加书架”。</li>
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">2</span>选择设备中存放书的文件夹（可添加多个文件夹）。</li>
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">3</span>添加后会自动读取文件夹中的书，并生成封面缩略图。</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">1</span><b>选择书架</b><br>设置 → 书架与文件 → 添加书架</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">2</span>选择存放书籍的文件夹，按照提示允许访问。</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">3</span>点击书架上的书<br>点击左右翻页，点击中央打开菜单</li>
   </ol>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s3" data-screen-label="03 Library" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -154,9 +184,11 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">3</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">使用书库</h2><img src="/assets/inkpress-manual/icons/sort.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <h3 style="margin:4px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>打开与查找书籍</h3>
+  <h3 id="find" style="margin:4px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>打开与查找书籍</h3>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>点击书即可打开。点击文件夹会进入其中，可用顶部的 <strong style="color:#46474A;font-weight:700;">主页 / 返回</strong> 按钮或设备的返回键移动。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>点按放大镜可搜索全部书架或当前文件夹。即使隐藏了序号，也能按显示名称或原文件名搜索。点按右侧的文件夹可打开所在位置。云端仅显示已同步的项目。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>搜索书籍和文件夹 → 全部书架 / 当前文件夹</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>通过屏幕顶部的 <strong style="color:#46474A;font-weight:700;">“最近阅读”卡片</strong> 可立即继续最近的书（点击 × 可隐藏）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">下拉刷新</strong> 即可重新读取书库（文件夹没有变化时会很快完成）。</li>
   </ul>
@@ -164,6 +196,8 @@
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>用顶部的 <strong style="color:#46474A;font-weight:700;">排序图标</strong> 选择名称（A-Z / Z-A）、日期（从新到旧 / 从旧到新）或 <strong style="color:#46474A;font-weight:700;">自定义（手动）</strong>排序。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">拖放</strong>：长按书并拖动即可调整顺序。把书放到另一本书上就会 <strong style="color:#46474A;font-weight:700;">新建文件夹</strong> （会自动切换为自定义排序）。长按时书本会出现边框并略微浮起，显示“松开打开菜单 · 拖动即可移动”：直接松开会打开菜单，移动手指即可拖动。</li>
+    <li id="move" style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>长按书籍或文件夹，点按“选择目标文件夹”，打开目标文件夹并确认移动。整体移动文件夹需要存储服务支持。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>选择目标文件夹 → 上一级 … → 移到这里</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">多选</strong>：长按书 → “多选”即可一次处理多本。</li>
   </ul>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>书的菜单（长按）</h3>
@@ -188,7 +222,9 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>封面大小可选 <strong style="color:#46474A;font-weight:700;">小 / 中 / 大</strong> （设置 → 书架与文件；放进设置首页顶部的“常用”后，也能在那里修改）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>缩略图下方的 <strong style="color:#46474A;font-weight:700;">文件名和扩展名</strong> 显示可分别开关。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">隐藏开头的序号</strong>（设置 → 书架与文件）：把“001_”这类排序用的序号从显示的名称中隐藏，排序仍按名称。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>可设置序号后的分隔符。只填“_”时，“001_旅行”会显示为“旅行”，而“100 Days”会保留数字。</li>
   </ul>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s4" data-screen-label="04 Reading" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -202,10 +238,10 @@
     <div style="display:flex;flex-wrap:wrap;gap:10px;">
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/sleep.png" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">休眠</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/list.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">目录</span></div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/photo.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">设为封面</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/crop.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">自动裁剪</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/settings.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">阅读设置</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/photo.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">设为封面</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/tune.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">快速调整</span></div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/settings.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">书的设置</span></div>
     </div>
   </div>
   <h3 style="margin:22px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>翻页</h3>
@@ -240,16 +276,20 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">锁定缩放/位置</strong>：固定缩放倍率和位置，让每一页都以相同范围阅读（适合裁剪扫描书的边距）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">快速调整</strong>：边预览效果，边当场调整对比度、饱和度和黑白。</li>
   </ul>
-  <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>移动与导航</h3>
+  <h3 id="jump" style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>移动与导航</h3>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">点击中央</strong> 会显示上下菜单栏。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">目录（TOC）</strong>：可从 PDF 的目录标签和 <strong style="color:#46474A;font-weight:700;">缩略图列表标签</strong>跳转。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">跳转到页码</strong>：输入数字即可前往该页。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>松开滑块后，点按预览图即可跳页。点按外部或按返回可取消。跳页后可从阅读菜单返回原来的页面。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong>怎样回到刚才读的那一页？</strong> 从第 120 页跳到第 3 页后，点按屏幕中央，选择“返回第 120 页”，无需书签。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>点按上方的旋转按钮可切换横竖屏。部分设备仅旋转阅读画面。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">“从头开始”按钮</strong>：位于下方菜单左端，可回到第 1 页（屏幕较窄时显示为写着“1”的纸张图标）。</li>
   </ul>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>保存进度</h3>
   <p style="margin:0;font-size:15.5px;line-height:1.9;color:#56575A;">切换应用或屏幕关闭时，阅读位置会自动保存，下次可从原处继续（也可通过“设置 → 阅读 → 启动时打开上次的书”在启动时自动打开）。</p>
   <p style="margin:12px 0 0;font-size:15.5px;line-height:1.9;color:#56575A;">从其他应用（如文件管理）以“打开方式”或“分享”打开的书，会当作当场阅读的书。阅读位置和笔记会保留，再次打开同一个文件时可以接着读，但不会出现在阅读记录、小组件和“最近阅读”中（其他应用给的读取权限通常只在当下有效，之后可能无法再打开）。想保留的书，可以点阅读界面上方的<strong style="color:#46474A;font-weight:700;">加入按钮（↓）</strong>复制到书架。加入后会出现在书架、阅读记录和小组件中，阅读位置和笔记也会一并保留。</p>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s5" data-screen-label="05 Layout settings" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -291,6 +331,7 @@
     </tbody>
   </table>
   </div>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s6" data-screen-label="06 E-ink optimization" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -309,6 +350,7 @@
     <div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#7B6A45;font-size:14px;margin-bottom:5px;">🔒 关于隐私</div>
     <p style="margin:0;font-size:14.5px;line-height:1.8;color:#5C5746;">休眠功能使用设备的 <strong style="color:#46474A;font-weight:700;">无障碍服务</strong> ，只有在 <strong style="color:#46474A;font-weight:700;">你开启它时</strong>才会工作。它不会读取屏幕内容，也不会收集或发送任何数据。</p>
   </div>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s7" data-screen-label="07 Annotations, bookmarks &amp; notes" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -336,9 +378,11 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">橡皮擦与套索</strong>：擦除笔迹，或选择范围进行移动或删除（大小可调）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">批注列表（书内）</strong>：列出这本书的所有书签、笔记和手写，并可直接跳转。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">全部批注（跨书）</strong>：从书库顶部的批注图标，按标签（全部 / 书签 / 笔记 / 手写 / 记录）查看 <strong style="color:#46474A;font-weight:700;">所有书</strong> 的批注，并显示数量。因移动文件夹等原因断开的关联，可用“重新关联”恢复。</li>
-    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">阅读记录</strong>：通过最后一页出现的“记录这本书”（或书架的长按菜单），可留下开始和读完的日期、★评分（可半颗）、感想及喜欢的页面（从书签中选）。每读一次都会累积，并按月份列在“我的笔记”的“读完”标签页。提示可在“设置 → 阅读 → 在最后一页显示阅读记录提示”中关闭。</li>
+    <li id="log" style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">阅读记录</strong>：通过最后一页出现的“记录这本书”（或书架的长按菜单），可留下开始和读完的日期、★评分（可半颗）、感想及喜欢的页面（从书签中选）。每读一次都会累积，并按月份列在“我的笔记”的“读完”标签页。提示可在“设置 → 阅读 → 在最后一页显示阅读记录提示”中关闭。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span>要评 4.5 分，请点按第五颗星的左半边。再次点按同一位置可清除评分。<br>我的笔记 → 读完</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">导出 / 导入</strong>：以 JSON 导出和导入所有批注、记录和封面（换机时使用；在“设置 → 数据备份”）。</li>
   </ul>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s8" data-screen-label="08 Folder lock" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -375,6 +419,7 @@
     <div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#7B6A45;font-size:14px;margin-bottom:5px;">🔒 是窗帘，不是保险箱</div>
     <p style="margin:0;font-size:14.5px;line-height:1.8;color:#5C5746;">文件本身不会加密。把设备连接到电脑或用其他文件应用打开，仍然能看到内容。请把它理解为 <strong style="color:#46474A;font-weight:700;">窗帘而不是保险箱</strong> — 用来防止别人从旁偷看。</p>
   </div>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s9" data-screen-label="09 Cloud sync" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -382,12 +427,12 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">9</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">云端同步（Dropbox 与家用服务器）</h2><img src="/assets/inkpress-manual/icons/cloud.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <p style="margin:0 0 14px;font-size:16px;line-height:1.95;color:#56575A;">在多台设备（例如手机和墨水屏设备）之间延续阅读状态。</p>
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.95;color:#56575A;">Dropbox 可同步阅读进度和笔记。WebDAV 可以打开书籍，但不同步阅读进度。</p>
   <div style="margin:0 0 18px;padding:18px;background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;break-inside:avoid;">
     <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
       <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:14px 18px;min-width:96px;"><img src="/assets/inkpress-manual/icons/book.svg" style="width:26px;height:26px;"><span style="font-size:12.5px;color:#56575A;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">手机</span></div>
       <div style="font-size:20px;color:#D9B41E;">⇄</div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFF8DD;border:1px solid #F0DC93;border-radius:12px;padding:14px 22px;min-width:110px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:28px;height:28px;"><span style="font-size:13px;color:#7A6310;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">Dropbox / NAS</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFF8DD;border:1px solid #F0DC93;border-radius:12px;padding:14px 22px;min-width:110px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:28px;height:28px;"><span style="font-size:13px;color:#7A6310;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">Dropbox</span></div>
       <div style="font-size:20px;color:#D9B41E;">⇄</div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:14px 18px;min-width:96px;"><img src="/assets/inkpress-manual/icons/book.svg" style="width:26px;height:26px;"><span style="font-size:12.5px;color:#56575A;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">墨水屏设备</span></div>
     </div>
@@ -436,6 +481,7 @@
     <p style="margin:0 0 8px;font-size:14.5px;line-height:1.75;color:#5C5320;"><strong style="color:#46474A;font-weight:700;">阅读位置和批注只通过 Dropbox 同步。</strong> 家用服务器 / NAS 可用作书架，但不在同步范围内。</p>
     <p style="margin:0;font-size:14.5px;line-height:1.75;color:#5C5320;">使用移动数据时，为了节省流量不会自动生成封面。</p>
   </div>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s10" data-screen-label="10 Widget" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -451,6 +497,7 @@
     <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:16px 18px;"><div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;"><img src="/assets/inkpress-manual/icons/home.svg" style="width:20px;height:20px;flex:none;"><span style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;">组合小组件</span></div><p style="margin:0;font-size:13.5px;line-height:1.7;color:#6A6B6E;">把以上内容组合显示。</p></div>
   </div>
   <p style="margin:0;font-size:15.5px;line-height:1.9;color:#56575A;">可在“设置 → 小组件”或放置时的设置界面调整 <strong style="color:#46474A;font-weight:700;">小组件的外观</strong> ： <strong style="color:#46474A;font-weight:700;">背景透明 开/关、不透明度（0–100%）、文字大小（70–180%）</strong>。在墨水屏上也易于阅读的设计。</p>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s11" data-screen-label="11 Settings" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -473,12 +520,13 @@
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">显示与外观</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">应用主题（浅色 / 深色 / 跟随系统）、阅读背景色（白 / 黑）、页面绘制方式（高画质 / 性能优先）、墨水屏刷新与重绘频率（→ 第 06 章）</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">云端与同步</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">连接 Dropbox 或家用服务器 / NAS、同步阅读位置、同步书签·笔记·手写、云端打开方式（→ 第 09 章）</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">小组件</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">边实时预览边调整背景透明、不透明度和文字大小（→ 第 10 章）</td></tr>
-      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">数据备份</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">点击可选择“导出到文件”和“从文件导入”两种。对象为笔记、书签和封面设置，不包括书本身</td></tr>
+      <tr id="backup" style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">数据备份</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">点击可选择“导出到文件”和“从文件导入”两种。对象为笔记、书签和封面设置，不包括书本身</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">帮助与支持</td><td style="padding:12px 14px;color:#56575A;line-height:1.7;">打开使用说明、再看一次入门引导、在 Ko-fi 支持开发，以及版本信息</td></tr>
     </tbody>
   </table>
   </div>
   <p style="margin:16px 0 0;font-size:15.5px;line-height:1.9;color:#56575A;">需要较多说明的项目，标题旁会有 <strong style="color:#46474A;font-weight:700;">“？”</strong> （“这是什么？”）。只有点击时才会显示说明，平时列表也能保持清爽。</p>
+<div class="return"><a href="#toc">↑ 目录</a><a href="#s12">常见问题（FAQ）</a></div>
 </section>
 
 <section id="s12" data-screen-label="12 FAQ" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -486,46 +534,107 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">12</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">常见问题（FAQ）</h2><img src="/assets/inkpress-manual/icons/info.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
+<ol class="qa-links">
+<li><a href="#qa-shelf">01　书没有显示出来</a></li>
+<li><a href="#qa-search">02　为什么搜不到书？</a></li>
+<li><a href="#qa-hidden">03　删除后文件还在 / 不想删除文件</a></li>
+<li><a href="#qa-move">04　为什么不能移动文件夹？</a></li>
+<li><a href="#qa-loading">05　书一直加载不完</a></li>
+<li><a href="#qa-slider">06　松开滑块后为什么没有跳页？</a></li>
+<li><a href="#qa-return">07　怎样回到刚才读的那一页？</a></li>
+<li><a href="#qa-spread">08　横屏时为什么只显示一页？</a></li>
+<li><a href="#qa-text">09　文字太淡 / 不好阅读</a></li>
+<li><a href="#qa-ghost">10　屏幕上残留残影</a></li>
+<li><a href="#qa-sleep">11　无法关闭屏幕（墨水屏设备）</a></li>
+<li><a href="#qa-rating">12　怎样评半颗星？</a></li>
+<li><a href="#qa-pin">13　忘记了文件夹的 PIN</a></li>
+<li><a href="#qa-sync">14　无法在其他设备上继续阅读</a></li>
+<li><a href="#qa-backup">15　备份中包含书籍吗？</a></li>
+</ol>
   <div style="display:flex;flex-direction:column;gap:14px;">
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">书没有显示出来</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">请确认“设置 → 书架与文件”中已添加书库文件夹，再下拉刷新书库。不支持的格式不会显示（→ 第 01 章）。</p></div>
+    <div class="qa-card" id="qa-shelf" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">书没有显示出来</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">请确认“设置 → 书架与文件”中已添加书库文件夹，再下拉刷新书库。不支持的格式不会显示（→ 第 01 章）。</p></div>
+<div class="return"><a href="#s1">01　支持的文件与设备</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">删除后文件还在 / 不想删除文件</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">默认的删除只会从书库中隐藏。若要彻底删除，请开启“允许删除文件本身”（→ 第 03 章）。隐藏的书可在“设置 → 书架与文件 → 恢复隐藏的书”中恢复。</p></div>
+    <div class="qa-card" id="qa-search" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">为什么搜不到书？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">在所有书架中输入部分书名或原文件名。请先解锁上锁的文件夹。云端只显示已同步的项目。</p></div>
+<div class="return"><a href="#s3">03　使用书库</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">无法在其他设备上继续阅读</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">请将两台设备连接到同一个 Dropbox 账户，并开启“同步阅读位置”（→ 第 09 章）。</p></div>
+    <div class="qa-card" id="qa-hidden" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">删除后文件还在 / 不想删除文件</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">默认的删除只会从书库中隐藏。若要彻底删除，请开启“允许删除文件本身”（→ 第 03 章）。隐藏的书可在“设置 → 书架与文件 → 恢复隐藏的书”中恢复。</p></div>
+<div class="return"><a href="#s3">03　使用书库</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">屏幕上残留残影</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">请将“墨水屏刷新”设为自动或较短的间隔（→ 第 06 章）。</p></div>
+    <div class="qa-card" id="qa-move" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">为什么不能移动文件夹？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">请选择没有同名项目的其他文件夹。不能移到自身或自己的子文件夹。如果存储位置不支持移动整个文件夹，请逐本移动。</p></div>
+<div class="return"><a href="#s3">03　使用书库</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">无法关闭屏幕（墨水屏设备）</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">请用阅读界面左上角的月亮图标休眠。首次需要开启无障碍功能。若没有图标，请确认设置 → 阅读 → “显示休眠（关闭屏幕）按钮”没有关闭（→ 第 06 章）。</p></div>
+    <div class="qa-card" id="qa-loading" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">书一直加载不完</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">如果书在一段时间后仍在加载，InkPress 会询问要继续等待还是返回书库。请选择“返回书库”后重新打开；云端书籍也请检查网络连接（→ 第 09 章）。</p></div>
+<div class="return"><a href="#s9">09　云端同步（Dropbox 与家用服务器）</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">忘记了文件夹的 PIN</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">“设置 → 文件夹锁 → 忘记 PIN（重置）”会解除所有文件夹的锁定。不会删除书或笔记（→ 第 08 章）。</p></div>
+    <div class="qa-card" id="qa-slider" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">松开滑块后为什么没有跳页？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">点按预览图即可跳转。点按预览图外部或按返回键即可取消。</p></div>
+<div class="return"><a href="#s4">04　阅读（阅读界面操作）</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
     </div>
-<div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">书一直加载不完</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">如果书在一段时间后仍在加载，InkPress 会询问要继续等待还是返回书库。请选择“返回书库”后重新打开；云端书籍也请检查网络连接（→ 第 09 章）。</p></div>
+    <div class="qa-card" id="qa-return" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">怎样回到刚才读的那一页？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">从第 120 页跳到第 3 页后，点按屏幕中央，选择“返回第 120 页”，无需书签。</p></div>
+<div class="return"><a href="#s4">04　阅读（阅读界面操作）</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">文字太淡 / 不好阅读</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">在书的设置中提高对比度、开启黑白（抖动），并用自动裁剪放大（→ 第 04、05 章）。</p></div>
+    <div class="qa-card" id="qa-spread" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">横屏时为什么只显示一页？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">点按屏幕中央，在阅读设置中关闭连续滚动，再选择双页显示。若左右页不匹配，请调整配对。</p></div>
+<div class="return"><a href="#s5">05　版面设置</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-text" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">文字太淡 / 不好阅读</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">在书的设置中提高对比度、开启黑白（抖动），并用自动裁剪放大（→ 第 04、05 章）。</p></div>
+<div class="return"><a href="#s4">04　阅读（阅读界面操作）</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-ghost" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">屏幕上残留残影</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">请将“墨水屏刷新”设为自动或较短的间隔（→ 第 06 章）。</p></div>
+<div class="return"><a href="#s6">06　墨水屏优化</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-sleep" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">无法关闭屏幕（墨水屏设备）</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">请用阅读界面左上角的月亮图标休眠。首次需要开启无障碍功能。若没有图标，请确认设置 → 阅读 → “显示休眠（关闭屏幕）按钮”没有关闭（→ 第 06 章）。</p></div>
+<div class="return"><a href="#s6">06　墨水屏优化</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-rating" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">怎样评半颗星？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">要评 4.5 分，请点按第五颗星的左半边。再次点按同一位置可清除评分。</p></div>
+<div class="return"><a href="#s7">07　批注、书签与笔记</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-pin" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">忘记了文件夹的 PIN</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">“设置 → 文件夹锁 → 忘记 PIN（重置）”会解除所有文件夹的锁定。不会删除书或笔记（→ 第 08 章）。</p></div>
+<div class="return"><a href="#s8">08　文件夹锁（PIN 与指纹）</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-sync" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">无法在其他设备上继续阅读</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">请将两台设备连接到同一个 Dropbox 账户，并开启“同步阅读位置”（→ 第 09 章）。</p></div>
+<div class="return"><a href="#s9">09　云端同步（Dropbox 与家用服务器）</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-backup" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">备份中包含书籍吗？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">书籍文件需要单独复制。在旧设备上导出备份，在新设备上添加书架后再导入备份。</p></div>
+<div class="return"><a href="#s11">11　设置</a><a href="#s12">↑ 常见问题（FAQ）</a></div>
     </div>
   </div>
+<div class="return"><a href="#toc">↑ 目录</a></div>
 </section>
 
 <footer style="text-align:center;padding:34px 20px 6px;margin-top:4px;border-top:1px solid #ECE3D0;">
   <img src="/assets/inkpress-manual/icons/coffee.svg" alt="" style="width:30px;height:30px;display:block;margin:0 auto 12px;opacity:.7;">
   <p style="margin:0 auto;max-width:520px;font-size:15px;line-height:1.9;color:#56575A;">如果愿意支持开发，请通过应用中的 <strong style="color:#46474A;font-weight:700;">“设置 → 帮助与支持 → 在 Ko-fi 支持开发”</strong> 。一直以来非常感谢。</p>
-  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.3.8 ・ E-ink PDF / Comic Viewer</div>
+  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.4.0 ・ E-ink PDF / Comic Viewer</div>
 </footer>
 
 </td></tr></tbody>

@@ -42,6 +42,33 @@
 <title>InkPress 使用說明書</title>
 <style>.doc a.toc-link:hover{border-color:#FFD84D;background:#FFFBEF;transform:translateY(-1px)}</style>
 <style id="manual-wrap">.doc-frame{table-layout:fixed}.doc td,.doc th,.doc a,.doc span,.doc p,.doc li,.doc h1,.doc h2,.doc h3,.doc div{overflow-wrap:anywhere;hyphens:auto}</style>
+<style>
+.doc .jump,.doc .qa-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 22px;padding:0;list-style:none}
+.doc .jump a,.doc .qa-links a,.doc .return a{display:block;box-sizing:border-box;min-height:44px;padding:11px 12px;border-radius:10px;border:1px solid #dfcfab;background:#fffdf6;color:#51401c;line-height:1.55;font-size:15px;text-underline-offset:3px}
+.doc .jump a{font-weight:700;background:#fff3c9}
+.doc .return{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.doc .qa-card p,.doc .qa-card div{min-width:0}
+.doc .qa-card p{font-size:16px!important}
+.doc a:focus-visible,.doc .qa-card:target{outline:2px solid #594313;outline-offset:2px}
+.doc [id]{scroll-margin-top:10px}
+.doc a{color:#654800}
+.doc .toc-link span:first-child{color:#866400!important}
+.doc .manual-langs a{color:#695125!important}
+.doc .manual-langs span{background:#fff3c9!important;color:#473605!important}
+@media screen and (max-width:680px){
+.doc{padding:14px 10px!important}
+.doc section[id^=s]{padding:22px 14px!important}
+.doc .jump,.doc .qa-links,.doc .toc-block>div{grid-template-columns:1fr!important}
+.doc .qa-card{padding:15px 10px!important}
+.doc section table{width:100%!important;table-layout:fixed;min-width:0!important}
+.doc section td,.doc section th{white-space:normal!important;padding:9px 6px!important}
+.doc section td:first-child,.doc section th:first-child{width:35%!important}
+.doc [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+.doc h2{font-size:20px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.jump,.return,.qa-links{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -58,16 +85,17 @@
   <h1 style="margin:0 0 8px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:clamp(34px,6vw,54px);color:#3F4042;letter-spacing:.02em;line-height:1.16;">InkPress 使用說明書</h1>
   <p style="max-width:580px;margin:18px auto 22px;font-size:16px;line-height:2;color:#56575A;">為 BOOX 等 E-ink（電子紙）裝置最佳化的 PDF、漫畫與掃描書 <strong style="color:#46474A;font-weight:700;">安靜閱讀器</strong> 。它能抑制殘影與閃爍，讓你像讀紙本一樣平靜地閱讀。</p>
   <div style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;">
-    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">版本 1.3.8</span>
+    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">版本 1.4.0</span>
     <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">需要 Android 8.0 以上</span>
   </div>
 </header>
 
 <div style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:16px;padding:16px 22px;margin:0 0 32px;border-left:5px solid #FFD84D;">
-  <p style="margin:0;font-size:15.5px;line-height:1.85;color:#5C5746;">本說明書涵蓋所有功能。請從 <strong style="color:#46474A;font-weight:700;">目錄</strong> 直接跳到需要的主題。</p>
+  <p style="margin:0;font-size:15.5px;line-height:1.85;color:#5C5746;">第一次使用？先選擇書架，或直接點選下方的操作。</p>
+<nav class="jump"><a href="#s2">選擇書架</a><a href="#find">搜尋書籍與資料夾</a><a href="#s4">閱讀（閱讀畫面操作）</a><a href="#s12">疑難排解（FAQ）</a></nav>
 </div>
 
-<section class="toc-block" style="margin:0 0 36px;">
+<section id="toc" class="toc-block" style="margin:0 0 36px;">
   <h2 style="margin:0 0 16px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:22px;color:#46474A;display:flex;align-items:center;gap:10px;"><span style="width:9px;height:24px;border-radius:4px;background:#FFD84D;display:inline-block;"></span>目錄</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;">
     <a class="toc-link" href="#s1" style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:11px 15px;"><span style="flex:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#D9B41E;font-size:15px;min-width:22px;">01</span><span style="font-size:14.5px;color:#4A4B4D;">支援的檔案與裝置</span></a>
@@ -111,7 +139,7 @@
     </div>
     <div style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:16px;padding:18px 20px;border-top:4px solid #FFD84D;box-shadow:0 2px 12px rgba(140,115,60,.05);">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:22px;height:22px;flex:none;"><span style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#46474A;">雲端同步</span></div>
-      <p style="margin:0;font-size:13.5px;line-height:1.75;color:#6A6B6E;">連線 Dropbox 或 WebDAV（例如家用 NAS），就能在多台裝置上接續閱讀。</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.75;color:#6A6B6E;">Dropbox 可同步閱讀進度和筆記。WebDAV 可開啟書籍，但不會同步閱讀進度。</p>
     </div>
   </div>
 </section>
@@ -127,6 +155,7 @@
     <li style="position:relative;padding-left:24px;font-size:16px;line-height:1.85;color:#56575A;"><span style="position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">支援裝置</strong>：Android 8.0 以上。針對 BOOX/Onyx 等 E-ink 裝置最佳化（一般 Android 裝置也能使用）。</li>
     <li style="position:relative;padding-left:24px;font-size:16px;line-height:1.85;color:#56575A;"><span style="position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>加密的 PDF 只要輸入 <strong style="color:#46474A;font-weight:700;">密碼</strong>即可開啟。</li>
   </ul>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s2" data-screen-label="02 Getting started" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -134,7 +163,7 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">2</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">開始使用（設定書庫）</h2><img src="/assets/inkpress-manual/icons/new_folder.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">第一次啟動時會出現 <strong style="color:#46474A;font-weight:700;">入門導覽</strong>：(1) 選擇書架、(2) 開啟書、(3) 點左右翻頁閱讀。之後可從「設定 → 說明與支援 → 再看一次入門導覽」重新觀看。</p>
+  <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">設定 → 說明與支援 → 再看一次入門導覽</p>
   <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">初次使用的引導畫面，以及書架是空的時候，會出現範例書<strong style="color:#46474A;font-weight:700;">《旅貓　隔壁鎮的麵包》</strong>（彩色漫畫・15 頁）。點選「用這本書試讀看看」即可直接在閱讀畫面開啟。範例書會以裝置的語言顯示，不會留在書架、閱讀紀錄或小工具中。</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 22px;">
     <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:14px;text-align:center;break-inside:avoid;"><div style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:10px;height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;"><img src="/assets/inkpress-manual/icons/onboard_library.svg" alt="" style="height:52px;width:auto;"></div><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:11px;color:#D9B41E;letter-spacing:.06em;margin-bottom:2px;">STEP 1</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;color:#46474A;">選擇書架</div></div>
@@ -143,10 +172,11 @@
   </div>
   <h3 style="margin:22px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>登錄書庫資料夾</h3>
   <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;">
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">1</span>在空白畫面點「選擇資料夾」，或前往「設定 → 書架與檔案 → 變更書架 / 新增書架」。</li>
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">2</span>選擇裝置中放著書的資料夾（可登錄多個資料夾）。</li>
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">3</span>登錄後會自動讀取資料夾中的書，並產生封面縮圖。</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">1</span><b>選擇書架</b><br>設定 → 書架與檔案 → 新增書架</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">2</span>選擇存放書籍的資料夾，依照提示允許存取。</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">3</span>點書架上的書<br>點左右翻頁，點中央開啟選單</li>
   </ol>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s3" data-screen-label="03 Library" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -154,9 +184,11 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">3</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">使用書庫</h2><img src="/assets/inkpress-manual/icons/sort.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <h3 style="margin:4px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>開啟與尋找書籍</h3>
+  <h3 id="find" style="margin:4px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>開啟與尋找書籍</h3>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>點書即可開啟。點資料夾會進入其中，並可用上方的 <strong style="color:#46474A;font-weight:700;">首頁 / 返回</strong> 按鈕或裝置的返回鍵移動。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>點放大鏡搜尋所有書架或目前資料夾。隱藏序號後仍可用顯示名稱或原始檔名搜尋。點右側的資料夾可開啟所在位置。雲端僅顯示已同步的項目。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>搜尋書籍與資料夾 → 全部書架 / 目前資料夾</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>從畫面上方的 <strong style="color:#46474A;font-weight:700;">「最近讀過」卡片</strong> 可立即接續最近的書（點 × 可隱藏）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">下拉重新整理</strong> 即可重新讀取書庫（資料夾沒有變更時會很快完成）。</li>
   </ul>
@@ -164,6 +196,8 @@
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>用上方的 <strong style="color:#46474A;font-weight:700;">排序圖示</strong> 選擇名稱（A-Z / Z-A）、日期（由新到舊 / 由舊到新）或 <strong style="color:#46474A;font-weight:700;">自訂（手動）</strong>排序。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">拖放</strong>：長按書並拖曳即可調整順序。把書放到另一本書上就會 <strong style="color:#46474A;font-weight:700;">建立資料夾</strong> （會自動切換為自訂排序）。長按時書本會出現外框並稍微浮起，顯示「放開開啟選單 · 拖曳即可移動」：直接放開會開啟選單，移動手指則可拖曳。</li>
+    <li id="move" style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>長按書籍或資料夾，點「選擇目的地」，開啟目標資料夾並確認移動。整個資料夾的移動需儲存服務支援。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>選擇目的地 → 上一層 … → 移到這裡</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">多選</strong>：長按書 → 「多選」即可一次處理多本。</li>
   </ul>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>書的選單（長按）</h3>
@@ -188,7 +222,9 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>封面大小可選 <strong style="color:#46474A;font-weight:700;">小 / 中 / 大</strong> （設定 → 書架與檔案；放進設定首頁最上方的「常用」後，也能在那裡變更）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>縮圖下方的 <strong style="color:#46474A;font-weight:700;">檔名與副檔名</strong> 顯示可分別開關。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">隱藏開頭的編號</strong>（設定 → 書架與檔案）：把「001_」這類排序用的編號從顯示的名稱中隱藏，排序仍依名稱。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>可指定序號後的分隔符號。若只填「_」，「001_旅行」會顯示為「旅行」，而「100 Days」會保留數字。</li>
   </ul>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s4" data-screen-label="04 Reading" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -202,10 +238,10 @@
     <div style="display:flex;flex-wrap:wrap;gap:10px;">
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/sleep.png" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">休眠</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/list.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">目錄</span></div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/photo.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">設為封面</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/crop.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">自動裁切</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/settings.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">閱讀設定</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/photo.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">設為封面</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/tune.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">快速調整</span></div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/settings.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">書的設定</span></div>
     </div>
   </div>
   <h3 style="margin:22px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>翻頁</h3>
@@ -240,16 +276,20 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">鎖定縮放/位置</strong>：固定縮放倍率與位置，讓每一頁都以相同範圍閱讀（適合裁切掃描書的邊界）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">快速調整</strong>：一邊預覽效果，一邊當場調整對比、飽和度與黑白。</li>
   </ul>
-  <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>移動與導覽</h3>
+  <h3 id="jump" style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>移動與導覽</h3>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">點中央</strong> 會顯示上下方的選單列。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">目錄（TOC）</strong>：可從 PDF 的目錄分頁與 <strong style="color:#46474A;font-weight:700;">縮圖清單分頁</strong>跳轉。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">跳至頁碼</strong>：輸入數字即可前往該頁。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>放開滑桿後，點預覽圖即可跳頁。點外側或按返回可取消。跳頁後可從閱讀選單回到原來的頁面。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong>怎麼回到剛才讀的那一頁？</strong> 從第 120 頁跳到第 3 頁後，點一下畫面中央，選擇「返回第 120 頁」，不需要書籤。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>點上方的旋轉按鈕可切換直向與橫向。部分裝置只會旋轉閱讀畫面。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">「從頭開始」按鈕</strong>：位於下方選單左端，可回到第 1 頁（畫面較窄時會顯示為寫著「1」的紙張圖示）。</li>
   </ul>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>儲存進度</h3>
   <p style="margin:0;font-size:15.5px;line-height:1.9;color:#56575A;">切換應用程式或螢幕關閉時，閱讀位置會自動儲存，下次可從原處接續（也可透過「設定 → 閱讀 → 啟動時開啟上次的書」在啟動時自動開啟）。</p>
   <p style="margin:12px 0 0;font-size:15.5px;line-height:1.9;color:#56575A;">從其他應用程式（例如檔案管理）以「開啟方式」或「分享」開啟的書，會當作當場閱讀的書。閱讀位置和筆記會保留，再次開啟同一個檔案時可以接著讀，但不會出現在閱讀紀錄、小工具和「最近閱讀」中（其他應用程式給的讀取權限通常只在當下有效，之後可能無法再開啟）。想保留的書，可以按閱讀畫面上方的<strong style="color:#46474A;font-weight:700;">加入按鈕（↓）</strong>複製到書架。加入後會出現在書架、閱讀紀錄和小工具中，閱讀位置和筆記也會一併保留。</p>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s5" data-screen-label="05 Layout settings" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -291,6 +331,7 @@
     </tbody>
   </table>
   </div>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s6" data-screen-label="06 E-ink optimization" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -309,6 +350,7 @@
     <div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#7B6A45;font-size:14px;margin-bottom:5px;">🔒 關於隱私</div>
     <p style="margin:0;font-size:14.5px;line-height:1.8;color:#5C5746;">休眠功能使用裝置的 <strong style="color:#46474A;font-weight:700;">無障礙服務</strong> ，只有在 <strong style="color:#46474A;font-weight:700;">你開啟它時</strong>才會運作。它不會讀取螢幕內容，也不會收集或傳送任何資料。</p>
   </div>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s7" data-screen-label="07 Annotations, bookmarks &amp; notes" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -336,9 +378,11 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">橡皮擦與套索</strong>：擦除筆跡，或選取範圍來移動或刪除（大小可調）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">註記清單（書內）</strong>：列出這本書的所有書籤、筆記與手寫，並可直接跳轉。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">所有註記（跨書）</strong>：從書庫上方的註記圖示，依分頁（全部 / 書籤 / 筆記 / 手寫 / 紀錄）查看 <strong style="color:#46474A;font-weight:700;">所有書</strong> 的註記，並顯示數量。因移動資料夾等原因斷開的連結，可用「重新連結」復原。</li>
-    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">閱讀紀錄</strong>：從最後一頁出現的「記錄這本書」（或書架的長按選單），可留下開始與讀完的日期、★評分（可半顆）、感想及喜歡的頁面（從書籤中選）。每讀一次都會累積，並依月份列在「我的筆記」的「讀完」分頁。提示可在「設定 → 閱讀 → 在最後一頁顯示閱讀記錄提示」關閉。</li>
+    <li id="log" style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">閱讀紀錄</strong>：從最後一頁出現的「記錄這本書」（或書架的長按選單），可留下開始與讀完的日期、★評分（可半顆）、感想及喜歡的頁面（從書籤中選）。每讀一次都會累積，並依月份列在「我的筆記」的「讀完」分頁。提示可在「設定 → 閱讀 → 在最後一頁顯示閱讀記錄提示」關閉。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span>要給 4.5 分，請點選第五顆星的左半邊。再點一次同一位置即可清除評分。<br>我的筆記 → 讀完</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">匯出 / 匯入</strong>：以 JSON 匯出與匯入所有註記、紀錄與封面（換機時使用；在「設定 → 資料備份」）。</li>
   </ul>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s8" data-screen-label="08 Folder lock" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -375,6 +419,7 @@
     <div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#7B6A45;font-size:14px;margin-bottom:5px;">🔒 是窗簾，不是保險箱</div>
     <p style="margin:0;font-size:14.5px;line-height:1.8;color:#5C5746;">檔案本身不會加密。把裝置接上電腦或用其他檔案應用程式開啟，仍然看得到內容。請把它想成 <strong style="color:#46474A;font-weight:700;">窗簾而不是保險箱</strong> — 用來防止別人從旁偷看。</p>
   </div>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s9" data-screen-label="09 Cloud sync" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -382,12 +427,12 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">9</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">雲端同步（Dropbox 與家用伺服器）</h2><img src="/assets/inkpress-manual/icons/cloud.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <p style="margin:0 0 14px;font-size:16px;line-height:1.95;color:#56575A;">在多台裝置（例如手機與 E-ink 裝置）間延續閱讀狀態。</p>
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.95;color:#56575A;">Dropbox 可同步閱讀進度和筆記。WebDAV 可開啟書籍，但不會同步閱讀進度。</p>
   <div style="margin:0 0 18px;padding:18px;background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;break-inside:avoid;">
     <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
       <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:14px 18px;min-width:96px;"><img src="/assets/inkpress-manual/icons/book.svg" style="width:26px;height:26px;"><span style="font-size:12.5px;color:#56575A;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">手機</span></div>
       <div style="font-size:20px;color:#D9B41E;">⇄</div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFF8DD;border:1px solid #F0DC93;border-radius:12px;padding:14px 22px;min-width:110px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:28px;height:28px;"><span style="font-size:13px;color:#7A6310;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">Dropbox / NAS</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFF8DD;border:1px solid #F0DC93;border-radius:12px;padding:14px 22px;min-width:110px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:28px;height:28px;"><span style="font-size:13px;color:#7A6310;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">Dropbox</span></div>
       <div style="font-size:20px;color:#D9B41E;">⇄</div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:14px 18px;min-width:96px;"><img src="/assets/inkpress-manual/icons/book.svg" style="width:26px;height:26px;"><span style="font-size:12.5px;color:#56575A;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">E-ink 裝置</span></div>
     </div>
@@ -436,6 +481,7 @@
     <p style="margin:0 0 8px;font-size:14.5px;line-height:1.75;color:#5C5320;"><strong style="color:#46474A;font-weight:700;">閱讀位置與註記只透過 Dropbox 同步。</strong> 家用伺服器 / NAS 可當作書架使用，但不在同步範圍內。</p>
     <p style="margin:0;font-size:14.5px;line-height:1.75;color:#5C5320;">使用行動數據時，為了節省流量不會自動產生封面。</p>
   </div>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s10" data-screen-label="10 Widget" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -451,6 +497,7 @@
     <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:16px 18px;"><div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;"><img src="/assets/inkpress-manual/icons/home.svg" style="width:20px;height:20px;flex:none;"><span style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;">整合小工具</span></div><p style="margin:0;font-size:13.5px;line-height:1.7;color:#6A6B6E;">把以上內容整合顯示。</p></div>
   </div>
   <p style="margin:0;font-size:15.5px;line-height:1.9;color:#56575A;">可在「設定 → 小工具」或放置時的設定畫面調整 <strong style="color:#46474A;font-weight:700;">小工具的外觀</strong> ： <strong style="color:#46474A;font-weight:700;">背景透明 開/關、不透明度（0–100%）、文字大小（70–180%）</strong>。在 E-ink 上也容易閱讀的設計。</p>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s11" data-screen-label="11 Settings" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -473,12 +520,13 @@
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">顯示與外觀</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">應用程式主題（淺色 / 深色 / 跟隨系統）、閱讀背景色（白 / 黑）、頁面繪製方式（高畫質 / 效能優先）、E-ink 重新整理與重繪頻率（→ 第 06 章）</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">雲端與同步</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">連線 Dropbox 或家用伺服器 / NAS、同步閱讀位置、同步書籤·筆記·手寫、雲端開啟方式（→ 第 09 章）</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">小工具</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">一邊即時預覽一邊調整背景透明、不透明度與文字大小（→ 第 10 章）</td></tr>
-      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">資料備份</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">點一下可選「匯出到檔案」與「從檔案匯入」兩種。對象為筆記、書籤與封面設定，不包含書本身</td></tr>
+      <tr id="backup" style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">資料備份</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">點一下可選「匯出到檔案」與「從檔案匯入」兩種。對象為筆記、書籤與封面設定，不包含書本身</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">說明與支援</td><td style="padding:12px 14px;color:#56575A;line-height:1.7;">開啟使用說明、再看一次入門導覽、在 Ko-fi 支持開發，以及版本資訊</td></tr>
     </tbody>
   </table>
   </div>
   <p style="margin:16px 0 0;font-size:15.5px;line-height:1.9;color:#56575A;">需要較長說明的項目，標題旁會有 <strong style="color:#46474A;font-weight:700;">「？」</strong> （「這是什麼？」）。只有點按時才會顯示說明，平常清單也能保持清爽。</p>
+<div class="return"><a href="#toc">↑ 目錄</a><a href="#s12">疑難排解（FAQ）</a></div>
 </section>
 
 <section id="s12" data-screen-label="12 FAQ" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -486,46 +534,107 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">12</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">疑難排解（FAQ）</h2><img src="/assets/inkpress-manual/icons/info.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
+<ol class="qa-links">
+<li><a href="#qa-shelf">01　書沒有顯示出來</a></li>
+<li><a href="#qa-search">02　為什麼搜尋不到書？</a></li>
+<li><a href="#qa-hidden">03　刪除後檔案還在 / 不想刪除檔案</a></li>
+<li><a href="#qa-move">04　為什麼無法移動資料夾？</a></li>
+<li><a href="#qa-loading">05　書一直載入不完</a></li>
+<li><a href="#qa-slider">06　放開滑桿後為什麼沒有跳頁？</a></li>
+<li><a href="#qa-return">07　怎麼回到剛才讀的那一頁？</a></li>
+<li><a href="#qa-spread">08　橫向時為什麼只顯示一頁？</a></li>
+<li><a href="#qa-text">09　文字太淡 / 不好閱讀</a></li>
+<li><a href="#qa-ghost">10　畫面留有殘影</a></li>
+<li><a href="#qa-sleep">11　無法關閉螢幕（E-ink 裝置）</a></li>
+<li><a href="#qa-rating">12　怎麼給半顆星？</a></li>
+<li><a href="#qa-pin">13　忘記資料夾的 PIN</a></li>
+<li><a href="#qa-sync">14　無法在其他裝置接續閱讀</a></li>
+<li><a href="#qa-backup">15　備份包含書籍嗎？</a></li>
+</ol>
   <div style="display:flex;flex-direction:column;gap:14px;">
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">書沒有顯示出來</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">請確認「設定 → 書架與檔案」中已登錄書庫資料夾，再下拉重新整理書庫。不支援的格式不會顯示（→ 第 01 章）。</p></div>
+    <div class="qa-card" id="qa-shelf" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">書沒有顯示出來</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">請確認「設定 → 書架與檔案」中已登錄書庫資料夾，再下拉重新整理書庫。不支援的格式不會顯示（→ 第 01 章）。</p></div>
+<div class="return"><a href="#s1">01　支援的檔案與裝置</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">刪除後檔案還在 / 不想刪除檔案</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">預設的刪除只會從書庫隱藏。若要完全刪除，請開啟「允許刪除檔案本身」（→ 第 03 章）。隱藏的書可從「設定 → 書架與檔案 → 還原隱藏的書」還原。</p></div>
+    <div class="qa-card" id="qa-search" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">為什麼搜尋不到書？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">在所有書架中輸入部分書名或原始檔名。請先解鎖上鎖的資料夾。雲端只會顯示已同步的項目。</p></div>
+<div class="return"><a href="#s3">03　使用書庫</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">無法在其他裝置接續閱讀</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">請將兩台裝置連線到同一個 Dropbox 帳戶，並開啟「同步閱讀位置」（→ 第 09 章）。</p></div>
+    <div class="qa-card" id="qa-hidden" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">刪除後檔案還在 / 不想刪除檔案</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">預設的刪除只會從書庫隱藏。若要完全刪除，請開啟「允許刪除檔案本身」（→ 第 03 章）。隱藏的書可從「設定 → 書架與檔案 → 還原隱藏的書」還原。</p></div>
+<div class="return"><a href="#s3">03　使用書庫</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">畫面留有殘影</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">請將「E-ink 重新整理」設為自動或較短的間隔（→ 第 06 章）。</p></div>
+    <div class="qa-card" id="qa-move" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">為什麼無法移動資料夾？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">請選擇沒有同名項目的其他資料夾。不能移到自己或自己的子資料夾。若儲存位置不支援移動整個資料夾，請逐本移動。</p></div>
+<div class="return"><a href="#s3">03　使用書庫</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">無法關閉螢幕（E-ink 裝置）</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">請用閱讀畫面左上角的月亮圖示休眠。第一次需要開啟無障礙功能。若沒有圖示，請確認設定 → 閱讀 → 「顯示休眠（關閉螢幕）按鈕」沒有關閉（→ 第 06 章）。</p></div>
+    <div class="qa-card" id="qa-loading" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">書一直載入不完</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">若書在一段時間後仍在載入，InkPress 會詢問要繼續等待還是返回書庫。請選「返回書庫」再重新開啟；雲端書籍也請確認連線狀態（→ 第 09 章）。</p></div>
+<div class="return"><a href="#s9">09　雲端同步（Dropbox 與家用伺服器）</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">忘記資料夾的 PIN</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">「設定 → 資料夾鎖定 → 忘記 PIN（重設）」會解除所有資料夾的鎖定。不會刪除書或筆記（→ 第 08 章）。</p></div>
+    <div class="qa-card" id="qa-slider" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">放開滑桿後為什麼沒有跳頁？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">點一下預覽圖即可跳頁。點選預覽圖外部或按返回鍵即可取消。</p></div>
+<div class="return"><a href="#s4">04　閱讀（閱讀畫面操作）</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
     </div>
-<div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">書一直載入不完</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">若書在一段時間後仍在載入，InkPress 會詢問要繼續等待還是返回書庫。請選「返回書庫」再重新開啟；雲端書籍也請確認連線狀態（→ 第 09 章）。</p></div>
+    <div class="qa-card" id="qa-return" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">怎麼回到剛才讀的那一頁？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">從第 120 頁跳到第 3 頁後，點一下畫面中央，選擇「返回第 120 頁」，不需要書籤。</p></div>
+<div class="return"><a href="#s4">04　閱讀（閱讀畫面操作）</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">文字太淡 / 不好閱讀</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">在書的設定中提高對比、開啟黑白（抖色），並用自動裁切放大（→ 第 04、05 章）。</p></div>
+    <div class="qa-card" id="qa-spread" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">橫向時為什麼只顯示一頁？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">點一下畫面中央，在閱讀設定中關閉連續捲動，再選擇雙頁顯示。若左右頁不相符，請調整配對。</p></div>
+<div class="return"><a href="#s5">05　版面設定</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-text" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">文字太淡 / 不好閱讀</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">在書的設定中提高對比、開啟黑白（抖色），並用自動裁切放大（→ 第 04、05 章）。</p></div>
+<div class="return"><a href="#s4">04　閱讀（閱讀畫面操作）</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-ghost" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">畫面留有殘影</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">請將「E-ink 重新整理」設為自動或較短的間隔（→ 第 06 章）。</p></div>
+<div class="return"><a href="#s6">06　E-ink 最佳化</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-sleep" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">無法關閉螢幕（E-ink 裝置）</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">請用閱讀畫面左上角的月亮圖示休眠。第一次需要開啟無障礙功能。若沒有圖示，請確認設定 → 閱讀 → 「顯示休眠（關閉螢幕）按鈕」沒有關閉（→ 第 06 章）。</p></div>
+<div class="return"><a href="#s6">06　E-ink 最佳化</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-rating" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">怎麼給半顆星？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">要給 4.5 分，請點選第五顆星的左半邊。再點一次同一位置即可清除評分。</p></div>
+<div class="return"><a href="#s7">07　註記、書籤與筆記</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-pin" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">忘記資料夾的 PIN</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">「設定 → 資料夾鎖定 → 忘記 PIN（重設）」會解除所有資料夾的鎖定。不會刪除書或筆記（→ 第 08 章）。</p></div>
+<div class="return"><a href="#s8">08　資料夾鎖定（PIN 與指紋）</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-sync" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">無法在其他裝置接續閱讀</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">請將兩台裝置連線到同一個 Dropbox 帳戶，並開啟「同步閱讀位置」（→ 第 09 章）。</p></div>
+<div class="return"><a href="#s9">09　雲端同步（Dropbox 與家用伺服器）</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
+    </div>
+    <div class="qa-card" id="qa-backup" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">備份包含書籍嗎？</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">書籍檔案需要另外複製。請在舊裝置匯出備份，在新裝置新增書架後再匯入備份。</p></div>
+<div class="return"><a href="#s11">11　設定</a><a href="#s12">↑ 疑難排解（FAQ）</a></div>
     </div>
   </div>
+<div class="return"><a href="#toc">↑ 目錄</a></div>
 </section>
 
 <footer style="text-align:center;padding:34px 20px 6px;margin-top:4px;border-top:1px solid #ECE3D0;">
   <img src="/assets/inkpress-manual/icons/coffee.svg" alt="" style="width:30px;height:30px;display:block;margin:0 auto 12px;opacity:.7;">
   <p style="margin:0 auto;max-width:520px;font-size:15px;line-height:1.9;color:#56575A;">如果願意支持開發，請從應用程式的 <strong style="color:#46474A;font-weight:700;">「設定 → 說明與支援 → 在 Ko-fi 支持開發」</strong> 。一直以來非常感謝。</p>
-  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.3.8 ・ E-ink PDF / Comic Viewer</div>
+  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.4.0 ・ E-ink PDF / Comic Viewer</div>
 </footer>
 
 </td></tr></tbody>

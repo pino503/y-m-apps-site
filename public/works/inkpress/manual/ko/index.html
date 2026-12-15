@@ -42,6 +42,33 @@
 <title>InkPress 사용 설명서</title>
 <style>.doc a.toc-link:hover{border-color:#FFD84D;background:#FFFBEF;transform:translateY(-1px)}</style>
 <style id="manual-wrap">.doc-frame{table-layout:fixed}.doc td,.doc th,.doc a,.doc span,.doc p,.doc li,.doc h1,.doc h2,.doc h3,.doc div{overflow-wrap:anywhere;hyphens:auto}</style>
+<style>
+.doc .jump,.doc .qa-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 22px;padding:0;list-style:none}
+.doc .jump a,.doc .qa-links a,.doc .return a{display:block;box-sizing:border-box;min-height:44px;padding:11px 12px;border-radius:10px;border:1px solid #dfcfab;background:#fffdf6;color:#51401c;line-height:1.55;font-size:15px;text-underline-offset:3px}
+.doc .jump a{font-weight:700;background:#fff3c9}
+.doc .return{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.doc .qa-card p,.doc .qa-card div{min-width:0}
+.doc .qa-card p{font-size:16px!important}
+.doc a:focus-visible,.doc .qa-card:target{outline:2px solid #594313;outline-offset:2px}
+.doc [id]{scroll-margin-top:10px}
+.doc a{color:#654800}
+.doc .toc-link span:first-child{color:#866400!important}
+.doc .manual-langs a{color:#695125!important}
+.doc .manual-langs span{background:#fff3c9!important;color:#473605!important}
+@media screen and (max-width:680px){
+.doc{padding:14px 10px!important}
+.doc section[id^=s]{padding:22px 14px!important}
+.doc .jump,.doc .qa-links,.doc .toc-block>div{grid-template-columns:1fr!important}
+.doc .qa-card{padding:15px 10px!important}
+.doc section table{width:100%!important;table-layout:fixed;min-width:0!important}
+.doc section td,.doc section th{white-space:normal!important;padding:9px 6px!important}
+.doc section td:first-child,.doc section th:first-child{width:35%!important}
+.doc [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+.doc h2{font-size:20px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.jump,.return,.qa-links{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -58,16 +85,17 @@
   <h1 style="margin:0 0 8px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:clamp(34px,6vw,54px);color:#3F4042;letter-spacing:.02em;line-height:1.16;">InkPress 사용 설명서</h1>
   <p style="max-width:580px;margin:18px auto 22px;font-size:16px;line-height:2;color:#56575A;">BOOX 같은 E-ink(전자 종이) 기기에 맞춰 최적화한 PDF·만화·스캔 도서용 <strong style="color:#46474A;font-weight:700;">조용한 뷰어</strong> 입니다. 잔상과 깜빡임을 줄여 종이처럼 차분하게 읽을 수 있습니다.</p>
   <div style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;">
-    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">버전 1.3.8</span>
+    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">버전 1.4.0</span>
     <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">Android 8.0 이상 필요</span>
   </div>
 </header>
 
 <div style="background:#F6F1E6;border:1px solid #E7DCC4;border-radius:16px;padding:16px 22px;margin:0 0 32px;border-left:5px solid #FFD84D;">
-  <p style="margin:0;font-size:15.5px;line-height:1.85;color:#5C5746;">이 설명서는 모든 기능을 다룹니다. <strong style="color:#46474A;font-weight:700;">목차</strong> 에서 필요한 항목으로 바로 이동하세요.</p>
+  <p style="margin:0;font-size:15.5px;line-height:1.85;color:#5C5746;">처음이라면 책장부터 선택하세요. 아래에서 원하는 작업으로 바로 갈 수 있습니다.</p>
+<nav class="jump"><a href="#s2">책장 고르기</a><a href="#find">책 및 폴더 검색</a><a href="#s4">읽기 (읽기 화면 조작)</a><a href="#s12">문제 해결 (FAQ)</a></nav>
 </div>
 
-<section class="toc-block" style="margin:0 0 36px;">
+<section id="toc" class="toc-block" style="margin:0 0 36px;">
   <h2 style="margin:0 0 16px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:22px;color:#46474A;display:flex;align-items:center;gap:10px;"><span style="width:9px;height:24px;border-radius:4px;background:#FFD84D;display:inline-block;"></span>목차</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;">
     <a class="toc-link" href="#s1" style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:11px 15px;"><span style="flex:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#D9B41E;font-size:15px;min-width:22px;">01</span><span style="font-size:14.5px;color:#4A4B4D;">지원 파일과 기기</span></a>
@@ -111,7 +139,7 @@
     </div>
     <div style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:16px;padding:18px 20px;border-top:4px solid #FFD84D;box-shadow:0 2px 12px rgba(140,115,60,.05);">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:22px;height:22px;flex:none;"><span style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#46474A;">클라우드 동기화</span></div>
-      <p style="margin:0;font-size:13.5px;line-height:1.75;color:#6A6B6E;">Dropbox나 WebDAV(예: 가정용 NAS)를 연결하면 여러 기기에서 읽던 곳부터 이어 읽을 수 있습니다.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.75;color:#6A6B6E;">Dropbox는 읽던 위치와 메모를 동기화합니다. WebDAV에서는 책을 열 수 있지만 읽던 위치는 동기화되지 않습니다.</p>
     </div>
   </div>
 </section>
@@ -127,6 +155,7 @@
     <li style="position:relative;padding-left:24px;font-size:16px;line-height:1.85;color:#56575A;"><span style="position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">지원 기기</strong>: Android 8.0 이상. BOOX/Onyx 같은 E-ink 기기에 최적화(일반 Android 기기에서도 동작).</li>
     <li style="position:relative;padding-left:24px;font-size:16px;line-height:1.85;color:#56575A;"><span style="position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>암호화된 PDF는 <strong style="color:#46474A;font-weight:700;">비밀번호</strong>를 입력하면 열 수 있습니다.</li>
   </ul>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s2" data-screen-label="02 Getting started" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -134,7 +163,7 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">2</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">시작하기 (서재 설정)</h2><img src="/assets/inkpress-manual/icons/new_folder.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">처음 실행하면 <strong style="color:#46474A;font-weight:700;">시작 안내</strong>가 나타납니다: (1) 책장 고르기, (2) 책 열기, (3) 왼쪽이나 오른쪽을 눌러 읽기. 나중에 「설정 → 도움말과 지원 → 시작 안내 다시 보기」에서 다시 볼 수 있습니다.</p>
+  <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">설정 → 도움말과 지원 → 시작 안내 다시 보기</p>
   <p style="margin:0 0 8px;font-size:16px;line-height:1.95;color:#56575A;">첫 실행 가이드와 책장이 비어 있을 때의 화면에는 견본 책 <strong style="color:#46474A;font-weight:700;">「여행 고양이: 옆 마을의 빵」</strong>(컬러 만화 · 15페이지)이 있습니다. 「이 책으로 읽어 보기」를 누르면 바로 읽기 화면에서 열립니다. 견본은 기기의 언어로 표시되며 책장·기록·위젯에는 남지 않습니다.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 22px;">
     <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:14px;text-align:center;break-inside:avoid;"><div style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:10px;height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;"><img src="/assets/inkpress-manual/icons/onboard_library.svg" alt="" style="height:52px;width:auto;"></div><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:11px;color:#D9B41E;letter-spacing:.06em;margin-bottom:2px;">STEP 1</div><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;color:#46474A;">책장 고르기</div></div>
@@ -143,10 +172,11 @@
   </div>
   <h3 style="margin:22px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>서재 폴더 등록하기</h3>
   <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;">
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">1</span>빈 화면에서 「폴더 선택」을 누르거나 「설정 → 책장과 파일 → 책장 변경 / 책장 추가」로 이동합니다.</li>
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">2</span>기기에서 책이 들어 있는 폴더를 선택합니다(여러 폴더를 등록할 수 있습니다).</li>
-    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">3</span>등록하면 폴더 안의 책을 자동으로 읽어 들이고 표지 썸네일을 만듭니다.</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">1</span><b>책장 고르기</b><br>설정 → 책장과 파일 → 책장 추가</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">2</span>책이 있는 폴더를 선택하고 접근을 허용하세요.</li>
+    <li style="position:relative;padding-left:40px;font-size:16px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#FFF3C9;border:1px solid #F0DC93;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;">3</span>책장에서 책을 누르세요<br>왼쪽/오른쪽을 눌러 읽고, 가운데를 누르면 메뉴</li>
   </ol>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s3" data-screen-label="03 Library" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -154,9 +184,11 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">3</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">서재 사용하기</h2><img src="/assets/inkpress-manual/icons/sort.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <h3 style="margin:4px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>책 열기와 찾기</h3>
+  <h3 id="find" style="margin:4px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>책 열기와 찾기</h3>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>책을 누르면 열립니다. 폴더를 누르면 안으로 들어가며, 위쪽의 <strong style="color:#46474A;font-weight:700;">홈 / 뒤로</strong> 버튼이나 기기의 뒤로 키로 이동합니다.</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>돋보기를 눌러 모든 책장이나 현재 폴더를 검색하세요. 번호를 숨겨도 표시된 제목과 원래 파일명으로 찾을 수 있습니다. 오른쪽 폴더를 누르면 저장 위치가 열립니다. 클라우드는 동기화된 항목만 표시됩니다.</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>책 및 폴더 검색 → 전체 책장 / 현재 폴더</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>화면 위쪽의 <strong style="color:#46474A;font-weight:700;">「최근 읽은 책」 카드</strong> 에서 가장 최근 책을 바로 이어 읽을 수 있습니다(× 를 누르면 숨김).</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">아래로 당겨 새로 고침</strong> 하면 서재를 다시 읽어 들입니다(폴더에 변화가 없으면 빠르게 끝납니다).</li>
   </ul>
@@ -164,6 +196,8 @@
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>위쪽의 <strong style="color:#46474A;font-weight:700;">정렬 아이콘</strong> 으로 이름(가-하 / 하-가), 날짜(최신순 / 오래된순), <strong style="color:#46474A;font-weight:700;">사용자 정렬(수동)</strong>중에서 고릅니다.</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">드래그 앤 드롭</strong>: 책을 길게 눌러 끌면 순서를 바꿀 수 있습니다. 책을 다른 책 위에 놓으면 <strong style="color:#46474A;font-weight:700;">폴더가 만들어집니다</strong> (자동으로 사용자 정렬로 바뀝니다). 길게 누르면 책에 테두리가 생기고 살짝 떠오르며 '손을 떼면 메뉴 · 움직이면 이동'이 표시됩니다. 그대로 떼면 메뉴, 손가락을 움직이면 이동입니다.</li>
+    <li id="move" style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>책이나 폴더를 길게 누르고 ‘이동할 폴더 선택’을 누른 다음 대상 폴더를 열고 이동을 확인하세요. 폴더 전체 이동은 저장소가 지원할 때만 가능합니다.</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>이동할 폴더 선택 → 위로 … → 여기로 이동</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">여러 개 선택</strong>: 책을 길게 누르기 → 「여러 개 선택」으로 여러 권을 한꺼번에 처리합니다.</li>
   </ul>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>책별 메뉴 (길게 누르기)</h3>
@@ -188,7 +222,9 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>표지 크기는 <strong style="color:#46474A;font-weight:700;">작게 / 보통 / 크게</strong> 중에서 고릅니다(설정 → 책장과 파일. 설정 홈 맨 위의 「즐겨찾기」에 넣으면 거기서도 바꿀 수 있습니다).</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>썸네일 아래의 <strong style="color:#46474A;font-weight:700;">파일 이름과 확장자</strong> 표시는 각각 켜고 끌 수 있습니다.</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">앞의 번호 숨기기</strong>(설정 → 책장과 파일): '001_' 같은 정렬용 번호를 표시되는 이름에서 숨깁니다. 순서는 이름순 그대로입니다.</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>번호 뒤의 구분 기호를 지정하세요. ‘_’만 입력하면 ‘001_여행’은 ‘여행’으로 보이고 ‘100 Days’의 숫자는 남습니다.</li>
   </ul>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s4" data-screen-label="04 Reading" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -202,10 +238,10 @@
     <div style="display:flex;flex-wrap:wrap;gap:10px;">
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/sleep.png" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">절전</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/list.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">목차</span></div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/photo.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">표지로 설정</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/crop.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">자동 자르기</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/settings.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">읽기 설정</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/photo.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">표지로 설정</span></div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/tune.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">빠른 조정</span></div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:80px;"><div style="width:46px;height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #EFE6D3;display:flex;align-items:center;justify-content:center;"><img src="/assets/inkpress-manual/icons/settings.svg" style="width:24px;height:24px;"></div><span style="font-size:11.5px;color:#56575A;text-align:center;line-height:1.3;">책 설정</span></div>
     </div>
   </div>
   <h3 style="margin:22px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>페이지 넘기기</h3>
@@ -240,16 +276,20 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">확대/위치 고정</strong>: 확대 배율과 위치를 고정해 모든 페이지를 같은 범위로 읽습니다(스캔 도서의 여백 자르기에 편리).</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">빠른 조정</strong>: 결과를 미리 보면서 대비·채도·흑백을 바로 조정합니다.</li>
   </ul>
-  <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>이동과 탐색</h3>
+  <h3 id="jump" style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>이동과 탐색</h3>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">가운데를 누르면</strong> 위아래 메뉴 바가 나타납니다.</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">목차(TOC)</strong>: PDF의 목차 탭과 <strong style="color:#46474A;font-weight:700;">썸네일 목록 탭</strong>에서 이동합니다.</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">페이지 번호로 이동</strong>: 번호를 입력하면 그 페이지로 갑니다.</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>슬라이더에서 손을 뗀 뒤 미리보기를 누르면 이동합니다. 바깥을 누르거나 뒤로 가면 취소됩니다. 이동 후에는 읽기 메뉴에서 원래 페이지로 돌아갈 수 있습니다.</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong>읽던 페이지로 돌아가려면?</strong> 120쪽에서 3쪽으로 이동한 뒤 화면 중앙을 누르고 ‘120페이지로 돌아가기’을 선택하세요. 책갈피가 필요 없습니다.</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>상단 회전 버튼으로 가로와 세로를 전환합니다. 일부 기기에서는 읽기 화면만 회전합니다.</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">'처음부터' 버튼</strong>: 아래 메뉴 왼쪽 끝에 있으며 1페이지로 돌아갑니다(좁은 화면에서는 '1'이 적힌 종이 아이콘으로 표시됩니다).</li>
   </ul>
   <h3 style="margin:24px 0 12px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:18px;color:#4A4B4D;display:flex;align-items:center;gap:9px;"><span style="width:7px;height:18px;border-radius:3px;background:#FFD84D;display:inline-block;"></span>진행 상황 저장</h3>
   <p style="margin:0;font-size:15.5px;line-height:1.9;color:#56575A;">앱을 전환하거나 화면이 꺼지면 읽은 위치가 자동 저장되어 다음에 이어 읽을 수 있습니다(「설정 → 읽기 → 시작할 때 마지막 책 열기」로 시작 시 자동으로 열 수도 있습니다).</p>
   <p style="margin:12px 0 0;font-size:15.5px;line-height:1.9;color:#56575A;">다른 앱(파일 관리자 등)에서 「다음으로 열기」나 「공유」로 연 책은 그 자리에서 읽는 책으로 취급합니다. 읽던 위치와 메모는 기억하므로 같은 파일을 다시 열면 이어서 읽을 수 있지만, 기록·위젯·「최근 읽은 책」에는 나타나지 않습니다(다른 앱이 주는 읽기 권한은 보통 그때뿐이라 나중에 다시 열 수 없기 때문입니다). 보관하고 싶은 책은 읽기 화면 위의 <strong style="color:#46474A;font-weight:700;">추가 버튼(↓)</strong>으로 책장에 복사할 수 있습니다. 추가한 책은 책장·기록·위젯에 나타나며, 읽던 위치와 메모도 이어집니다.</p>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s5" data-screen-label="05 Layout settings" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -291,6 +331,7 @@
     </tbody>
   </table>
   </div>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s6" data-screen-label="06 E-ink optimization" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -309,6 +350,7 @@
     <div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#7B6A45;font-size:14px;margin-bottom:5px;">🔒 개인정보에 대해</div>
     <p style="margin:0;font-size:14.5px;line-height:1.8;color:#5C5746;">절전 기능은 기기의 <strong style="color:#46474A;font-weight:700;">접근성 서비스</strong> 를 사용하며, <strong style="color:#46474A;font-weight:700;">직접 켰을 때만</strong>동작합니다. 화면 내용을 읽지 않으며 어떤 데이터도 수집하거나 전송하지 않습니다.</p>
   </div>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s7" data-screen-label="07 Annotations, bookmarks &amp; notes" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -336,9 +378,11 @@
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">지우개와 올가미</strong>: 그린 것을 지우거나, 범위를 선택해 옮기거나 삭제합니다(크기 조정 가능).</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">주석 목록(책 안)</strong>: 그 책의 책갈피·메모·손글씨를 모두 보여 주고 바로 이동합니다.</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">전체 주석 보기(책 전체)</strong>: 서재 위쪽의 주석 아이콘에서 <strong style="color:#46474A;font-weight:700;">모든 책</strong> 의 주석을 탭(전체 / 책갈피 / 메모 / 손글씨 / 기록)별로 개수와 함께 볼 수 있습니다. 폴더 이동 등으로 끊긴 연결은 「다시 연결」로 복구합니다.</li>
-    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">독서 기록</strong>: 마지막 페이지에 나오는 '이 책의 기록 남기기'(또는 책장의 길게 누르기 메뉴)에서 읽기 시작한 날, 다 읽은 날, ★ 별점(반 개 단위), 감상, 좋아하는 페이지(책갈피에서 선택)를 남길 수 있습니다. 읽을 때마다 회차가 쌓이고, 내 메모의 '완독' 탭에 월별로 정리됩니다. 안내는 '설정 → 읽기 → 마지막 페이지에서 독서 기록 안내 표시'에서 끌 수 있습니다.</li>
+    <li id="log" style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">독서 기록</strong>: 마지막 페이지에 나오는 '이 책의 기록 남기기'(또는 책장의 길게 누르기 메뉴)에서 읽기 시작한 날, 다 읽은 날, ★ 별점(반 개 단위), 감상, 좋아하는 페이지(책갈피에서 선택)를 남길 수 있습니다. 읽을 때마다 회차가 쌓이고, 내 메모의 '완독' 탭에 월별로 정리됩니다. 안내는 '설정 → 읽기 → 마지막 페이지에서 독서 기록 안내 표시'에서 끌 수 있습니다.</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span>4.5점을 주려면 다섯 번째 별의 왼쪽 절반을 누르세요. 같은 곳을 다시 누르면 평점이 지워집니다.<br>내 메모 → 완독</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">내보내기 / 가져오기</strong>: 모든 주석·기록·표지를 JSON으로 내보내고 가져옵니다(기기 변경용. 「설정 → 데이터 백업」).</li>
   </ul>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s8" data-screen-label="08 Folder lock" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -375,6 +419,7 @@
     <div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;color:#7B6A45;font-size:14px;margin-bottom:5px;">🔒 금고가 아니라 커튼</div>
     <p style="margin:0;font-size:14.5px;line-height:1.8;color:#5C5746;">파일 자체는 암호화되지 않습니다. 기기를 컴퓨터에 연결하거나 다른 파일 앱으로 열면 내용을 볼 수 있습니다. <strong style="color:#46474A;font-weight:700;">금고라기보다는 커튼</strong> 이라고 생각해 주세요 — 옆에서 슬쩍 보는 것을 막기 위한 기능입니다.</p>
   </div>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s9" data-screen-label="09 Cloud sync" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -382,12 +427,12 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">9</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">클라우드 동기화 (Dropbox·홈 서버)</h2><img src="/assets/inkpress-manual/icons/cloud.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
-  <p style="margin:0 0 14px;font-size:16px;line-height:1.95;color:#56575A;">여러 기기(예: 휴대폰과 E-ink 기기)에서 읽기 상태를 이어 갑니다.</p>
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.95;color:#56575A;">Dropbox는 읽던 위치와 메모를 동기화합니다. WebDAV에서는 책을 열 수 있지만 읽던 위치는 동기화되지 않습니다.</p>
   <div style="margin:0 0 18px;padding:18px;background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;break-inside:avoid;">
     <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
       <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:14px 18px;min-width:96px;"><img src="/assets/inkpress-manual/icons/book.svg" style="width:26px;height:26px;"><span style="font-size:12.5px;color:#56575A;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">휴대폰</span></div>
       <div style="font-size:20px;color:#D9B41E;">⇄</div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFF8DD;border:1px solid #F0DC93;border-radius:12px;padding:14px 22px;min-width:110px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:28px;height:28px;"><span style="font-size:13px;color:#7A6310;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">Dropbox / NAS</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFF8DD;border:1px solid #F0DC93;border-radius:12px;padding:14px 22px;min-width:110px;"><img src="/assets/inkpress-manual/icons/cloud.svg" style="width:28px;height:28px;"><span style="font-size:13px;color:#7A6310;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">Dropbox</span></div>
       <div style="font-size:20px;color:#D9B41E;">⇄</div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:7px;background:#FFFFFF;border:1px solid #EFE6D3;border-radius:12px;padding:14px 18px;min-width:96px;"><img src="/assets/inkpress-manual/icons/book.svg" style="width:26px;height:26px;"><span style="font-size:12.5px;color:#56575A;font-weight:700;font-family:'Zen Maru Gothic',sans-serif;">E-ink 기기</span></div>
     </div>
@@ -436,6 +481,7 @@
     <p style="margin:0 0 8px;font-size:14.5px;line-height:1.75;color:#5C5320;"><strong style="color:#46474A;font-weight:700;">읽은 위치와 주석은 Dropbox로만 동기화됩니다.</strong> 홈 서버 / NAS는 책장으로 쓸 수 있지만 동기화 대상은 아닙니다.</p>
     <p style="margin:0;font-size:14.5px;line-height:1.75;color:#5C5320;">모바일 데이터에서는 데이터 절약을 위해 표지를 자동으로 만들지 않습니다.</p>
   </div>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s10" data-screen-label="10 Widget" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -451,6 +497,7 @@
     <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:16px 18px;"><div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;"><img src="/assets/inkpress-manual/icons/home.svg" style="width:20px;height:20px;flex:none;"><span style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;">통합 위젯</span></div><p style="margin:0;font-size:13.5px;line-height:1.7;color:#6A6B6E;">위의 내용을 한데 모아 표시합니다.</p></div>
   </div>
   <p style="margin:0;font-size:15.5px;line-height:1.9;color:#56575A;">「설정 → 위젯」이나 배치할 때의 설정 화면에서 <strong style="color:#46474A;font-weight:700;">위젯의 모양</strong> 을 조정할 수 있습니다: <strong style="color:#46474A;font-weight:700;">배경 투명 켜기/끄기, 불투명도(0~100%), 글자 크기(70~180%)</strong>. E-ink에서도 보기 쉬운 디자인입니다.</p>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s11" data-screen-label="11 Settings" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -473,12 +520,13 @@
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">화면과 모양</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">앱 테마(라이트 / 다크 / 시스템), 읽기 배경색(흰색 / 검은색), 페이지 그리기 방식(고화질 / 성능 우선), E-ink 새로 고침과 다시 그리는 빈도(→ 6장)</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">클라우드와 동기화</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">Dropbox나 홈 서버 / NAS 연결, 읽은 위치 동기화, 책갈피·메모·손글씨 동기화, 클라우드에서 여는 방식(→ 9장)</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">위젯</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">배경 투명, 불투명도, 글자 크기를 실시간 미리보기로 조정(→ 10장)</td></tr>
-      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">데이터 백업</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">누르면 「파일로 내보내기」와 「파일에서 가져오기」 두 가지를 고를 수 있습니다. 메모·책갈피·표지 설정이 대상이며 책 자체는 포함되지 않습니다</td></tr>
+      <tr id="backup" style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">데이터 백업</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">누르면 「파일로 내보내기」와 「파일에서 가져오기」 두 가지를 고를 수 있습니다. 메모·책갈피·표지 설정이 대상이며 책 자체는 포함되지 않습니다</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">도움말과 지원</td><td style="padding:12px 14px;color:#56575A;line-height:1.7;">설명서 열기, 시작 안내 다시 보기, Ko-fi에서 개발 응원하기, 버전 표시</td></tr>
     </tbody>
   </table>
   </div>
   <p style="margin:16px 0 0;font-size:15.5px;line-height:1.9;color:#56575A;">설명이 더 필요한 항목에는 제목 옆에 <strong style="color:#46474A;font-weight:700;">「?」</strong> (「이게 뭔가요?」)가 붙어 있습니다. 누를 때만 설명이 나타나므로 평소에는 목록을 깔끔하게 볼 수 있습니다.</p>
+<div class="return"><a href="#toc">↑ 목차</a><a href="#s12">문제 해결 (FAQ)</a></div>
 </section>
 
 <section id="s12" data-screen-label="12 FAQ" style="background:#FFFFFF;border:1px solid #EFE6D3;border-radius:22px;padding:34px 36px 32px;margin:0 0 26px;box-shadow:0 3px 16px rgba(140,115,60,.05);">
@@ -486,46 +534,107 @@
     <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#FFD84D;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:21px;color:#5A4A12;box-shadow:0 3px 0 #E8BE2E;">12</div>
     <h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:24px;color:#46474A;">문제 해결 (FAQ)</h2><img src="/assets/inkpress-manual/icons/info.svg" alt="" style="margin-left:auto;width:44px;height:44px;opacity:.82;">
   </div>
+<ol class="qa-links">
+<li><a href="#qa-shelf">01　책이 표시되지 않아요</a></li>
+<li><a href="#qa-search">02　검색해도 책이 나오지 않아요</a></li>
+<li><a href="#qa-hidden">03　삭제해도 파일이 남아요 / 지우고 싶지 않아요</a></li>
+<li><a href="#qa-move">04　폴더를 옮길 수 없어요</a></li>
+<li><a href="#qa-loading">05　책이 계속 불러오는 중이에요</a></li>
+<li><a href="#qa-slider">06　슬라이더에서 손을 떼도 페이지가 바뀌지 않아요</a></li>
+<li><a href="#qa-return">07　읽던 페이지로 돌아가려면?</a></li>
+<li><a href="#qa-spread">08　가로 화면에서도 한 쪽만 보여요</a></li>
+<li><a href="#qa-text">09　글자가 흐려서 읽기 어려워요</a></li>
+<li><a href="#qa-ghost">10　화면에 잔상이 남아요</a></li>
+<li><a href="#qa-sleep">11　화면을 끌 수 없어요 (E-ink 기기)</a></li>
+<li><a href="#qa-rating">12　별 반 개는 어떻게 주나요?</a></li>
+<li><a href="#qa-pin">13　폴더 PIN을 잊었어요</a></li>
+<li><a href="#qa-sync">14　다른 기기에서 이어 읽을 수 없어요</a></li>
+<li><a href="#qa-backup">15　백업에 책도 포함되나요?</a></li>
+</ol>
   <div style="display:flex;flex-direction:column;gap:14px;">
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">책이 표시되지 않아요</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">「설정 → 책장과 파일」에 서재 폴더가 등록되어 있는지 확인하고, 서재를 아래로 당겨 새로 고치세요. 지원하지 않는 형식은 표시되지 않습니다(→ 1장).</p></div>
+    <div class="qa-card" id="qa-shelf" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">책이 표시되지 않아요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">「설정 → 책장과 파일」에 서재 폴더가 등록되어 있는지 확인하고, 서재를 아래로 당겨 새로 고치세요. 지원하지 않는 형식은 표시되지 않습니다(→ 1장).</p></div>
+<div class="return"><a href="#s1">01　지원 파일과 기기</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">삭제해도 파일이 남아요 / 지우고 싶지 않아요</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">기본 삭제는 서재에서 숨기기만 합니다. 완전히 지우려면 「파일 자체도 삭제할 수 있게 하기」를 켜세요(→ 3장). 숨긴 책은 「설정 → 책장과 파일 → 숨긴 책 복원」에서 되돌릴 수 있습니다.</p></div>
+    <div class="qa-card" id="qa-search" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">검색해도 책이 나오지 않아요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">모든 책장에서 제목 일부나 원래 파일명으로 찾아보세요. 잠긴 폴더는 먼저 잠금을 해제하세요. 클라우드는 동기화된 항목만 표시됩니다.</p></div>
+<div class="return"><a href="#s3">03　서재 사용하기</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">다른 기기에서 이어 읽을 수 없어요</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">두 기기를 같은 Dropbox 계정에 연결하고 「읽은 위치 동기화」를 켜세요(→ 9장).</p></div>
+    <div class="qa-card" id="qa-hidden" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">삭제해도 파일이 남아요 / 지우고 싶지 않아요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">기본 삭제는 서재에서 숨기기만 합니다. 완전히 지우려면 「파일 자체도 삭제할 수 있게 하기」를 켜세요(→ 3장). 숨긴 책은 「설정 → 책장과 파일 → 숨긴 책 복원」에서 되돌릴 수 있습니다.</p></div>
+<div class="return"><a href="#s3">03　서재 사용하기</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">화면에 잔상이 남아요</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">「E-ink 새로 고침」을 자동이나 짧은 간격으로 설정하세요(→ 6장).</p></div>
+    <div class="qa-card" id="qa-move" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">폴더를 옮길 수 없어요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">같은 이름의 항목이 없는 다른 폴더를 선택하세요. 자기 자신이나 하위 폴더로 옮길 수 없습니다. 저장소에서 폴더 이동을 지원하지 않으면 책을 한 권씩 옮기세요.</p></div>
+<div class="return"><a href="#s3">03　서재 사용하기</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">화면을 끌 수 없어요 (E-ink 기기)</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">읽기 화면 왼쪽 위의 달 아이콘으로 절전하세요. 처음에는 접근성을 켜야 합니다. 아이콘이 없으면 설정 → 읽기 → 「절전(화면 끄기) 버튼 표시」가 꺼져 있지 않은지 확인하세요(→ 6장).</p></div>
+    <div class="qa-card" id="qa-loading" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">책이 계속 불러오는 중이에요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">한동안 불러오기가 끝나지 않으면 InkPress가 계속 기다릴지 서재로 돌아갈지 묻습니다. 「서재로 돌아가기」를 골라 다시 열고, 클라우드 책이라면 연결 상태도 확인하세요(→ 9장).</p></div>
+<div class="return"><a href="#s9">09　클라우드 동기화 (Dropbox·홈 서버)</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">폴더 PIN을 잊었어요</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">「설정 → 폴더 잠금 → PIN을 잊었어요(초기화)」로 모든 폴더의 잠금을 해제합니다. 책과 메모는 삭제되지 않습니다(→ 8장).</p></div>
+    <div class="qa-card" id="qa-slider" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">슬라이더에서 손을 떼도 페이지가 바뀌지 않아요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">미리보기를 누르면 이동합니다. 바깥쪽을 누르거나 뒤로 가기를 누르면 취소됩니다.</p></div>
+<div class="return"><a href="#s4">04　읽기 (읽기 화면 조작)</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
     </div>
-<div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">책이 계속 불러오는 중이에요</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">한동안 불러오기가 끝나지 않으면 InkPress가 계속 기다릴지 서재로 돌아갈지 묻습니다. 「서재로 돌아가기」를 골라 다시 열고, 클라우드 책이라면 연결 상태도 확인하세요(→ 9장).</p></div>
+    <div class="qa-card" id="qa-return" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">읽던 페이지로 돌아가려면?</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">120쪽에서 3쪽으로 이동한 뒤 화면 중앙을 누르고 ‘120페이지로 돌아가기’을 선택하세요. 책갈피가 필요 없습니다.</p></div>
+<div class="return"><a href="#s4">04　읽기 (읽기 화면 조작)</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
     </div>
-    <div style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
-      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15.5px;color:#46474A;padding-top:3px;">글자가 흐려서 읽기 어려워요</div></div>
-      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;font-size:14.5px;line-height:1.8;color:#56575A;padding-top:3px;">책 설정에서 대비를 높이고, 흑백(디더링)을 켜고, 자동 자르기로 크게 보세요(→ 4장·5장).</p></div>
+    <div class="qa-card" id="qa-spread" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">가로 화면에서도 한 쪽만 보여요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">화면 중앙을 눌러 읽기 설정에서 연속 스크롤을 끄고 두 쪽 보기를 선택하세요. 양쪽이 맞지 않으면 페이지 조합을 조정하세요.</p></div>
+<div class="return"><a href="#s5">05　레이아웃 설정</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
+    </div>
+    <div class="qa-card" id="qa-text" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">글자가 흐려서 읽기 어려워요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">책 설정에서 대비를 높이고, 흑백(디더링)을 켜고, 자동 자르기로 크게 보세요(→ 4장·5장).</p></div>
+<div class="return"><a href="#s4">04　읽기 (읽기 화면 조작)</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
+    </div>
+    <div class="qa-card" id="qa-ghost" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">화면에 잔상이 남아요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">「E-ink 새로 고침」을 자동이나 짧은 간격으로 설정하세요(→ 6장).</p></div>
+<div class="return"><a href="#s6">06　E-ink 최적화</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
+    </div>
+    <div class="qa-card" id="qa-sleep" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">화면을 끌 수 없어요 (E-ink 기기)</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">읽기 화면 왼쪽 위의 달 아이콘으로 절전하세요. 처음에는 접근성을 켜야 합니다. 아이콘이 없으면 설정 → 읽기 → 「절전(화면 끄기) 버튼 표시」가 꺼져 있지 않은지 확인하세요(→ 6장).</p></div>
+<div class="return"><a href="#s6">06　E-ink 최적화</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
+    </div>
+    <div class="qa-card" id="qa-rating" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">별 반 개는 어떻게 주나요?</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">4.5점을 주려면 다섯 번째 별의 왼쪽 절반을 누르세요. 같은 곳을 다시 누르면 평점이 지워집니다.</p></div>
+<div class="return"><a href="#s7">07　주석·책갈피·메모</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
+    </div>
+    <div class="qa-card" id="qa-pin" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">폴더 PIN을 잊었어요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">「설정 → 폴더 잠금 → PIN을 잊었어요(초기화)」로 모든 폴더의 잠금을 해제합니다. 책과 메모는 삭제되지 않습니다(→ 8장).</p></div>
+<div class="return"><a href="#s8">08　폴더 잠금 (PIN·지문)</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
+    </div>
+    <div class="qa-card" id="qa-sync" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">다른 기기에서 이어 읽을 수 없어요</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">두 기기를 같은 Dropbox 계정에 연결하고 「읽은 위치 동기화」를 켜세요(→ 9장).</p></div>
+<div class="return"><a href="#s9">09　클라우드 동기화 (Dropbox·홈 서버)</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
+    </div>
+    <div class="qa-card" id="qa-backup" style="background:#FBFAF6;border:1px solid #ECE3D0;border-radius:14px;padding:18px 20px;break-inside:avoid;">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FF6B8E;color:#351728;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">Q</span><div role="heading" aria-level="3" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:17px;color:#46474A;padding-top:3px;">백업에 책도 포함되나요?</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:24px;height:24px;border-radius:7px;background:#FFD84D;color:#5A4A12;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">A</span><p style="margin:0;line-height:1.85;color:#46474A;">책 파일은 따로 복사하세요. 기존 기기에서 백업을 내보내고 새 기기에서 책장을 등록한 뒤 백업을 가져오세요.</p></div>
+<div class="return"><a href="#s11">11　설정</a><a href="#s12">↑ 문제 해결 (FAQ)</a></div>
     </div>
   </div>
+<div class="return"><a href="#toc">↑ 목차</a></div>
 </section>
 
 <footer style="text-align:center;padding:34px 20px 6px;margin-top:4px;border-top:1px solid #ECE3D0;">
   <img src="/assets/inkpress-manual/icons/coffee.svg" alt="" style="width:30px;height:30px;display:block;margin:0 auto 12px;opacity:.7;">
   <p style="margin:0 auto;max-width:520px;font-size:15px;line-height:1.9;color:#56575A;">개발을 응원해 주신다면 앱의 <strong style="color:#46474A;font-weight:700;">「설정 → 도움말과 지원 → Ko-fi에서 개발 응원하기」</strong> 에서 부탁드립니다. 늘 감사합니다.</p>
-  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.3.8 ・ E-ink PDF / Comic Viewer</div>
+  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.4.0 ・ E-ink PDF / Comic Viewer</div>
 </footer>
 
 </td></tr></tbody>
