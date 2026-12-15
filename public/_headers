@@ -1,0 +1,3 @@
+# InkPress checks the byte count and SHA-256 of every offline manual file.
+/works/inkpress/manual/app/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
