@@ -6,7 +6,7 @@
     "features": [
       [
         "手持ちの本をひとつの本棚に",
-        "PDFや漫画の画像、ZIPやRARにまとめた本をそのまま開けます。"
+        "PDFや漫画の画像、ZIPやRARにまとめた本をそのまま開けます。複数の本を選んで、まとめて移動したり、新しいフォルダに整理したりできます。"
       ],
       [
         "本に合わせてめくり方を変える",
@@ -21,6 +21,10 @@
       [
         "Google Playで見る",
         "https://play.google.com/store/apps/details?id=io.github.pino503.inkpress"
+      ],
+      [
+        "1.4.1の新機能",
+        "https://ymapps.app/works/inkpress/#release-title"
       ],
       [
         "取扱説明書を読む",
