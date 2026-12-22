@@ -81,15 +81,15 @@ const alternates = [
       <div class="detail-body">
 
         <section class="block" aria-labelledby="release-title">
-          <h2 id="release-title">{data.version}で、複数の本をまとめて整理できるようになりました。</h2>
-          <p>2026年12月15日更新</p>
-          <p>本を長押しして「複数選択」を選び、ほかの本やフォルダをタップします。画面下の「まとめて操作」を押すか、選んだ表紙を長押ししてそのまま指を離すと、メニューが開きます。</p>
+          <h2 id="release-title">{data.version}で、PDFの本文から言葉を探せるようになりました。</h2>
+          <p>2026年12月22日更新</p>
+          <p>PDFの読書画面で、上の「本文を検索」（本と虫眼鏡のアイコン）を押し、探したい言葉を入力します。縦書きの本も探せます。</p>
           <ul>
-            <li><strong>まとめて移動</strong>　「移動先を選ぶ」で別のフォルダに移せます。「新しいフォルダにまとめる」なら、名前を付けてシリーズ全巻を一度に整理できます。</li>
-            <li><strong>非表示にする</strong>　本棚と検索結果から隠しても、ファイルと読書記録は残ります。設定から再表示できます。</li>
-            <li><strong>端末から完全に削除</strong>　設定で許可したときだけ使えます。フォルダを選ぶと中のファイルも削除され、元に戻せません。</li>
+            <li><strong>結果を順に見る</strong>　結果を選ぶとそのページへ移り、言葉に枠が付きます。画面下の「前へ」「次へ」で前後の結果へ、「一覧」で結果の一覧へ移れます。</li>
+            <li><strong>検索できない本</strong>　紙をスキャンしただけのPDFなど、文字の情報がない本は検索できません。</li>
+            <li><strong>長押しのメモ</strong>　ページを長押しすると、まず「メモを追加」ボタンが出ます。うっかり触れても、メモの入力画面は開きません。設定の「読む」でオフにもできます。</li>
           </ul>
-          <p>本棚全体の検索では、見つかった本から順に表示します。本を開いて検索結果に戻ると、さっき見ていた位置から探せます。</p>
+          <p>前の版（1.4.1）では、複数の本をまとめて移動したり、新しいフォルダに整理したりできるようになりました。</p>
           <p><a href="/works/inkpress/manual/">{data.version}の取扱説明書を見る</a></p>
         </section>
 
@@ -168,6 +168,7 @@ const alternates = [
 </BaseLayout>
 
 <style>
+  #release-title { scroll-margin-top: 110px; }
   .lang-switch { text-align: right; font-size: 12px; font-weight: 700; margin: 0 0 6px; }
   .lang-switch a { color: var(--ink-3); }
   .lang-switch a:hover { color: var(--ink); text-decoration: none; }

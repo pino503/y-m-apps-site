@@ -85,14 +85,14 @@ const alternates = [
 
         <section class="block" aria-labelledby="release-title">
           <h2 id="release-title">What’s new in {data.version}</h2>
-          <p>Updated December 15, 2026</p>
-          <p>Long-press a book, choose “Multi-select”, then tap other books or folders. Tap “Selection actions” at the bottom of the screen, or press and hold a selected cover and release it without dragging.</p>
+          <p>Updated December 22, 2026</p>
+          <p>You can now search for words inside a PDF, including vertical Japanese text. While reading, tap “Search the text” (the book and magnifying glass icon) at the top and enter a word.</p>
           <ul>
-            <li><strong>Move books together.</strong> Choose “Move to…” to pick a destination, or “Group in a new folder” to put a whole series in a folder you name.</li>
-            <li><strong>Hide.</strong> Remove items from the library view and search results while keeping your files and reading history. You can show them again in Settings.</li>
-            <li><strong>Permanently delete from device.</strong> This option appears only if you enable it in Settings. Deleting a folder also deletes its contents. You can’t undo this action.</li>
+            <li><strong>Step through the results.</strong> Pick a result to go to its page, where the word is outlined. Use “Prev” and “Next” at the bottom to move between results, or “List” to see them all.</li>
+            <li><strong>Books that can’t be searched.</strong> PDFs without text, such as plain scans, can’t be searched.</li>
+            <li><strong>Long-press notes.</strong> Long-pressing a page now shows an “Add a note” button first, so an accidental touch no longer opens the note editor. You can also turn this off under Reading in Settings.</li>
           </ul>
-          <p>When you search all shelves, results appear as books are found. Open a book and return to the results to pick up where you left off in the list.</p>
+          <p>Version 1.4.1 added moving several books at once and grouping them in a new folder.</p>
           <p><a href="/works/inkpress/manual/en/">Read the {data.version} user manual</a></p>
         </section>
 
@@ -155,6 +155,7 @@ const alternates = [
 </BaseLayout>
 
 <style>
+  #release-title { scroll-margin-top: 110px; }
   .lang-switch { text-align: right; font-size: 12px; font-weight: 700; margin: 0 0 6px; }
   .lang-switch a { color: var(--ink-3); }
   .lang-switch a:hover { color: var(--ink); text-decoration: none; }
