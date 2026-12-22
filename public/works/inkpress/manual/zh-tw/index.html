@@ -85,7 +85,7 @@
   <h1 style="margin:0 0 8px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:clamp(34px,6vw,54px);color:#3F4042;letter-spacing:.02em;line-height:1.16;">InkPress 使用說明書</h1>
   <p style="max-width:580px;margin:18px auto 22px;font-size:16px;line-height:2;color:#56575A;">為 BOOX 等 E-ink（電子紙）裝置最佳化的 PDF、漫畫與掃描書 <strong style="color:#46474A;font-weight:700;">安靜閱讀器</strong> 。它能抑制殘影與閃爍，讓你像讀紙本一樣平靜地閱讀。</p>
   <div style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;">
-    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">版本 1.4.1</span>
+    <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">版本 1.4.2</span>
     <span style="background:#FFF3C9;color:#7A6310;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;border:1px solid #F0DC93;">需要 Android 8.0 以上</span>
   </div>
 </header>
@@ -280,6 +280,7 @@
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">點中央</strong> 會顯示上下方的選單列。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">目錄（TOC）</strong>：可從 PDF 的目錄分頁與 <strong style="color:#46474A;font-weight:700;">縮圖清單分頁</strong>跳轉。</li>
+    <li id="textsearch" style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">搜尋內文</strong>：閱讀 PDF 時，點上方的「搜尋內文」（書本與放大鏡圖示），輸入要找的字詞。直排的書也能搜尋。選擇結果後會跳到該頁，並用方框標出該字詞。用下方的「上一個」「下一個」切換結果，用「清單」查看全部結果，點 ✗ 結束搜尋。只是掃描紙張而沒有文字資訊的 PDF 無法搜尋。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong style="color:#46474A;font-weight:700;">跳至頁碼</strong>：輸入數字即可前往該頁。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span>放開滑桿後，點預覽圖即可跳頁。點外側或按返回可取消。跳頁後可從閱讀選單回到原來的頁面。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FFD84D;"></span><strong>怎麼回到剛才讀的那一頁？</strong> 從第 120 頁跳到第 3 頁後，點一下畫面中央，選擇「返回第 120 頁」，不需要書籤。</li>
@@ -373,7 +374,7 @@
   </div>
   <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px;">
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">彩色書籤</strong>：點書籤區域 → 從紅、藍、綠、黃、紫 5 種顏色中選擇（雙頁時會辨識左/右頁）。</li>
-    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">文字筆記</strong>：在頁面上的位置留下筆記，之後可編輯或刪除。</li>
+    <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">文字筆記</strong>：在頁面上的位置留下筆記，之後可編輯或刪除。要新增筆記，請長按頁面，然後點「新增筆記」。如果不希望長按時出現任何內容，請在「設定 → 閱讀」中關閉「長按新增筆記」。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">手寫註記（筆）</strong>：自由手繪。筆色（5 色）與粗細可在側邊工具列調整。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">橡皮擦與套索</strong>：擦除筆跡，或選取範圍來移動或刪除（大小可調）。</li>
     <li style="position:relative;padding-left:24px;font-size:15.5px;line-height:1.8;color:#56575A;"><span style="position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:#FF6B8E;"></span><strong style="color:#46474A;font-weight:700;">註記清單（書內）</strong>：列出這本書的所有書籤、筆記與手寫，並可直接跳轉。</li>
@@ -516,7 +517,7 @@
     <tbody>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">書架與檔案</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">變更或新增書庫資料夾、書架顯示方式（格狀 / 清單）、封面大小（小 / 中 / 大）、顯示檔名與副檔名、「允許刪除檔案本身」、還原隱藏的書、隱藏開頭的編號</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">資料夾鎖定</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">設定或變更 PIN、用指紋 / 臉部解鎖、重新鎖定的時機、重設 PIN（→ 第 08 章）</td></tr>
-      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">閱讀</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">啟動時開啟上次的書、滑動翻頁、翻頁動畫、反轉音量鍵、預設雙頁顯示、橫向時自動雙頁、顯示休眠（關閉螢幕）按鈕、點擊翻頁滑動動畫、左右點擊翻頁範圍（15%–45%）、在最後一頁顯示閱讀記錄提示</td></tr>
+      <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">閱讀</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">啟動時開啟上次的書、滑動翻頁、翻頁動畫、反轉音量鍵、預設雙頁顯示、橫向時自動雙頁、顯示休眠（關閉螢幕）按鈕、點擊翻頁滑動動畫、左右點擊翻頁範圍（15%–45%）、在最後一頁顯示閱讀記錄提示、長按新增筆記</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">顯示與外觀</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">應用程式主題（淺色 / 深色 / 跟隨系統）、閱讀背景色（白 / 黑）、頁面繪製方式（高畫質 / 效能優先）、E-ink 重新整理與重繪頻率（→ 第 06 章）</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">雲端與同步</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">連線 Dropbox 或家用伺服器 / NAS、同步閱讀位置、同步書籤·筆記·手寫、雲端開啟方式（→ 第 09 章）</td></tr>
       <tr style="break-inside:avoid;"><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#46474A;font-weight:700;vertical-align:top;white-space:nowrap;">小工具</td><td style="padding:12px 14px;border-bottom:1px solid #EEE5D2;color:#56575A;line-height:1.7;">一邊即時預覽一邊調整背景透明、不透明度與文字大小（→ 第 10 章）</td></tr>
@@ -634,7 +635,7 @@
 <footer style="text-align:center;padding:34px 20px 6px;margin-top:4px;border-top:1px solid #ECE3D0;">
   <img src="/assets/inkpress-manual/icons/coffee.svg" alt="" style="width:30px;height:30px;display:block;margin:0 auto 12px;opacity:.7;">
   <p style="margin:0 auto;max-width:520px;font-size:15px;line-height:1.9;color:#56575A;">如果願意支持開發，請從應用程式的 <strong style="color:#46474A;font-weight:700;">「設定 → 說明與支援 → 在 Ko-fi 支持開發」</strong> 。一直以來非常感謝。</p>
-  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.4.1 ・ E-ink PDF / Comic Viewer</div>
+  <div style="font-family:'Zen Maru Gothic',sans-serif;font-size:12.5px;color:#A89B7E;margin-top:16px;letter-spacing:.04em;">InkPress v1.4.2 ・ E-ink PDF / Comic Viewer</div>
 </footer>
 
 </td></tr></tbody>
