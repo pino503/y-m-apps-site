@@ -341,11 +341,11 @@ html:has(#manual[open]){overflow:hidden}
 .sub-link svg.icon{width:1em}.guide,.album{padding:clamp(34px,4vw,60px) 0;border-top:2px dashed var(--line)}
 .guide-head{justify-content:flex-start;gap:.55em;margin:0 0 1em;font:800 clamp(24px,2.1vw,34px) var(--mono);letter-spacing:.03em}
 .guide-head svg{color:var(--blue);width:1.13em}
-#guide-content,#album-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
-#guide-content>div{position:relative;padding-top:1.12em;border-top:2px solid var(--line)}
-#guide-content span{float:left;font:800 16px/1.8 var(--mono);margin-right:.68em;padding:0 .46em;background:var(--casecolor);color:var(--label);border-radius:4px}
-#guide-content h4{font-size:clamp(17px,1.31vw,22px);margin:0 0 .72em;line-height:1.65}
-#guide-content p{font-size:clamp(15px,1.05vw,17px);color:var(--body);line-height:1.95}
+:is(#guide-content,#news-content),#album-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
+:is(#guide-content,#news-content)>div{position:relative;padding-top:1.12em;border-top:2px solid var(--line)}
+:is(#guide-content,#news-content) span{float:left;font:800 16px/1.8 var(--mono);margin-right:.68em;padding:0 .46em;background:var(--casecolor);color:var(--label);border-radius:4px}
+:is(#guide-content,#news-content) h4{font-size:clamp(17px,1.31vw,22px);margin:0 0 .72em;line-height:1.65}
+:is(#guide-content,#news-content) p{font-size:clamp(15px,1.05vw,17px);color:var(--body);line-height:1.95}
 #album-shots{gap:2%;grid-auto-rows:auto}
 #album-shots button{display:flex;flex-direction:column;text-align:left;gap:12px}
 .shot{display:block;position:relative;border:1px solid var(--line);background:#152033;border-radius:12px;overflow:hidden;width:100%;height:clamp(150px,16vw,260px)}
@@ -365,8 +365,8 @@ html:has(#manual[open]){overflow:hidden}
  .work-hero{grid-template-columns:1fr;gap:41px;padding-block:30px 46px}
  .boxart{width:92%;max-width:420px;margin:auto;transform:rotate(-1.5deg)}
  .box-top{height:35px}.edge{height:38px}
- #guide-content{display:block}#guide-content>div{margin-top:20px}
- #guide-content>div:first-child{border-top:none;padding-top:0}
+ :is(#guide-content,#news-content){display:block}:is(#guide-content,#news-content)>div{margin-top:20px}
+ :is(#guide-content,#news-content)>div:first-child{border-top:none;padding-top:0}
  #album-shots{grid-template-columns:1fr;gap:24px}
  .shot{height:clamp(190px,52vw,320px)}
  #destinations{font-size:15px;gap:1.4em 1.15em}
@@ -689,12 +689,13 @@ article .work p{margin:0;text-wrap:pretty}
 .guide{border:0;padding-top:clamp(32px,4vw,58px)}
 #film:not([hidden])+.guide{border-top:2px dashed var(--line)}
 .guide .guide-head{margin-bottom:.95em}
-#guide-content{gap:3.25%}
-#guide-content>div{border-top:0;padding:0 0 0 18px;border-left:2px solid var(--border)}
-#guide-content>div:first-child{border:0;padding:0}
-#guide-content span{display:block;float:none;width:fit-content;line-height:1.45;padding:.08em .56em;margin-bottom:10px;box-shadow:2px 2px 0 var(--label)}
-#guide-content h4{line-height:1.58;margin:0 0 8px;font-weight:800;font-size:clamp(18px,1.4vw,22px);letter-spacing:-.005em;text-wrap:pretty}
-#guide-content p{font-size:16px;line-height:1.85;text-wrap:pretty}
+#news{border-top:2px dashed var(--line);scroll-margin-top:52px}#news:focus{outline:none}#news-date{margin:-.6em 0 1.4em;font-size:14px;color:var(--body)}
+:is(#guide-content,#news-content){gap:3.25%}
+:is(#guide-content,#news-content)>div{border-top:0;padding:0 0 0 18px;border-left:2px solid var(--border)}
+:is(#guide-content,#news-content)>div:first-child{border:0;padding:0}
+:is(#guide-content,#news-content) span{display:block;float:none;width:fit-content;line-height:1.45;padding:.08em .56em;margin-bottom:10px;box-shadow:2px 2px 0 var(--label)}
+:is(#guide-content,#news-content) h4{line-height:1.58;margin:0 0 8px;font-weight:800;font-size:clamp(18px,1.4vw,22px);letter-spacing:-.005em;text-wrap:pretty}
+:is(#guide-content,#news-content) p{font-size:16px;line-height:1.85;text-wrap:pretty}
 .detail-foot{border-top:2px dashed var(--line);padding:24px 0 38px}
 #turn-page{gap:18px;max-width:75%;line-height:1.5}
 #turn-page small{display:block;color:var(--blue);font:700 14px var(--mono);margin-bottom:5px}
@@ -736,8 +737,8 @@ article .work p{margin:0;text-wrap:pretty}
  #album-shots{--per:2}
  .jump-links{gap:0 12px}
  #film-start b{display:none}
- #guide-content p{font-size:15px}
- #guide-content h4{font-size:17px}
+ :is(#guide-content,#news-content) p{font-size:15px}
+ :is(#guide-content,#news-content) h4{font-size:17px}
  .still-caption{font-size:14px}
 }
 @media(max-width:840px){
@@ -765,11 +766,11 @@ article .work p{margin:0;text-wrap:pretty}
  #album-shots .shot{--lim:clamp(374px,62svh,532px)}
  .still-caption{font-size:14px;gap:7px;line-height:1.38;min-height:26px;text-align:center}
  .still-caption .icon{width:17px;height:17px}
- #guide-content>div{position:relative;border:0;margin-top:24px;padding:0 0 0 52px}
- #guide-content>div:first-child{padding-left:52px}
- #guide-content span{position:absolute;left:0;top:1px;font-size:15px}
- #guide-content h4{font-size:18px;margin:0 0 6px}
- #guide-content p{font-size:15px}
+ :is(#guide-content,#news-content)>div{position:relative;border:0;margin-top:24px;padding:0 0 0 52px}
+ :is(#guide-content,#news-content)>div:first-child{padding-left:52px}
+ :is(#guide-content,#news-content) span{position:absolute;left:0;top:1px;font-size:15px}
+ :is(#guide-content,#news-content) h4{font-size:18px;margin:0 0 6px}
+ :is(#guide-content,#news-content) p{font-size:15px}
  #turn-page{gap:8px}
  #next-jacket{width:82px}
 }
@@ -801,7 +802,7 @@ article .work p{margin:0;text-wrap:pretty}
  #turn-page span{font-size:15px}
  #next-jacket{display:none}
  .guide-head{font-size:22px;gap:.45em}
- #guide-content h4{font-size:17px}
+ :is(#guide-content,#news-content) h4{font-size:17px}
 }
 @media(max-width:480px){
  #destinations .primary{width:100%;justify-content:center;font-size:15px;padding:13px 10px}
@@ -823,7 +824,7 @@ article .work p{margin:0;text-wrap:pretty}
  .jump-links button,.jump-links #film-start{font-size:12px;gap:4px}
  .jump-links{gap:10px}
  #lead{font-size:15px}
- #guide-content>div,#guide-content>div:first-child{padding-left:44px}
+ :is(#guide-content,#news-content)>div,:is(#guide-content,#news-content)>div:first-child{padding-left:44px}
 }
 /* Screen viewer */
 #lightbox{--ink:#fcf6e8;--link:#11243b;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;background:#091622f7;color:var(--ink);margin:0;padding:0;border:0;box-shadow:none;border-radius:0;overscroll-behavior:contain}

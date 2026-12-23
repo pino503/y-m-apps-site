@@ -3224,6 +3224,17 @@ filmBadge.onclick=()=>{enterWork(inkIndex);openFilm()};
 items[inkIndex].el.append(filmBadge);
 
 
+function fillGuide(box,list){
+ box.replaceChildren();
+ list.forEach(([title,body],i)=>{
+  const part=document.createElement('div');
+  part.innerHTML='<span aria-hidden="true"></span><h4></h4><p></p>';
+  part.firstChild.textContent=two(i+1);
+  part.querySelector('h4').textContent=title;
+  part.querySelector('p').textContent=body;
+  box.append(part)
+ });
+}
 function renderWork(n){
  stopLine();
  current=n;
@@ -3240,6 +3251,14 @@ function renderWork(n){
  $('.jacket').replaceChildren(originalCover(a,true));
  const dest=$('#destinations');dest.replaceChildren();
  d.links.forEach(([label,href],i)=>{
+  if(href==='#news'){
+   const jump=document.createElement('button');
+   jump.type='button';jump.className='flex sub-link';
+   jump.textContent=label;jump.insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>');
+   jump.onclick=()=>{$('#news').scrollIntoView({behavior:'instant'});$('#news').focus({preventScroll:true})};
+   dest.append(jump);
+   return;
+  }
   const link=document.createElement('a');
   link.className=i===0?'cta primary':'flex sub-link';
   link.href=href;link.target='_blank';link.rel='noopener';
@@ -3248,16 +3267,11 @@ function renderWork(n){
  });
  if(d.status){const paused=document.createElement('strong');paused.textContent=d.status;dest.append(paused)}
  $('.guide .guide-head span').textContent=['','できること','遊び方','こんなときに'][a.cat];
- const guide=$('#guide-content');
- guide.replaceChildren();
- d.features.forEach(([title,body],i)=>{
-  const part=document.createElement('div');
-  part.innerHTML='<span aria-hidden="true"></span><h4></h4><p></p>';
-  part.firstChild.textContent=two(i+1);
-  part.querySelector('h4').textContent=title;
-  part.querySelector('p').textContent=body;
-  guide.append(part)
- });
+ fillGuide($('#guide-content'),d.features);
+ $('#news').hidden=!d.news;
+ $('#news-title span').textContent=d.news?.title??'';
+ $('#news-date').textContent=d.news?.date??'';
+ fillGuide($('#news-content'),d.news?.items??[]);
  const next=works[(current+1)%works.length];
  $('#turn-page span').textContent=next.name;
  $('#next-jacket').replaceChildren(originalCover(next));
