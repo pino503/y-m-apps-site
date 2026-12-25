@@ -620,16 +620,22 @@ nav .under button{letter-spacing:.1em}
 /* What was left behind lies on the left in one of the nights. There the words stand on the right. */
 @media(min-aspect-ratio:6/5){#end.clear.mirrored{flex-direction:row-reverse;background:linear-gradient(270deg,#050606ee,#07080a99 36%,transparent 66%),linear-gradient(0deg,#01030355,transparent)}}
 /* After the last page: who has made it. */
-#roll{position:absolute;inset:0;overflow:hidden;z-index:30;background:#030507;animation:dusk 3.2s both;text-align:center;color:#d6dcda}
-#reel{position:absolute;left:0;right:0;top:0;padding:0 7vw;font-size:clamp(14px,2.05vh,max(22px,min(2.037vh,1.692vw)));line-height:1.95;letter-spacing:.08em;animation:reel 34s 1.6s linear both}
+#roll{position:absolute;inset:0;overflow:hidden;z-index:30;background:#030507;animation:dusk 1.1s both;text-align:center;color:#d6dcda}
+#reel{position:absolute;left:0;right:0;top:0;padding:0 7vw;font-size:clamp(14px,2.05vh,max(22px,min(2.037vh,1.692vw)));line-height:1.95;letter-spacing:.08em;visibility:hidden;will-change:transform;text-shadow:0 0 .3em #000,0 0 .6em #000,0 0 1.2em #000}
 #reel h2{font-family:Brush,serif;font-weight:400;font-size:clamp(38px,7.4vh,max(80px,min(7.407vh,6.154vw)));letter-spacing:.16em;margin:0 0 15vh}
-#reel p{margin:0 0 9.5vh}#reel small{display:block;opacity:.66;font-size:.84em;margin-bottom:.3em}
+#reel p{margin:0 0 9.5vh}#reel small{display:block;font-size:.88em;margin-bottom:.3em}
+/* The room without her. The pictures cover the page, and the closet lies exactly over its place in them. */
+#empty,#haze{position:absolute;inset:0;opacity:0;overflow:hidden}#haze{background:#02040a}
+#empty>div{position:absolute;left:50%;top:50%;width:max(100vw,136.83vh);aspect-ratio:2560/1871;margin-left:calc(max(100vw,136.83vh)/-2);margin-top:calc(max(100vw,136.83vh)*-.36543);transform-origin:50% 45%}
+#empty img{position:absolute;inset:0;width:100%;height:100%;opacity:0}#empty img[data-n=day],#empty img[data-n=gap0]{opacity:1}
+#empty span{position:absolute;left:36%;top:26%;width:30%;height:44%;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000)}
+#gone,#nobody{position:absolute;inset:auto 0;margin:0;padding:0 6vw;opacity:0;font-family:Brush,serif;letter-spacing:.14em;text-shadow:0 0 .5em #000}
+#gone{word-break:keep-all;top:44%;font-size:clamp(24px,4.6vh,max(50px,min(4.630vh,3.846vw)))}#nobody{bottom:19%;font-size:clamp(20px,3.3vh,max(36px,min(3.333vh,2.769vw)))}
 #reel .thanks{margin:17vh 0 0}
 #skip{position:absolute;right:max(18px,var(--insetR,0px));bottom:max(14px,var(--insetB,0px));opacity:.72}
 /* The way back stands below the names, never on them. */
-#roll::after{content:"";position:absolute;inset:auto 0 0;height:calc(96px + var(--insetB,0px));background:linear-gradient(0deg,#030507 62%,#0000);pointer-events:none}
+#roll::after{content:"";position:absolute;inset:auto 0 0;height:calc(96px + var(--insetB,0px));background:linear-gradient(0deg,#030507cc 30%,#0000);pointer-events:none}
 #skip{z-index:1}
-@keyframes reel{from{transform:translateY(100vh)}to{transform:translateY(calc(-100% - 4vh))}}
 @keyframes dusk{from{opacity:0}to{opacity:1}}
 </style>
 <!-- Three.js / Shippori Mincho / Yuji Syuku
@@ -950,14 +956,20 @@ A few characters: Noto Serif JP, (c) 2017-2023 Adobe, SIL Open Font License 1.1,
     </div>
  </section>
  <section id="roll" hidden>
+    <div id="empty" aria-hidden="true"><div>
+      <img data-n="day" alt=""><img data-n="evening" alt=""><img data-n="dusk" alt=""><span><img data-n="gap0" alt=""><img data-n="gap1" alt=""><img data-n="gap2" alt=""><img data-n="gap3" alt=""><img data-n="gap4" alt=""><img data-n="gap5" alt=""><img data-n="gap6" alt=""><img data-n="gap7" alt=""><img data-n="gap8" alt=""></span>
+    </div></div>
+    <div id="haze"></div>
+    <p id="gone">この部屋を、<wbr>出ることにした。</p>
+    <p id="nobody">いない。</p>
     <div id="reel">
       <h2>寝たふり</h2>
-      <p><small>制作</small>Y.M Apps</p>
       <p><small>声</small>ElevenLabs<br>Shiona　Akiko　Mitsuki　Pico　Ryo Kazuma</p>
       <p><small>効果音</small>Freesound（CC0）</p>
       <p><small>人物</small>MakeHuman（CC0）</p>
       <p><small>書体</small>Yuji Syuku<br>しっぽり明朝<br>Noto Serif JP<br>（SIL OFL 1.1）</p>
       <p><small>プログラム</small>Three.js（MIT）</p>
+      <p><small>制作</small>Y.M Apps</p>
       <p class="thanks">遊んでくれて、<br>ありがとうございました。</p>
     </div>
     <button id="skip" class="plain">タイトルへ</button>
@@ -976,7 +988,7 @@ return {ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationB
 
 const bundle=Object.create(null);
 async function downloadNight(){
-    const packs=[["701a0d4025ebd3f35e82.bin",2365996,[["bed/quilt.bin",1472988],["cave/cave.json",3222],["cave/cave.z",382186],["cave/light.webp",56240],["cave/relief.webp",28008],["cave/thumb.webp",31312],["cave/veil.webp",23388],["cave/weave.webp",66188],["guest/found.mp3",44764],["guest/howmany.mp3",14150],["guest/maybehere.mp3",13209],["guest/moved2.mp3",10702],["guest/nothere.mp3",11015],["guest/ready1.mp3",17284],["guest/ready2.mp3",27002],["guest/scream2.mp3",22927],["guest/sheep1.mp3",26375],["guest/sheep2.mp3",25121],["guest/sheep3.mp3",24808],["guest/sheep4.mp3",22300],["guest/sheepon.mp3",14463],["guest/six.mp3",35779],["guest/thenhere.mp3",16657],["people/cold-body-c.webp",43156],["people/cold-body-h.webp",86850],["people/cold-c.webp",176896],["people/cold-cloth-c.webp",317424],["people/cold-h.webp",66046]]],["c969d753e825b2cc65a4.bin",3057499,[["people/cold.bin",4161026],["people/her-body-c.webp",31396],["people/her-body-h.webp",71486],["people/her-c.webp",123894],["people/her-cloth-c.webp",385684],["people/her-h.webp",49128]]],["6ed4b8fd8f9a19dfc4ff.bin",3042968,[["people/her.bin",4119640],["people/kid-body-c.webp",31742],["people/kid-body-h.webp",71486],["people/kid-c.webp",131888],["people/kid-cloth-c.webp",286022],["people/kid-h.webp",39496]]],["18adfe2a63afd5322d1b.bin",2948909,[["people/kid.bin",3867824],["people/man-body-c.webp",44928],["people/man-body-h.webp",86800],["people/man-c.webp",229096],["people/man-cloth-c.webp",240648],["people/man-h.webp",51572]]],["150615ebb756962c0388.bin",2366548,[["people/man.bin",3397600],["people/sister-body-c.webp",35164],["people/sister-body-h.webp",71486],["people/sister-c.webp",142582],["people/sister-cloth-c.webp",296142],["people/sister-h.webp",42918]]],["dd2afae183a6e437e47f.bin",4230108,[["people/sister.bin",4425360],["room/albedo.webp",639728],["room/dawn.webp",480516],["room/depth.z",446362],["room/door-c.webp",14696],["room/door.bin",107812],["room/gap.webp",7928]]],["0a22ca676ff479cba43c.bin",5026145,[["room/grey.webp",520286],["room/hall.webp",133446],["room/lamp.webp",302752],["room/lines.webp",355730],["room/probes.bin",96768],["room/room.json",3700],["room/sky.webp",420124],["sound/bone.json",1920],["sound/bone.mp3",538028],["sound/feet.json",3149],["sound/feet.mp3",614828],["sound/house.json",2099],["sound/house.mp3",1784876],["sound/raid.json",1518],["sound/raid.mp3",634412]]],["647764350e3f9704c1e8.bin",3666943,[["sound/title.mp3",942668],["focus.mp3",4844],["foley/buzz.mp3",14156],["foley/drag0.mp3",13484],["foley/drag1.mp3",12140],["foley/drag2.mp3",14492],["foley/drip0.mp3",4076],["foley/drip1.mp3",4076],["foley/drip2.mp3",4076],["guest/acting.mp3",22300],["guest/again.mp3",9134],["guest/alone.mp3",23240],["guest/asleep.mp3",11015],["guest/asleepkid.mp3",10702],["guest/awake.mp3",13523],["guest/awake2.mp3",11642],["guest/blood.mp3",25121],["guest/boring.mp3",14777],["guest/breathwarm.mp3",19792],["guest/bye.mp3",14150],["guest/calledher.mp3",19165],["guest/cantsleep.mp3",31390],["guest/choke.mp3",14150],["guest/closer.mp3",20419],["guest/cold2.mp3",17911],["guest/cold3.mp3",31390],["guest/comewith.mp3",20419],["guest/darkthere.mp3",25435],["guest/daruma.mp3",44870],["guest/darumafast.mp3",14777],["guest/didmove.mp3",15404],["guest/dontmove.mp3",21046],["guest/dontoff.mp3",11642],["guest/dream.mp3",18538],["guest/eyesopen.mp3",15404],["guest/face.mp3",29196],["guest/feetwarm.mp3",25748],["guest/finallyup.mp3",15717],["guest/freezing.mp3",20733],["guest/friend.mp3",21986],["guest/giggle.mp3",11955],["guest/giggle2.mp3",7253],["guest/glow.mp3",22927],["guest/goodnight.mp3",15090],["guest/hear.mp3",15090],["guest/hearme.mp3",18852],["guest/helpme.mp3",12896],["guest/herelong.mp3",26688],["guest/hey.mp3",17284],["guest/higher.mp3",17911],["guest/how.mp3",18538],["guest/hum.mp3",226682],["guest/iamit.mp3",18852],["guest/ignore.mp3",17284],["guest/iknow.mp3",22300],["guest/inside.mp3",25435],["guest/itsme.mp3",14463],["guest/itsme2.mp3",13209],["guest/koronda.mp3",10075],["guest/koronda2.mp3",9134],["guest/korondaw.mp3",11642],["guest/late.mp3",23867],["guest/letin.mp3",12582],["guest/lids.mp3",21046],["guest/litup.mp3",21046],["guest/look.mp3",21673],["guest/looked.mp3",14150],["guest/mayicome.mp3",20419],["guest/maytouch.mp3",23554],["guest/moan1.mp3",41735],["guest/moan2.mp3",49885],["guest/moan3.mp3",32958],["guest/morning.mp3",17284],["guest/moveover.mp3",19479],["guest/mycold.mp3",13523],["guest/myface.mp3",31077],["guest/ne.mp3",6940],["guest/nobody.mp3",24181],["guest/noscare.mp3",15717],["guest/nosleep.mp3",19479],["guest/notyet.mp3",20419],["guest/only.mp3",31077],["guest/open2.mp3",9448],["guest/openup.mp3",12896],["guest/overnow.mp3",17911],["guest/pain.mp3",13523],["guest/play.mp3",16971],["guest/pretending.mp3",24808],["guest/safe.mp3",16030],["guest/saw.mp3",12896],["guest/scream.mp3",22927],["guest/seeme.mp3",14777],["guest/shiver.mp3",27942],["guest/shiver2.mp3",23554],["guest/showface.mp3",21673],["guest/sit.mp3",15717],["guest/sob.mp3",29823],["guest/song.mp3",23554],["guest/sorrykept.mp3",26062],["guest/stayin.mp3",19165],["guest/staystill.mp3",13209],["guest/still.mp3",19792],["guest/talk.mp3",21046],["guest/thatwarm.mp3",23240],["guest/together.mp3",28883],["guest/warm.mp3",14150],["guest/warmme.mp3",12582],["guest/wetclothes.mp3",23554],["guest/whereto.mp3",7880],["guest/who.mp3",17598],["guest/why.mp3",16971],["guest/whynotlook.mp3",25748],["guest/yourname.mp3",21046],["shutter.mp3",14924],["voice/away.mp3",26740],["voice/caught.mp3",40637],["voice/cold.mp3",29666],["voice/dawn.mp3",19792],["voice/finally.mp3",40637],["voice/home.mp3",39174],["voice/key.mp3",29300],["voice/late.mp3",27106],["voice/match.mp3",31494],["voice/moved.mp3",18694],["voice/neighbor.mp3",56729],["voice/open.mp3",18694],["voice/replace.mp3",24180],["voice/sleep.mp3",23083],["voice/slow.mp3",34054],["voice/where.mp3",31129],["night.wasm",167318]]]];
+    const packs=[["a1f601bf30c478ee4821.bin",3329450,[["bed/quilt.bin",1472988],["cave/cave.json",3222],["cave/cave.z",382186],["cave/light.webp",56240],["cave/relief.webp",28008],["cave/thumb.webp",31312],["cave/veil.webp",23388],["cave/weave.webp",66188],["empty/day.webp",127454],["empty/dusk.webp",68434],["empty/evening.webp",106258],["empty/gap0.webp",10256],["empty/gap1.webp",10194],["empty/gap2.webp",10202],["empty/gap3.webp",10218],["empty/gap4.webp",10228],["empty/gap5.webp",10166],["empty/gap6.webp",10190],["empty/gap7.webp",10204],["empty/gap8.webp",10160],["guest/alone.mp3",23240],["guest/awake2.mp3",11642],["guest/blood.mp3",25121],["guest/choke.mp3",14150],["guest/cold2.mp3",17911],["guest/cold3.mp3",31390],["guest/comewith.mp3",20419],["guest/feetwarm.mp3",25748],["guest/found.mp3",44764],["guest/freezing.mp3",20733],["guest/helpme.mp3",12896],["guest/howmany.mp3",14150],["guest/icy.mp3",8194],["guest/look.mp3",21673],["guest/looked.mp3",14150],["guest/maybehere.mp3",13209],["guest/moan1.mp3",17598],["guest/moan2.mp3",32644],["guest/moan3.mp3",15404],["guest/morning.mp3",17284],["guest/moved2.mp3",10702],["guest/moveover.mp3",19479],["guest/myface.mp3",31077],["guest/nothere.mp3",11015],["guest/openup.mp3",12896],["guest/pain.mp3",13523],["guest/ready1.mp3",17284],["guest/ready2.mp3",27002],["guest/saw.mp3",12896],["guest/scream2.mp3",22927],["guest/seeme.mp3",14777],["guest/sheep1.mp3",26375],["guest/sheep2.mp3",25121],["guest/sheep3.mp3",24808],["guest/sheep4.mp3",22300],["guest/sheepon.mp3",14463],["guest/six.mp3",35779],["guest/sob.mp3",27315],["guest/stayin.mp3",19165],["guest/still.mp3",19792],["guest/thatwarm.mp3",23240],["guest/thenhere.mp3",16657],["guest/warm.mp3",14150],["guest/wetclothes.mp3",23554],["guest/whereto.mp3",7880],["guest/whyme.mp3",12269],["guest/yourname.mp3",21046],["people/cold-body-c.webp",43156],["people/cold-body-h.webp",86850],["people/cold-c.webp",176896],["people/cold-cloth-c.webp",317424],["people/cold-h.webp",66046]]],["c969d753e825b2cc65a4.bin",3057499,[["people/cold.bin",4161026],["people/her-body-c.webp",31396],["people/her-body-h.webp",71486],["people/her-c.webp",123894],["people/her-cloth-c.webp",385684],["people/her-h.webp",49128]]],["6ed4b8fd8f9a19dfc4ff.bin",3042968,[["people/her.bin",4119640],["people/kid-body-c.webp",31742],["people/kid-body-h.webp",71486],["people/kid-c.webp",131888],["people/kid-cloth-c.webp",286022],["people/kid-h.webp",39496]]],["18adfe2a63afd5322d1b.bin",2948909,[["people/kid.bin",3867824],["people/man-body-c.webp",44928],["people/man-body-h.webp",86800],["people/man-c.webp",229096],["people/man-cloth-c.webp",240648],["people/man-h.webp",51572]]],["150615ebb756962c0388.bin",2366548,[["people/man.bin",3397600],["people/sister-body-c.webp",35164],["people/sister-body-h.webp",71486],["people/sister-c.webp",142582],["people/sister-cloth-c.webp",296142],["people/sister-h.webp",42918]]],["dd2afae183a6e437e47f.bin",4230108,[["people/sister.bin",4425360],["room/albedo.webp",639728],["room/dawn.webp",480516],["room/depth.z",446362],["room/door-c.webp",14696],["room/door.bin",107812],["room/gap.webp",7928]]],["029640b9efac0ac12097.bin",5343366,[["room/grey.webp",520286],["room/hall.webp",133446],["room/lamp.webp",302752],["room/lines.webp",355730],["room/probes.bin",96768],["room/room.json",3700],["room/sky.webp",420124],["sound/bone.json",1920],["sound/bone.mp3",538028],["sound/feet.json",3149],["sound/feet.mp3",614828],["sound/house.json",2099],["sound/house.mp3",1784876],["sound/leaving.mp3",978668],["sound/raid.json",1518]]],["95c48d795454f918b757.bin",3516379,[["sound/raid.mp3",634412],["sound/title.mp3",942668],["focus.mp3",4844],["foley/buzz.mp3",14156],["foley/drag0.mp3",13484],["foley/drag1.mp3",12140],["foley/drag2.mp3",14492],["foley/drip0.mp3",4076],["foley/drip1.mp3",4076],["foley/drip2.mp3",4076],["guest/acting.mp3",22300],["guest/again.mp3",9134],["guest/asleep.mp3",11015],["guest/asleepkid.mp3",10702],["guest/awake.mp3",13523],["guest/boring.mp3",14777],["guest/bye.mp3",14150],["guest/calledher.mp3",19165],["guest/cantsleep.mp3",31390],["guest/closer.mp3",20419],["guest/darkthere.mp3",25435],["guest/daruma.mp3",44870],["guest/darumafast.mp3",14777],["guest/didmove.mp3",15404],["guest/dontmove.mp3",21046],["guest/dontoff.mp3",11642],["guest/dream.mp3",18538],["guest/eyesopen.mp3",15404],["guest/face.mp3",29196],["guest/finallyup.mp3",15717],["guest/friend.mp3",21986],["guest/giggle.mp3",11955],["guest/giggle2.mp3",7253],["guest/glow.mp3",22927],["guest/goodnight.mp3",15090],["guest/hear.mp3",15090],["guest/hearme.mp3",18852],["guest/herelong.mp3",26688],["guest/hey.mp3",17284],["guest/how.mp3",18538],["guest/hum.mp3",226682],["guest/iamit.mp3",18852],["guest/ignore.mp3",17284],["guest/iknow.mp3",22300],["guest/itsme.mp3",14463],["guest/itsme2.mp3",13209],["guest/koronda.mp3",10075],["guest/koronda2.mp3",9134],["guest/korondaw.mp3",11642],["guest/late.mp3",23867],["guest/lids.mp3",21046],["guest/litup.mp3",21046],["guest/mayicome.mp3",20419],["guest/mycold.mp3",13523],["guest/ne.mp3",6940],["guest/noscare.mp3",15717],["guest/nosleep.mp3",19479],["guest/notyet.mp3",20419],["guest/only.mp3",31077],["guest/open2.mp3",9448],["guest/overnow.mp3",17911],["guest/play.mp3",16971],["guest/pretending.mp3",24808],["guest/safe.mp3",16030],["guest/scream.mp3",22927],["guest/shiver.mp3",27942],["guest/shiver2.mp3",23554],["guest/showface.mp3",21673],["guest/sit.mp3",15717],["guest/song.mp3",23554],["guest/sorrykept.mp3",26062],["guest/talk.mp3",21046],["guest/together.mp3",28883],["guest/who.mp3",17598],["guest/why.mp3",16971],["guest/whynotlook.mp3",25748],["shutter.mp3",14924],["voice/away.mp3",26740],["voice/caught.mp3",40637],["voice/cold.mp3",29666],["voice/dawn.mp3",19792],["voice/finally.mp3",40637],["voice/home.mp3",39174],["voice/key.mp3",29300],["voice/late.mp3",27106],["voice/match.mp3",31494],["voice/moved.mp3",18694],["voice/neighbor.mp3",56729],["voice/open.mp3",18694],["voice/replace.mp3",24180],["voice/sleep.mp3",23083],["voice/slow.mp3",34054],["voice/where.mp3",31129],["night.wasm",167163]]]];
     const sizes=packs.map(([,n])=>n), total=sizes.reduce((a,b)=>a+b,0);
     let done=0;
     const progress=()=>{ $('status').textContent='読み込み中　'+Math.floor(100*done/total)+'%' };
@@ -2240,6 +2252,102 @@ class Leaf{
     swing(a){this.group.visible=a>.004;if(!this.group.visible)return;this.group.rotation.y=a;this.light.at(1.02,-2.72,this.around)}
 }
 
+// The coat that has been hanging there all the time, on the night when it does not hang any more. Cloth, neck and arms
+// follow curves, so that a back can be longer than a back. The head and the hands are those of a person, without a hair
+// on them and nearly black: nobody she knows.
+function curve(p0,c1,c2,p3,turn,n=36){
+    const at=t=>{const u=1-t;return p0.clone().multiplyScalar(u*u*u).addScaledVector(c1,3*u*u*t).addScaledVector(c2,3*u*t*t).addScaledVector(p3,t*t*t)},
+        way=t=>{const u=1-t;return c1.clone().sub(p0).multiplyScalar(u*u).addScaledVector(c2.clone().sub(c1),2*u*t).addScaledVector(p3.clone().sub(c2),t*t).normalize()};
+    const P=[],Q=[];let was=way(0),q=turn.clone();
+    for(let i=0;i<=n;i++){const t=i/n,d=way(t);q=quat().setFromUnitVectors(was,d).multiply(q);was=d;P.push(at(t));Q.push(q)}
+    return{P,Q,n,at(t,p,o){const x=clamp(t)*n,i=Math.min(n-1,Math.floor(x)),f=x-i;p.lerpVectors(P[i],P[i+1],f);o.slerpQuaternions(Q[i],Q[i+1],f)}};
+}
+// An arm: two straight bones and an elbow, however long they are.
+function bones2(p0,p1,p2,n=40){
+    const l1=p0.distanceTo(p1),l2=p1.distanceTo(p2),L=l1+l2,r=.055,P=[],Q=[];let was=vec(0,-1,0),q=quat();
+    for(let i=0;i<=n;i++){
+        const s=i/n*L,k=clamp((s-l1+r)/(2*r)),A=p0.clone().lerp(p1,Math.min(1,s/l1)),B=p1.clone().lerp(p2,clamp((s-l1)/l2)),c=k>0&&k<1?p1.clone().addScaledVector(p0.clone().sub(p1).normalize(),r*(1-k)*(1-k)).addScaledVector(p2.clone().sub(p1).normalize(),r*k*k):s<l1?A:B;
+        const d=p1.clone().sub(p0).normalize().lerp(p2.clone().sub(p1).normalize(),smooth(k)).normalize();q=quat().setFromUnitVectors(was,d).multiply(q);was=d;P.push(c);Q.push(q);
+    }
+    return{at(t,p,o){const x=clamp(t)*n,i=Math.min(n-1,Math.floor(x)),f=x-i;p.lerpVectors(P[i],P[i+1],f);o.slerpQuaternions(Q[i],Q[i+1],f)},elbow:l1/L};
+}
+// Everything of a person that hangs on certain bones, as it is with this face, from a point of rest.
+function partOf(kit,from,which,kinds,face={}){
+    const g=kit.geometry,pos=g.attributes.position,bone=g.attributes.bone,w=g.attributes.weight,ix=g.index.array,h=kit.info,on=new Set(h.bones.map((b,i)=>which.test(b)?i:-1).filter(i=>i>=0)),o=V(kit.rest[from]),new_=new Map(),out=[],index=[],off=new Float32Array(h.count*3);
+    for(const [k,much] of Object.entries(face)){const {at,by}=kit.faces[k];for(let i=0,j=0;i<at.length;i++,j+=3)for(let c=0;c<3;c++)off[at[i]*3+c]+=by[j+c]*much*h.push}
+    const share=i=>{let s=0;for(let k=0;k<4;k++)if(on.has(bone.getComponent(i,k)))s+=w.getComponent(i,k);return s};
+    for(const p of h.parts)if(kinds.includes(p.kind))for(let t=p.first;t<p.first+p.count;t+=3){
+        const v=[ix[t],ix[t+1],ix[t+2]];if(!v.every(i=>share(i)>.5))continue;
+        for(const i of v){if(!new_.has(i)){new_.set(i,out.length/3);out.push(pos.getX(i)*h.size[0]+h.lo[0]+off[i*3]-o.x,pos.getY(i)*h.size[1]+h.lo[1]+off[i*3+1]-o.y,pos.getZ(i)*h.size[2]+h.lo[2]+off[i*3+2]-o.z)}index.push(new_.get(i))}
+    }
+    const r=new T.BufferGeometry();r.setAttribute('position',new T.Float32BufferAttribute(out,3));r.setIndex(index);return r;
+}
+const upright=(up,face)=>{const y=up.clone().normalize(),z=face.clone().addScaledVector(y,-face.dot(y)).normalize();return quat().setFromRotationMatrix(new T.Matrix4().makeBasis(vec().crossVectors(y,z),y,z))};
+class Standing{
+    constructor(traces,cast,make){
+        const f=traces.f,HIP=this.HIP=.90,UP=this.UP=.645,scale=[1.07,.94,1.45];this.group=new T.Group();this.group.visible=false;f.scene.add(this.group);
+        const [tube,left,right]=traces.coat.children.filter(q=>q.isMesh),black=traces.bare[1],put=(g,m)=>{const q=new T.Mesh(g,m);q.frustumCulled=false;this.group.add(q);return q};
+        const soft=m=>{const g=m.geometry.clone().scale(...scale);g.attributes.position.setUsage(T.DynamicDrawUsage);g.attributes.normal.setUsage(T.DynamicDrawUsage);const q=put(g,m.material);return{q,rest:g.attributes.position.array.slice()}};
+        this.trunk=soft(tube);this.sleeves=[[-1,soft(left)],[1,soft(right)]];
+        const neck=new T.LatheGeometry([[.088,1.40],[.064,1.44],[.050,1.47],[.045,1.50],[.045,1.535],[.050,1.565]].map(([r,y])=>new T.Vector2(r,y)),32);
+        this.neck={q:put(neck,black),rest:neck.attributes.position.array.slice()};
+        this.legs=traces.legs.clone();for(const m of this.legs.children)m.material=black;this.legs.scale.set(...scale);this.group.add(this.legs);
+        // No light between the hem and the quilt.
+        const hem=put(new T.CylinderGeometry(.15,.13,.62,20).scale(1,1,.62),black);hem.position.set(.10,.50,-2.34);
+        const skin=make('vec3 e=arrives(n);float w=pow(1.-clamp(abs(dot(n,v)),0.,1.),3.);gl_FragColor=vec4(vec3(.105,.095,.092)*e+(.030+.12*w)*arrives(r),1.);',T.DoubleSide),wet=make('gl_FragColor=vec4(vec3(.012)*arrives(n)+.42*arrives(r),1.);'),bone=make('gl_FragColor=vec4(vec3(.13,.12,.10)*arrives(n)+.05*arrives(r),1.);',T.DoubleSide);
+        const kit=cast.cold.kit,h=this.head=new T.Group(),k=1.16;this.group.add(h);
+        for(const [kinds,m] of [[['skin'],skin],[['eye'],wet],[['teeth'],bone]]){
+            const g=partOf(kit,'Head',/^Head$/,kinds,{gape:.62,wide:.9,browSad:.5,sneer:.35}),p=g.attributes.position.array;
+            // No two halves of it are alike: one side has slid down.
+            for(let i=0;i<p.length;i+=3){const x=p[i],y=p[i+1],s=ramp(-.02,.07,x)*ramp(.13,-.02,y);p[i]=x*k*.95+.012*ramp(.10,-.05,y);p[i+1]=(y-.014*s)*k*1.06;p[i+2]*=k}
+            g.computeVertexNormals();const q=new T.Mesh(g,m);q.frustumCulled=false;h.add(q);
+        }
+        this.hands=[-1,1].map(s=>{const n=s>0?'Left':'Right',g=partOf(kit,n+'Hand',new RegExp('^'+n+'Hand'),['skin']);g.scale(1.22,1.22,1.22);g.computeVertexNormals();const q=put(g,skin);
+            const a=V(kit.rest[n+'HandMiddle1']).sub(V(kit.rest[n+'Hand'])).normalize(),b=vec(s,0,0).addScaledVector(a,-s*a.x).normalize();return{q,s,own:upright(b,a).invert()}});
+        this.at=vec(.10,0,-2.34);this.shapes=[];
+    }
+    // o: c1, c2, end of the back; head: a rotation; hands: {at, elbow, fingers, back} left of her and right of her.
+    pose(o){
+        const {HIP,UP,at}=this,hip=at.clone().setY(HIP),c=curve(hip,o.c1,o.c2,o.end,quat()),p=vec(),q=quat(),x=vec(),long=o.end.distanceTo(hip)/UP,thin=mix(1,.86,ramp(1.2,2.8,long));
+        const lay=(part,fn)=>{const a=part.q.geometry.attributes,r=part.rest,w=a.position.array;for(let i=0;i<w.length;i+=3){fn(r[i],r[i+1],r[i+2]);w[i]=x.x;w[i+1]=x.y;w[i+2]=x.z}a.position.needsUpdate=true;part.q.geometry.computeVertexNormals()};
+        const back=(X,y,z)=>{if(y<HIP){x.set(X+at.x,y,z+at.z);return}c.at((y-HIP)/UP,p,q);x.set(X*thin,0,z*thin).applyQuaternion(q).add(p)};
+        lay(this.trunk,back);lay(this.neck,back);this.legs.position.copy(at);
+        c.at(1,p,q);this.head.position.copy(p).addScaledVector(vec(0,-.012,0).applyQuaternion(q),1);this.head.quaternion.copy(o.head);
+        const list=[[hip.clone().setY(.1),hip,.12,.15]],spine=[];for(let i=0;i<=4;i++){c.at(i/4*.9,p,q);spine.push(p.clone())}for(let i=0;i<4;i++)list.push([spine[i],spine[i+1],.14,.14]);
+        const crown=vec(0,.17,.02).applyQuaternion(o.head).add(this.head.position);list.push([this.head.position.clone(),crown,.085,.10]);
+        for(const [i,[s,part]] of this.sleeves.entries()){
+            const H=o.hands[s<0?'left':'right'],h=this.hands[i];c.at(.735,p,q);const root=vec(s*.190*thin,0,.012).applyQuaternion(q).add(p),a=bones2(root,H.elbow,H.at),k=vec(),kq=quat();
+            lay(part,(X,y,z)=>{const u=clamp((1.405-y)/.485),ax=s*(.188+.062*ramp(0,.30,u)+.015*u);a.at(u,k,kq);x.set(X-ax,(y>1.405?y-1.405:0),z-.017).applyQuaternion(kq).add(k)});
+            h.q.position.copy(H.at);h.q.quaternion.copy(upright(H.back,H.fingers)).multiply(h.own);a.at(a.elbow,k,kq);list.push([root,k.clone(),.055,.05],[k.clone(),H.at,.045,.035]);
+        }
+        this.shapes=list;
+    }
+    get eyes(){return vec(0,.09,.09).applyQuaternion(this.head.quaternion).add(this.head.position)}
+}
+// Where it is, from how often she has looked (looks) and for how long this time (t).
+const standingPoses=(()=>{
+    const side=1,A={c1:vec(.10,1.10,-2.35),c2:vec(.10,1.32,-2.34),end:vec(.10,1.545,-2.31),hands:{left:{at:vec(-.17,.86,-2.30),elbow:vec(-.150,1.11,-2.36),fingers:vec(.05,-1,.08),back:vec(-1,0,0)},right:{at:vec(.37,.86,-2.30),elbow:vec(.350,1.11,-2.36),fingers:vec(-.05,-1,.08),back:vec(1,0,0)}}},
+    B={c1:vec(.10,1.20,-2.34),c2:vec(.50,1.52,-2.28),end:vec(.86,1.20,-2.20),hands:{left:{at:vec(.50,.60,-2.20),elbow:vec(.42,1.02,-2.30),fingers:vec(.1,-1,.1),back:vec(-1,0,.1)},right:{at:vec(1.12,.46,-2.10),elbow:vec(.98,1.30,-2.26),fingers:vec(-.05,-1,.1),back:vec(1,0,0)}}},
+    C={c1:vec(.10,1.36,-2.34),c2:vec(.06,1.80,-1.10),end:vec(.03,.845,-.60),hands:{left:{at:vec(-.42,.70,-1.02),elbow:vec(-.60,1.24,-1.42),fingers:vec(.18,-.16,1),back:vec(0,1,.1)},right:{at:vec(.46,.70,-1.14),elbow:vec(.72,1.28,-1.52),fingers:vec(-.2,-.16,1),back:vec(0,1,.1)}}};
+    // Not so far for whoever does not want to be startled: it stays at the foot of the bed.
+    const D={...C,c2:vec(.09,1.62,-2.0),end:vec(.08,1.08,-1.72),hands:{left:{...C.hands.left,at:vec(-.34,.70,-1.86),elbow:vec(-.50,1.16,-2.14)},right:{...C.hands.right,at:vec(.50,.70,-1.88),elbow:vec(.70,1.16,-2.14)}}};
+    return{A,B,C,D};
+})();
+function standsHow(looks,t,{neck,calm,sway}){
+    const {A,B,C,D}=standingPoses,far=calm?D:C,s=looks>1?1:0,e=(a,b)=>smooth(clamp((t-a)/(b-a)));
+    // One look: the neck. The next: the back, sideways. The third: over the bed. After that it is there.
+    const down=looks<1?0:looks>1?1:e(.7,3.6),turn=looks<2?0:looks>2?1:e(.35,1.7),plant=looks<2?0:looks>2?1:e(1.0,2.3),over=looks<2?0:looks>2?1:e(1.7,4.3);
+    const mixed=(p,q,k,lift=0)=>between(p,q,k).add(vec(0,lift*4*k*(1-k),0)),hand=n=>{const a=A.hands[n],b=B.hands[n],c=far.hands[n],m=(k)=>mixed(mixed(a[k],b[k],down),c[k],plant,k==='at'?.26:0);return{at:m('at'),elbow:m('elbow'),fingers:m('fingers'),back:m('back')}};
+    const o={c1:mixed(mixed(A.c1,B.c1,down),far.c1,over),c2:mixed(mixed(A.c2,B.c2,down),far.c2,over),end:mixed(mixed(A.end,B.end,down),far.end,over,.10),hands:{left:hand('left'),right:hand('right')}};
+    o.end.add(vec(.008*sway,.004*sway,0));o.c2.add(vec(.014*sway,0,0));
+    const broke=looks<1?[0,.42,.92,1.50][t>2.75?3:t>1.75?2:t>.8?1:0]:1.50,bent=neck(broke),stood=rot(0,PI,0).premultiply(quat().setFromAxisAngle(Z,-bent));
+    const hang=upright(vec(.62,-.78,.02),vec(-.10,-.25,1).applyAxisAngle(vec(.62,-.78,.02).normalize(),-1.9)),eye=o.end.clone().add(vec(0,.05,0)),to=her_.clone().sub(eye).normalize();
+    // Its face comes round before anything else of it moves.
+    const seen=upright(vec(.55,-.80,.1),to),tilt=looks<2?0:looks>2?-.62+.10*sway:.50*e(4.2,5.5),level=upright(vec(sin(tilt),cos(tilt),.10),to);
+    o.head=stood.clone().slerp(hang,down);if(turn>0)o.head.slerp(seen,turn);if(over>0)o.head.slerp(level,over);
+    return o;
+}
+
 // What is not the way it was. In the morning: the thing that the last page is about to name, shown before it is named. At
 // night: a coat that hangs beside the closet at one look and is gone at the next, and whose legs are below it.
 // kind: 1 key, 2 wet footprints, 3 a child's hands, 4 wet sheet, 5 dent. at: the place. zoom: how closely she looks. right:
@@ -2317,7 +2425,7 @@ vec3 stained(vec3 c,vec3 p,vec2 s){
     return c*mix(vec3(1.),vec3(.55,.60,.66),k);
 }`;
 class Traces{
-    constructor(frame,light){
+    constructor(frame,light,cast){
         this.f=frame;this.light=light;const u={...frame.u,...light.u,around:{value:Array.from({length:27},()=>vec())}};this.around=u.around.value;
         const make=(paint,side=T.FrontSide)=>new T.ShaderMaterial({uniforms:u,side,vertexShader:'varying vec3 P,N,O;void main(){O=position;vec4 p=modelMatrix*vec4(position,1.);P=p.xyz;N=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'varying vec3 P,N,O;\n'+glow+`
             void main(){
@@ -2337,6 +2445,7 @@ class Traces{
         key.position.set(...traces[0].at);key.rotation.y=-.35;key.scale.setScalar(1.12);
         this.coat=group();this.weave(make('float w=.5+.5*sin(O.x*2600.)*sin(O.y*2600.);gl_FragColor=vec4(vec3(.034,.036,.042)*(.86+.14*w)*arrives(n)+.010*arrives(r),1.);',T.DoubleSide),steel,put);
         this.body(make('gl_FragColor=vec4(vec3(.052,.046,.045)*arrives(n)+.006*arrives(r),1.);'),make('gl_FragColor=vec4(vec3(.010,.011,.013)*arrives(n),1.);'),put);
+        this.standing=cast?new Standing(this,cast,make):null;
     }
     // Whoever it belongs to. By the closet there are only the legs, from the knee down. At the foot of the bed it is all there,
     // and nothing can be told but where it ends.
@@ -2367,12 +2476,13 @@ class Traces{
         this.hook=[put(new T.TorusGeometry(.016,.0016,8,24,PI*1.35),steel,this.coat),put(new T.CylinderGeometry(.0016,.0016,.05,8),steel,this.coat)];this.hook[0].position.y=1.655;this.hook[1].position.y=1.62;
     }
     // coat: 1 it hangs there, 2 somebody is in it, 3 and stands at the foot of the bed.
-    show(kind,coat,bow=0){
+    show(kind,coat,bow=0,stands=null){
+        const q=this.standing;if(q){q.group.visible=!!stands;if(stands){q.pose(stands);const p=q.head.position;this.light.at(mix(q.at.x,p.x,.6),mix(q.at.z,p.z,.6),this.around)}}
         this.f.u.trace.value=kind;this.key.visible=kind===1;this.coat.visible=coat>0;
         // Whoever is in it fills it, and stands a little away from the wall.
         const near=coat>2;this.legs.visible=coat>1;this.legs.position.x=near?0:.065;if(this.dark!==near){this.dark=near;for(const m of this.legs.children)m.material=this.bare[+near]}this.head.visible=near;this.hook.forEach(h=>h.visible=!near);
         this.coat.scale.set(coat>1?1.07:1,near?.94:1,coat>1?1.45:1);this.coat.position.set(near?.10:-1.40,0,near?-2.34:-3.46);this.coat.rotation.x=near?bow:0;
-        if(this.key.visible)this.light.at(.835,-1.335,this.around);else if(coat)this.light.at(this.coat.position.x,this.coat.position.z+.1,this.around);
+        if(this.key.visible)this.light.at(.835,-1.335,this.around);else if(coat&&!stands)this.light.at(this.coat.position.x,this.coat.position.z+.1,this.around);
     }
 }
 
@@ -2953,7 +3063,7 @@ class Company{
     // s, d: numbers of the night. unseen: her eyes are shut, things may change.
     update(s,d,options,unseen){
         const g=attention,v=visit,now=s.phase>=PH.dawn?1000+s.at:score.clock,back=now<this.clock-.02;if(back)this.clear();
-        const was=this.clock;this.clock=now;this.dt=was<0?0:clamp(now-was,0,.1);this.steps.length=0;this.cracks.length=0;this.taps.length=0;this.marks.length=0;this.who=this.also=null;this.sink=this.near=0;this.hump=this.light=this.phone=this.beam=this.behind=this.hood=this.hem=this.hop=null;this.tin=this.fallen;this.zoom=this.dim=this.lift=1;this.away=this.tears=0;this.view=this.ground=this.glance=this.strands=this.tips=null;this.haul=0;this.stood=null;this.cut=false;this.unseen=unseen;if(s.phase<PH.rush)this.raid=null;
+        const was=this.clock;this.clock=now;this.dt=was<0?0:clamp(now-was,0,.1);this.steps.length=0;this.cracks.length=0;this.taps.length=0;this.marks.length=0;this.who=this.also=null;this.sink=this.near=0;this.hump=this.light=this.phone=this.beam=this.behind=this.hood=this.hem=this.hop=null;this.tin=this.fallen;this.zoom=this.dim=this.lift=1;this.away=this.tears=0;this.view=this.ground=this.glance=this.strands=this.tips=null;this.haul=0;this.stood=this.stands=null;this.cut=false;this.unseen=unseen;if(s.phase<PH.rush)this.raid=null;
         // Somebody on the other side of the closed door comes to it from the side.
         if(visit.feet>.01&&visit.door<.06&&(attention.night===0||attention.night===4))this.behind=[1.22+.85*(1-visit.feet),visit.feet];
         for(const a of Object.values(this.cast))a.visible=false;
@@ -2978,13 +3088,17 @@ class Company{
         this.coat=this.looks===1?1:this.looks===2?2:0;
     }
     // Her sister is here tonight, lower down than she can see. That coat has been hanging there the whole time, until it does not.
-    both(v){
-        this.coat=v.here?3:1;this.bent=.05+.30*v.place;this.leaf=0;
-        if(v.here)this.stood=vec(.10,1.72*cos(this.bent),-2.34+1.72*sin(this.bent));
+    both(v,g,now){
+        this.coat=v.here?0:1;this.leaf=0;this.stands=null;
+        if(!v.here)return;
+        // What it does it does while she looks. While she does not it stays as it was.
+        const how=this.stands=standsHow(v.visits,v.asked,{calm:this.calm,sway:this.sway(1,.7),neck:to=>this.neck('stands',to,.46)});
+        this.stood=how.end.clone().add(vec(0,.02,.06));
     }
     // Where a voice comes from.
     mouth(){
         const a=this.who,v=visit,g=attention;
+        if(g.night===stay&&this.stood){const q=this.stood;return[q.x,q.y-plate.eye[1],Math.max(.12,-q.z)]}
         if(a&&a.visible&&a.eye){const q=vec(0,-.075,.02).applyQuaternion(a.head).add(a.eye);return[q.x,q.y-plate.eye[1],Math.max(.08,-q.z)]}
         if(g.night===3&&!v.here&&v.crawl<.02)return[.06,.02,2.12];
         // Down beside the bed, where she cannot see him.
@@ -3020,7 +3134,7 @@ class Company{
     }
     // A neck that gives way: it is thrown to its new angle, goes a little too far, and hangs there. Behind closed eyes it is there at once.
     neck(name,to,loud=.5){
-        const n=this.necks[name]??={x:to,v:0,to};if(abs(to-n.to)>.16&&!this.unseen&&this.dt>0&&this.who!==null)this.cracks.push([name,loud]);n.to=to;
+        const n=this.necks[name]??={x:to,v:0,to};if(abs(to-n.to)>.16&&!this.unseen&&this.dt>0)this.cracks.push([name,loud]);n.to=to;
         if(this.unseen||!(this.dt>0)){if(this.unseen||this.calm){n.x=to;n.v=0}return n.x}
         const hard=this.calm?60:620;for(let left=this.dt;left>0;left-=1/240){const h=Math.min(left,1/240);n.v+=((to-n.x)*hard-n.v*2*.62*sqrt(hard))*h;n.x+=n.v*h}
         return n.x;
@@ -4484,7 +4598,7 @@ class KeyRoom{
     async prepare(){
         const f=this.f;f.prepare();this.glow=new Glow(f);this.lids=new Lids(f);this.quilt=bundle['bed/quilt.bin']?new Quilt(f):null;
         this.company=new Company(f,this.quilt);this.clay=new Clay(f,this.glow);this.pocket=new Pocket(f);this.leaf=bundle['room/door.bin']?new Leaf(f,this.glow):null;this.clock=f.info.clock?new Clock(f,f.info.clock):null;
-        this.figures=typeof Wardrobe==='function'?new Wardrobe(f,this.glow,this.company):null;this.traces=new Traces(f,this.glow);this.ground=new Ground(f,this.glow);this.torn=[0,0];
+        this.figures=typeof Wardrobe==='function'?new Wardrobe(f,this.glow,this.company):null;this.traces=new Traces(f,this.glow,this.company.cast);this.ground=new Ground(f,this.glow);this.torn=[0,0];
     }
     resize(){this.f.resize()}
     // A new night: when a car will pass, and nothing left over from the last one.
@@ -4591,8 +4705,8 @@ class KeyRoom{
         f.shine(c.beam);
         f.u.standing.value.set(...(c.behind?[c.behind[0]-.095,c.behind[0]+.085,c.behind[1]]:[9,9,0]));this.clock?.tell(clockText(s.minutes??357));
         const dark=rush&&!!c.view?.dark,cave=dark&&c.view.cave;f.room.visible=!dark;if(this.quilt)this.quilt.mesh.visible=!dark;if(this.clock)this.clock.mesh.visible=!dark;if(dark&&this.leaf)this.leaf.group.visible=false;this.ground.lay(dark&&!cave?c.ground:null);
-        if(title)c.coat=c.trace=0;const mark=traces[c.trace-1];this.traces.show(dawn?c.trace:0,dark||rush||dawn?0:c.coat,c.bent);if(mark?.bare&&this.quilt)this.quilt.mesh.visible=false;
-        const who=c.who;f.stand(who?who.shapes():[]);f.u.inGlass.value=who?mix({man:.10,her:.30,kid:.42,cold:.25,sister:.34}[who.name]??.3,1,c.away):1;
+        if(title)c.coat=c.trace=0;const mark=traces[c.trace-1];this.traces.show(dawn?c.trace:0,dark||rush||dawn?0:c.coat,c.bent,dark||rush||dawn||title?null:c.stands);if(mark?.bare&&this.quilt)this.quilt.mesh.visible=false;
+        const who=c.who;f.stand(who?who.shapes():this.traces.standing?.group.visible?this.traces.standing.shapes:[]);f.u.inGlass.value=who?mix({man:.10,her:.30,kid:.42,cold:.25,sister:.34}[who.name]??.3,1,c.away):1;
         this.titled=!!title;this.look(s,d,dt||.016,open>.05||wide>.05);
         const lamp=!under&&c.beam?.power>.001?this.shines(c.beam):null;
         const base={lamp,dt:dt||.016,time:now,options:o,sink:c.sink,near:who?c.near:0,side:who?clamp(who.eye.x*1.6,-1,1):0,fear:d.arousal||0,heart:exp(-6*(d.beatAge||0))*(d.arousal||0),flash:1};
@@ -5227,13 +5341,13 @@ function otherCue(code,b,mark){
         mark('ベッドがきしむ音',1.67);if(!b.ctx)break;const e=b.spot(route,t,{low:5200,wet:.7});
         b.grain('crawl',e,t,.34,.96,{from:2*Math.random(),length:1.35,up:.10,down:.3});b.grain(b.one('cloth'),e,t+.15,.18,.9);b.grain(b.one('bedIn'),b.spot([x*.40,-.36,.95],t,{low:2600,wet:.6}),t+.08,.48,1.06);break;
     }
-    case 184:mark('すぐそばで、息を吸う音',1.75);if(b.ctx)b.grain(b.one('herIn'),b.spot(route,t,{wet:.6}),t,.26,.94);break;
+    case 184:mark('すぐそばで、息を吸う音',1.75);if(b.ctx)b.grain(b.one('herIn'),b.spot(route,t,{wet:.6}),t,.26,.78);break;
     case 185:mark('目の前で、息をのむ音',.934);if(b.ctx){const e=b.spot(far?[x*.65,.012,1.14]:by,t,{wet:.4});b.grain(b.one('gasp'),e,t,.34,1.12);b.grain(b.one('teeth'),e,t+.10,.22,.72);b.grain(b.one('joint'),e,t+.13,.20,.8);
         // What it takes to turn a body like that: she lets herself down, she lifts her face over the edge.
         if(g.kind===5)b.rummage([0,.60,1.15],[[.02,'cloth',.62,.8],[.10,'cloth',.44,.7],[.20,'joint',.55,.7],[.31,'joint',.44,.62],[.40,'drag',.20,1.2]],{wet:.9,low:7000,busy:false});
         if(g.kind===6)b.rummage([x*.66,-.10,.95],[[.02,'joint',.55,.74],[.09,'joint',.50,.86],[.17,'joint',.44,.66],[.26,'press',.60,1],[.30,'cloth',.30,.9]],{wet:.7,low:7000,busy:false});
         if(g.kind===8)b.rummage([x*.72,-.14,1.10],[[.02,'cloth',.40,.85],[.12,'joint',.40,.8],[.22,'press',.55,1.05]],{wet:.7,low:7000,busy:false})}break;
-    case 186:if(b.ctx){b.playSample('cloth',.20,[[0,...by],[.84,...at]],0,1.1,.6,6400);if(g.wave===5)b.grain(b.one('herOut'),b.spot([[0,...by],[1.6,...at]],t,{wet:.6}),t+.3,.18)}break;
+    case 186:if(b.ctx){b.playSample('cloth',.20,[[0,...by],[.84,...at]],0,1.1,.6,6400);if(g.wave===5)b.grain(b.one('herOut'),b.spot([[0,...by],[1.6,...at]],t,{wet:.6}),t+.3,.18,.78)}break;
     // Her lids open by themselves, and she presses them shut. Eyelids make no sound. What she hears of it is her heart.
     case 193:b.pulse(.7,.059);break;
     case 194:own('myOutS',.13,.98);break;
@@ -6055,13 +6169,13 @@ const soles='drag0 drag1 drag2 drip0 drip1 drip2 buzz'.split(' ');
 // Cue: who, name of the recording, words. art/takes.py cut every one of them, and
 // the build stops if one is missing.
 const sayings={
-    200:['her','moan1','ああ……'],201:['her','moan2','うう……'],202:['her','pain','いたい……'],203:['her','look','こっち、みて……'],
-    204:['her','awake2','おきてる……'],205:['her','moan3','あ、あ、あ……'],206:['her','saw','みたね……'],207:['her','still','まだ、いるよ……'],
-    300:['her','openup','あけて……'],301:['her','inside','もう、\nはいったよ……'],302:['her','helpme','たすけて……'],303:['her','blood','血が、\nとまらないの……'],
-    304:['her','choke','くるしい……'],305:['her','myface','わたしのかお、\nどうなってる……？'],306:['her','maytouch','さわっても、\nいい……？'],
+    200:['her','moan1','うう……'],201:['her','moan2','う……うう……'],202:['her','pain','いたい……'],203:['her','look','こっち、みて……'],
+    204:['her','awake2','おきてる……'],205:['her','moan3','ううう……'],206:['her','saw','みたね……'],207:['her','still','まだ、いるよ……'],
+    300:['her','openup','あけて……'],302:['her','helpme','たすけて……'],303:['her','blood','血が、\nとまらないの……'],
+    304:['her','choke','くるしい……'],305:['her','myface','わたしのかお、\nどうなってる……？'],306:['her','whyme','どうして……'],
     307:['her','whynotlook','どうして、\nみてくれないの……'],308:['her','pretending','ねたふり、\nしてるでしょ……'],309:['her','comewith','いっしょに、\nきて……'],
     310:['her','hearme','きこえてる\nくせに……'],311:['her','seeme','みえてるよね……'],312:['her','yourname','なまえ、\nおしえて……'],
-    313:['her','alone','ひとりに、\nしないで……'],314:['her','looked','みてくれた……'],315:['her','sob','うっ……うう……'],
+    313:['her','alone','ひとりに、\nしないで……'],314:['her','looked','みてくれた……'],315:['her','sob','うう……っ'],
     210:['kid','play','ねえ、あそぼ。'],211:['kid','daruma','だーるーまーさーんーがー'],212:['kid','koronda','ころんだ。'],
     213:['kid','darumafast','だるまさんが'],214:['kid','koronda2','ころんだ！'],215:['kid','korondaw','ころんだ。'],
     216:['kid','again','もういっかい。'],217:['kid','giggle','ふふっ'],218:['kid','asleepkid','ねてるの？'],219:['kid','moved2','うごいた。'],220:['kid','bye','またあそぼうね。'],
@@ -6071,13 +6185,13 @@ const sayings={
     330:['kid','iknow','おきてるの、\nしってるよ。'],331:['kid','showface','おかお、\nみーせーて。'],332:['kid','friend','ともだちに、\nなってくれる？'],
     333:['kid','calledher','おねえちゃん、\nよんだの？'],334:['kid','overnow','もう、おしまい？'],335:['kid','giggle2','ふふっ'],
     390:['kid','ready1','もういいかい。'],391:['kid','ready2','もういいかーい。'],392:['kid','maybehere','ここかな？'],393:['kid','nothere','いない。'],394:['kid','thenhere','じゃあ、ここ。'],
-    222:['cold','cold2','さむい……'],223:['cold','letin','いれて……'],224:['cold','shiver',''],225:['cold','cold3','さむい、さむい、\nさむい……'],
+    222:['cold','cold2','さむい……'],224:['cold','shiver',''],225:['cold','cold3','さむい、さむい、\nさむい……'],
     226:['cold','warm','あったかい……'],228:['cold','found','みつけた……'],
     340:['cold','feetwarm','あし、\nあったかい……'],341:['cold','freezing','こごえそう……'],342:['cold','wetclothes','ふくが、\nかわかないの……'],
     343:['cold','thatwarm','それ、\nあったかそう……'],344:['cold','mayicome','そっち、\nいっていい……？'],345:['cold','moveover','すこし、\nつめて……'],
-    346:['cold','higher','もっと、うえ……'],347:['cold','nobody','だれも、\nいれてくれないの……'],348:['cold','breathwarm','いき、\nあったかい……'],
-    349:['cold','mycold','つめたいでしょ……'],350:['cold','dontoff','けさないで……'],351:['cold','whereto','どこ……'],352:['cold','staystill','じっとしててね……'],
-    353:['cold','warmme','あたためて……'],354:['cold','stayin','もう、\nでたくない……'],355:['cold','morning','もう、あさ……'],356:['cold','shiver2',''],
+    346:['cold','icy','つめたい……'],
+    349:['cold','mycold','つめたいでしょ……'],350:['cold','dontoff','けさないで……'],351:['cold','whereto','どこ……'],
+    354:['cold','stayin','もう、\nでたくない……'],355:['cold','morning','もう、あさ……'],356:['cold','shiver2',''],
     230:['mimic','hey','ねえ、起きてる？'],231:['mimic','open2','開けるね。'],232:['mimic','asleep','寝てるの？'],233:['mimic','ne','ねえ。'],
     234:['mimic','glow','スマホ、\n光ってるよ。'],235:['mimic','awake','起きてるんでしょ。'],236:['mimic','sorrykept','お待たせ。\nもう大丈夫だよ。'],
     237:['mimic','eyesopen','目、開けて。'],238:['mimic','why','なんで\n返事しないの。'],239:['mimic','how','なんで、\nわかったの。'],240:['mimic','finallyup','やっと起きた。'],
@@ -6839,7 +6953,7 @@ class Nearness{
             [1.62,()=>{if(says())return false;if(b.ctx)b.grain(b.one('gush'),b.spot([x*.05,.42,.13],b.ctx.currentTime,{wet:.4,low:7500}),b.ctx.currentTime,.34,.82)},'口から、水のこぼれる音'],[1.88,near('wetD',.34,{rate:.92,low:6500,row:[[.05,.8,1.1,'drip'],[.16,.5,.95,'drip'],[.31,.35,1.05,'drip']]})],
             [2.75,near('glug',.22,{rate:.60,low:6500,row:clicks(8,.12,.60)})],[3.6,()=>b.atEar('drip',.24,x,{rate:.88,low:5200})]]:[
             [.02,near('cloth',.075,{rate:1.7,from:[x*.20,.20,.14],low:9500})],
-            [.16,air('herOut',.185,{rate:.94})],[.74,()=>b.atEar('drip',.20,g.side||1,{rate:.9,low:5200})],[1.02,air('gurgle',.21,{rate:.84,low:7000,cut:1.30,fade:.3}),'水の混じった息づかい'],[2.62,air('herIn',.15,{rate:.9})],
+            [.16,air('herOut',.185,{rate:.76})],[.74,()=>b.atEar('drip',.20,g.side||1,{rate:.9,low:5200})],[1.02,air('gurgle',.21,{rate:.84,low:7000,cut:1.30,fade:.3}),'水の混じった息づかい'],[2.62,air('herIn',.15,{rate:.76})],
             // Something in her throat that is not air.
             [3.60,near('glug',.25,{rate:.64,low:7000,row:clicks(13,.12,.64)}),'のどの奥が鳴る音']];
         case 2:{
@@ -7394,7 +7508,7 @@ function manCue(e,b,mark,part,here){
         410:['かばんを探る音',2],411:['枕元の机で、物を動かす音',2.2],413:['ベッドの端が沈む音',1.8],414:['ベッドの端が軽くなった',1.6],415:['音が止まった',1.6],416:['また、物をあさる音',1.6],418:['足音が離れていく',1.8],419:['ドアが閉まって、足音が遠ざかる',2],
         420:['ドアが閉まったのに、足音がしない',3.2],421:['部屋の中で、床がきしむ音',1.8],422:['廊下の足音が、途中で止まった',3],
         423:['ベッドのすぐ横で、床がきしむ音',2.2],424:['ベッドの横にしゃがむ音',1.4],425:['ベッドの下を、手で探る音',2.4],426:['ベッドの横で立ち上がる音',1.6],427:['カチッという音',1.6],428:['カチッという音',1.2],
-        429:['何かを持ち上げる音',1.2],430:['物が床に落ちた音',2.2],431:['ハンガーの揺れる音',2.2],432:['押入れの戸が、少しだけ動く音',2.2]}[e];
+        429:['何かを持ち上げる音',1.2],430:['物が床に落ちた音',2.2],431:['ハンガーの揺れる音',2.2],432:['押入れの戸が、少しだけ動く音',2.2],433:['骨の鳴る音',2.6]}[e];
     if(note)mark(...note);if(!b.ctx)return;
     const t=b.ctx.currentTime;
     switch(e){
@@ -7439,6 +7553,8 @@ function manCue(e,b,mark,part,here){
     case 429:b.rummage([here[0]*.9,here[1]-.62,here[2]*.9],[[0,'scuff',.55,1.1],[.10,'cap',.42,.9],[.28,'cloth',.34,1.2]],{busy:false});break;
     case 430:{const at=stage.company.tin?.at,p=at?[at.x,-.82,-at.z]:[here[0]*.8,-.82,here[2]*.8];part('clatter',1.5,p,0,.96);part('knock',.75,p,.01,1.25,5200);b.rummage(p,[[.17,'cap',.55,1.1],[.24,'stopper',.36,1.4]],{busy:false});break}
     case 431:b.rummage([1.98,.55,2.08],[[0,'hanger',.85,1],[.04,'cloth',.60,.8],[.30,'cloth',.42,.95],[.62,'hanger',.34,1.06]],{low:9000,busy:false});break;
+    // Her eyes are shut again, and it goes on without being seen.
+    case 433:b.bones(here,[[1.5,.8,.86],[1.72,.5,1.0],[2.5,1,.78],[2.62,.7,.92]],{level:.75,low:9000,wet:.8,shown:true});break;
     case 432:b.rummage([.30,-.20,3.44],[[0,'stopper',.80,.86],[.06,'cloth',.42,.9],[.34,'stopper',.40,1.1]],{low:7000,busy:false});break;
     case 422:b.walk(planWalk({path:[...hallRoute].reverse().slice(1,5).map(p=>[p[0],p[2]]),speed:.84,stride:.46,ease:.35,seed:1+Math.floor(1e4*Math.random())}),'man',{wait:.30,level:1.7});break;
     }
@@ -7488,6 +7604,48 @@ class Lullaby{
         g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(g.value*.62,t+sec*.5);g.linearRampToValueAtTime(0,t+sec);
         f.setValueAtTime(6000,t);f.exponentialRampToValueAtTime(230,t+sec);
         now.src.stop(t+sec+.03);now.src.onended=()=>now.level.disconnect();
+    }
+}
+
+// The last page of all. She has moved out. The room as it is without her, one afternoon long, with the names of those who made
+// it over it, and at the very end the closet. The sound is one recording (art/sound/leaving.py), and the pictures go by its clock.
+const leavingAt={words:.9,gone:3.7,room:4.0,names:17.,through:67.,day:27.,evening:38.,dusk:49.,night:63.,closet:74.05,open:1.45,voice:76.7,black:79.4,end:81.3};
+class Leaving{
+    constructor(ears,done){this.ears=ears;this.done=done;this.on=false;this.job=null}
+    ready(){
+        return this.job??=(async()=>{
+            const url=n=>URL.createObjectURL(new Blob([bytes('empty/'+n+'.webp')],{type:'image/webp'}));
+            await Promise.all([...$('empty').querySelectorAll('img')].map(q=>{if(!q.src)q.src=url(q.dataset.n);return q.decode()}));
+            try{this.tape??=await new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,coarse.matches?24000:48000).decodeAudioData(bytes('sound/leaving.mp3').buffer.slice(0))}catch(e){console.warn('No sound at the end',e)}
+        })();
+    }
+    async start(from=0){
+        this.stop();const my=this.turn={};this.on=true;this.t=from;this.last=0;this.draw();await this.ready();if(this.turn!==my)return;
+        const a=this.ears.ctx;
+        if(a&&this.tape){
+            if(a.state!=='running')await Promise.race([a.resume().catch(()=>0),new Promise(r=>setTimeout(r,400))]);if(this.turn!==my)return;
+            const src=a.createBufferSource(),level=a.createGain();src.buffer=this.tape;level.gain.value=this.ears.level;src.connect(level);level.connect(this.ears.output);this.from=a.currentTime+.06-from;src.start(a.currentTime+.06,from);this.now={src,level};
+        }
+        this.last=performance.now();const step=now=>{if(this.turn!==my)return;requestAnimationFrame(step);const dt=Math.min(.1,Math.max(0,(now-this.last)/1000));this.last=now;if(document.hidden)return;
+            // By the sound where there is one that runs, and without it by itself.
+            const c=this.now&&this.ears.ctx.state==='running'?this.ears.ctx.currentTime-this.from:-1;this.t=c>=0?Math.max(this.t,c):this.t+(this.now?0:dt);this.draw();if(this.t>leavingAt.end){this.stop();this.done()}};
+        requestAnimationFrame(step);
+    }
+    volume(){this.now?.level.gain.setTargetAtTime(this.ears.level,this.ears.ctx.currentTime,.028)}
+    // Unpacked it is large.
+    leave(){this.stop();this.tape=this.job=null}
+    stop(){this.turn=null;this.on=false;if(this.now){const {src,level}=this.now,a=this.ears.ctx;this.now=null;level.gain.cancelScheduledValues(a.currentTime);level.gain.setTargetAtTime(0,a.currentTime,.09);src.stop(a.currentTime+.6);src.onended=()=>level.disconnect()}}
+    draw(){
+        const t=this.t,L=leavingAt,set=(q,v)=>{q.style.opacity=v.toFixed(3)},room=$('empty'),pic=n=>room.querySelector('[data-n='+n+']');
+        set($('gone'),ramp(L.words,L.words+.8,t)*(1-ramp(L.gone-.6,L.gone,t)));
+        set(room,ramp(L.room,L.room+2.4,t)*(1-ramp(L.black,L.black+.05,t)));
+        set(pic('evening'),ramp(L.day,L.evening,t));set(pic('dusk'),ramp(L.dusk,L.night,t));
+        // The names are read over it, and so it is darker for as long.
+        set($('haze'),.50*ramp(L.names-1.5,L.names+3,t)*(1-ramp(L.through-2,L.through+2.5,t)));
+        const k=ramp(L.closet,L.closet+L.open,t)*8,i=Math.min(7,Math.floor(k));for(let n=0;n<9;n++)set(pic('gap'+n),n<=i?ramp(L.closet-1.6,L.closet-.2,t):n===i+1?k-i:0);
+        room.firstElementChild.style.transform=options.reduced?'':'scale('+(1+.055*t/L.end).toFixed(5)+')';
+        const reel=$('reel'),q=clamp((t-L.names)/(L.through-L.names));reel.style.visibility=q>0&&q<1?'visible':'hidden';reel.style.transform='translateY(calc('+(100*(1-q)).toFixed(3)+'vh - '+(100*q).toFixed(3)+'%))';
+        set($('nobody'),ramp(L.voice,L.voice+.35,t)*(1-ramp(L.black,L.black+.05,t)));
     }
 }
 
@@ -7563,12 +7721,12 @@ const spoken=new Spoken($('voices'));
 let lastTime=0,titleClock=0,latestFrame=-1,feedback='',until=-1,captionNoise=false;
 const sight=new Map();
 
-let pausing=false,music,rolling=0;
+let pausing=false,music,leaving,rolling=0;
 const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 // After the last page of all: who has made it, and with what. It goes back to the title by itself.
 function credits(){
     if(mode!=='end')return;
-    const roll=$('roll');roll.hidden=false;$('end').inert=true;music.start();$('skip').focus({preventScroll:true});
+    const roll=$('roll');roll.hidden=false;$('end').inert=true;leaving.start();$('skip').focus({preventScroll:true});
 }
 let slowFrames=0,soundTest=-1,booted=false;
 function word(id,line){
@@ -7579,6 +7737,7 @@ function switchMode(next){
     document.body.dataset.mode=next;
     $('boot').hidden=next!=='boot';$('title').hidden=next!=='title';
     $('hud').hidden=next!=='play';
+    if(next!=='end')leaving?.leave();
     $('end').hidden=next!=='end';$('roll').hidden=true;clearTimeout(rolling);if(next!=='play'&&next!=='morning')$('notice').hidden=true;
 }
 // A caption stays until it can have been read, or half of that if what comes next matters. What only adds to the mood is left
@@ -7620,7 +7779,7 @@ function conclude(){
     $('again').hidden=false;$('end').inert=false;
     if(d.success&&attention.night===stay){
         storePref('ended',today());word('endWhen','午前 六時');heading(lastOfAll.saved[0]);word('endNote','');word('endStat','');$('again').hidden=true;
-        rolling=setTimeout(credits,6500);
+        leaving.ready();rolling=setTimeout(credits,6500);
     }else if(d.success){
         const n=survive(attention.night),[title,note]=tonight().saved;
         word('endWhen','午前 六時');heading(title);word('endNote',note);
@@ -7647,7 +7806,7 @@ function configure(){
     $('root').classList.toggle('large',options.large);
     $('mute').querySelector('use').setAttribute('href',options.muted?'#silent':'#speaker');
     $('mute').setAttribute('aria-label',options.muted?'音を出す':'消音');
-    sound.volume(options);music.volume();
+    sound.volume(options);music.volume();leaving.volume();
     if(mode==='title'&&!startBusy&&!sound.ctx&&heard())soundOn();
     storePref('settings',options);
     if(mode==='play'&&engine.tune){engine.tune(+options.easy,+options.auto);engine.soften(+options.reduced)}
@@ -7826,7 +7985,6 @@ function bind(){
     $('reload').onclick=()=>location.reload();
     $('begin').onclick=$('again').onclick=startGame;
     $('back').onclick=$('leave').onclick=$('skip').onclick=home;
-    $('reel').addEventListener('animationend',()=>{if(mode==='end')home()});
     $('pause').onclick=pauseNight;
     $('settings').onclick=$('pauseSettings').onclick=()=>showDialog('prefs');
     $('guide').onclick=()=>showDialog('help');
@@ -7873,9 +8031,9 @@ function bind(){
         if(document.hidden){
             clearControls();pauseNight();
             if(mode==='title'){sound.stop();soundTest=-1}
-            if(mode==='rush'||mode==='morning'||mode==='title')sound.suspend();
+            if(mode==='rush'||mode==='morning'||mode==='title'||leaving.on)sound.suspend();
         }else{
-            if(mode==='rush'||mode==='morning'||mode==='title'&&sound.ctx)soundOn();
+            if(mode==='rush'||mode==='morning'||(mode==='title'||leaving.on)&&sound.ctx)soundOn();
             if(mode==='title'){$('listen').disabled=false;word('tryLabel','左右の音を確かめる')}
             refreshTime();
         }
@@ -7957,7 +8115,7 @@ function render(t){
         return;
     }
     try{
-        sound=new KeyPillow();music=new Lullaby(sound);music.ready();
+        sound=new KeyPillow();music=new Lullaby(sound);leaving=new Leaving(sound,()=>{if(mode==='end')home()});music.ready();
         await Promise.all([load(),document.fonts.load('90px Brush','寝たふり'),document.fonts.load('18px Slumber','寝たふり')]);
         stage=new KeyRoom(canvas);
         // Hair is thinner than a pixel. Without several samples it falls apart into
