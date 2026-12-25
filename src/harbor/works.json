@@ -36,6 +36,7 @@
     "cat": 2,
     "desc": "部屋に誰かいる。布団の中で、寝たふりを続けろ。",
     "slug": "netafuri",
+    "page": "/works/netafuri",
     "icon": "/assets/harbor/netafuri/icon.webp",
     "hero": "/assets/harbor/heroes/netafuri.webp"
   },

@@ -553,7 +553,7 @@ function createPortMusic(ctx) {
 }
 
 
-const url=a=>'#works/'+a.slug;
+const url=a=>a.page||'#works/'+a.slug;
 function originalImage(src,style,lazy=false){
  const img=new Image();
  img.alt='';img.className=style;
@@ -3283,11 +3283,18 @@ function renderWork(n){
  dlg.scrollTop=0;
  $('#detail-name').focus({preventScroll:true});
 }
+// A work with a page of its own (works.json, page) opens that page. Its stamp is given before leaving.
+function leaveFor(a,replace){
+ award(a.cat-1);
+ if(replace)location.replace(a.page);else location.href=a.page
+}
 function turnWork(i){
  const n=(works.length+i)%works.length;
+ if(works[n].page){leaveFor(works[n]);return}
  history.replaceState(history.state,'',hashFor(works[n]));renderWork(n);playFX('cursor');
 }
 function enterWork(n){
+ if(works[n].page){playFX('confirm');leaveFor(works[n]);return}
  history.pushState({fromHome:true},'',hashFor(works[n]));
  renderWork(n);playFX('confirm')
 }
@@ -3297,6 +3304,7 @@ function readRoute(){
  if(location.hash==='#writings')award(3);
  const n=works.findIndex(a=>hashFor(a)===location.hash);
  if(lb.open)lb.close();
+ if(n>=0&&works[n].page){leaveFor(works[n],true);return}
  if(n>=0){if(!dlg.open||current!==n)renderWork(n);return}
  if(dlg.open)dlg.close();
  document.title=homeTitle;
@@ -3308,7 +3316,7 @@ function leaveWork(){
 
 items.forEach(({el,a},n)=>{
  const link=el.querySelector('a');
- link.href=hashFor(a);link.removeAttribute('target');link.removeAttribute('rel');
+ link.href=url(a);link.removeAttribute('target');link.removeAttribute('rel');
  link.querySelector('.icon').outerHTML='<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
  link.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();enterWork(n)};
 });
