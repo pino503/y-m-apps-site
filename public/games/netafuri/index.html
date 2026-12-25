@@ -7726,8 +7726,12 @@ const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getD
 // After the last page of all: who has made it, and with what. It goes back to the title by itself.
 function credits(){
     if(mode!=='end')return;
-    const roll=$('roll');roll.hidden=false;$('end').inert=true;leaving.start();$('skip').focus({preventScroll:true});
+    const roll=$('roll');roll.hidden=false;$('end').inert=true;leaving.start();
+    // Not on the button: she has just been holding the keys that would press it, and all of this would be gone.
+    document.activeElement?.blur();
 }
+// Only now has it been seen. Whoever leaves before that finds the same night again.
+function seenAll(){if(mode==='end'){storePref('ended',today());home()}}
 let slowFrames=0,soundTest=-1,booted=false;
 function word(id,line){
     if($(id).textContent!==line)$(id).textContent=line;
@@ -7776,9 +7780,10 @@ function conclude(){
     $('end').classList.toggle('clear',!!d.success);$('end').classList.toggle('mirrored',!!d.success&&traces[attention.night]?.right<0);document.body.dataset.end=d.success?'dawn':'lost';
     $('end').scrollTop=0;
     const heading=text=>{word('endWhat',text);$('endWhat').style.setProperty('--n',Math.max(7,...text.split('\n').map(l=>l.length)))};
-    $('again').hidden=false;$('end').inert=false;
+    $('again').hidden=$('back').hidden=false;$('end').inert=false;
     if(d.success&&attention.night===stay){
-        storePref('ended',today());word('endWhen','午前 六時');heading(lastOfAll.saved[0]);word('endNote','');word('endStat','');$('again').hidden=true;
+        // Nothing to press here: what follows comes by itself.
+        word('endWhen','午前 六時');heading(lastOfAll.saved[0]);word('endNote','');word('endStat','');$('again').hidden=$('back').hidden=true;
         leaving.ready();rolling=setTimeout(credits,6500);
     }else if(d.success){
         const n=survive(attention.night),[title,note]=tonight().saved;
@@ -7984,7 +7989,7 @@ function releaseLid(e){sight.delete(e.pointerId)}
 function bind(){
     $('reload').onclick=()=>location.reload();
     $('begin').onclick=$('again').onclick=startGame;
-    $('back').onclick=$('leave').onclick=$('skip').onclick=home;
+    $('back').onclick=$('leave').onclick=home;$('skip').onclick=seenAll;
     $('pause').onclick=pauseNight;
     $('settings').onclick=$('pauseSettings').onclick=()=>showDialog('prefs');
     $('guide').onclick=()=>showDialog('help');
@@ -8115,7 +8120,7 @@ function render(t){
         return;
     }
     try{
-        sound=new KeyPillow();music=new Lullaby(sound);leaving=new Leaving(sound,()=>{if(mode==='end')home()});music.ready();
+        sound=new KeyPillow();music=new Lullaby(sound);leaving=new Leaving(sound,seenAll);music.ready();
         await Promise.all([load(),document.fonts.load('90px Brush','寝たふり'),document.fonts.load('18px Slumber','寝たふり')]);
         stage=new KeyRoom(canvas);
         // Hair is thinner than a pixel. Without several samples it falls apart into
