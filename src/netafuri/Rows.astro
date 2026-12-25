@@ -1,0 +1,5 @@
+---
+// Lines of text. A | in them is a place where a narrow screen may break the line.
+const { text } = Astro.props;
+---
+{[text].flat().map((row: string) => <span class="row" set:html={row.replaceAll("|", "<wbr>")} />)}

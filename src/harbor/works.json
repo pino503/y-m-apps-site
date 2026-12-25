@@ -32,6 +32,14 @@
     "hero": "/assets/harbor/heroes/yojineko.webp"
   },
   {
+    "name": "寝たふり",
+    "cat": 2,
+    "desc": "部屋に誰かいる。布団の中で、寝たふりを続けろ。",
+    "slug": "netafuri",
+    "icon": "/assets/harbor/netafuri/icon.webp",
+    "hero": "/assets/harbor/heroes/netafuri.webp"
+  },
+  {
     "name": "PLAYCORD",
     "cat": 2,
     "desc": "スカウトした選手の野球人生を、引退まで見届ける。",

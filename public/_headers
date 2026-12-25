@@ -1,3 +1,7 @@
 # InkPress checks the byte count and SHA-256 of every offline manual file.
 /works/inkpress/manual/app/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+# Only the versioned game packs have a long cache lifetime.
+/games/netafuri/*.bin
+  Cache-Control: public, max-age=31536000, immutable

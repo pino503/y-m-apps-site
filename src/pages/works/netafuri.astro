@@ -1,0 +1,184 @@
+---
+// 『寝たふり』: a page read with the eyes shut. It is a document of its own, without the frame of the other pages.
+import "../../netafuri/page.css";
+import { copy } from "../../netafuri/copy.js";
+import Voice from "../../netafuri/Voice.astro";
+import Rows from "../../netafuri/Rows.astro";
+
+const play = "/games/netafuri";
+const url = new URL("/works/netafuri", Astro.site).href;
+const share = new URL("/assets/netafuri/share.jpg", Astro.site).href;
+const { gate, peek, phone, ear, still, facts, end, views } = copy;
+
+// Both typefaces, with only the signs this page needs.
+const strings = (x: unknown): string => (typeof x === "string" ? x : Object.values(x as object).map(strings).join(""));
+const signs = (...x: unknown[]) => encodeURIComponent([...new Set(strings(x))].sort().join(""));
+const font = (family: string, text: string) => `https://fonts.googleapis.com/css2?family=${family}&text=${text}&display=swap`;
+const brush = font("Yuji+Syuku", signs(copy.name, copy.whisper, copy.shut, peek.caught, still.head, still.moved, facts.head, end.last));
+const mincho = font("Shippori+Mincho:wght@500", signs(copy));
+const picture = (name: string) => ({ src: `/assets/netafuri/w-${name}.webp`, width: 2560, height: 1440 });
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{copy.title}</title>
+    <meta name="description" content={copy.description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#060404" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Y.M Apps" />
+    <meta property="og:title" content={copy.name} />
+    <meta property="og:description" content={copy.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={brush} />
+    <link rel="stylesheet" href={mincho} />
+    <script is:inline>
+      // Should the rest of the script never arrive, the page can still be read.
+      document.documentElement.classList.add("js", "wait");
+      setTimeout(() => document.documentElement.dataset.ready ?? document.documentElement.classList.remove("js", "wait"), 9000);
+    </script>
+  </head>
+  <body>
+    <canvas id="eye" aria-hidden="true"></canvas>
+
+    <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-text" hidden>
+      <p id="gate-text"><Rows text={[gate.head, gate.text]} /></p>
+      <div class="ways">
+        <a class="button first play" href={play}>{copy.play}</a>
+        <button class="button" id="loud">{gate.loud}</button>
+        <button class="button" id="mute">{gate.mute}</button>
+      </div>
+      <label><input type="checkbox" id="weak" />{gate.weak}</label>
+      <nav>
+        <button id="plain">{gate.plain}</button>
+        <a href="/">{gate.back}</a>
+      </nav>
+    </div>
+
+    <a class="corner home" href="/">{copy.home}</a>
+    <button class="corner" id="sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" /><path class="waves" d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.600a7.600 7.600 0 0 1 0 10.800" /><path class="cross" d="m16 9.700 4.600 4.600m0-4.600L16 14.300" /></svg>
+      <span>{copy.sound.off}</span>
+    </button>
+    <p id="heard" aria-hidden="true"></p>
+
+    <main tabindex="-1">
+      <section id="title" data-view="shut shadow" data-fear=".10" data-pen=".5">
+        <noscript><img {...picture("shut")} alt={views.shut} /></noscript>
+        <div class="name">
+          <h1>{copy.name}</h1>
+          <p><Rows text={copy.whisper} /></p>
+        </div>
+        <p class="hint">{copy.hint}</p>
+      </section>
+
+      <section class="dark" data-fear=".22" data-pen=".45">
+        {copy.wake.map((text) => <p class="line"><Rows text={text} /></p>)}
+        <p class="line" id="about"><Rows text={copy.about} /></p>
+      </section>
+
+      <section data-view="ajar wide door" data-fear=".34">
+        <p class="sr">{views.door}</p>
+        <noscript><img {...picture("ajar")} alt="" /></noscript>
+      </section>
+
+      <section class="dark" data-fear=".44" data-pen=".3">
+        <p class="line voice"><Voice text={copy.shut} /></p>
+      </section>
+
+      <section class="stay" id="peek" data-fear=".30" data-pen=".3">
+        <div class="held">
+          <div class="ask"><h2>{peek.head}</h2><p><Rows text={peek.text} /></p></div>
+          <p class="answer" id="peek-out" role="status"></p>
+          <div class="hold">
+            <button class="button" id="peek-hold">
+              <svg viewBox="0 0 40 26" aria-hidden="true"><path class="shut" d="M3 13q17 8 34 0" /><g class="open"><path d="M3 13Q20-1 37 13Q20 27 3 13Z" /><circle cx="20" cy="13" r="4.600" /></g></svg>
+              {peek.button}
+            </button>
+            <p class="key">{peek.key}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="dark" data-fear=".24" data-pen=".2">
+        <div class="line"><h2>{phone.head}</h2><p><Rows text={phone.text} /></p></div>
+      </section>
+
+      <section data-view="phone" data-fear=".26">
+        <p class="sr">{views.phone}</p>
+        <noscript><img {...picture("phone")} alt="" /></noscript>
+      </section>
+
+      <section class="dark" data-fear=".22" data-pen=".2">
+        <p class="line"><Rows text={phone.keep} /></p>
+        <p class="line"><Rows text={phone.buzz} /></p>
+      </section>
+
+      <section class="dark" id="ear" data-fear=".34" data-pen=".7">
+        <div class="line" id="ear-1"><h2>{ear.head}</h2><p><Rows text={ear.text[0]} /></p></div>
+        <p class="line" id="ear-2"><Rows text={ear.text[1]} /></p>
+      </section>
+
+      <section class="stay" id="still" data-fear=".36">
+        <div class="held">
+          <div id="still-head">
+            <h2>{still.head}</h2>
+            <p class="touch"><Rows text={still.touch} /></p>
+            <p class="mouse"><Rows text={still.mouse} /></p>
+          </div>
+          <div class="after">
+            <p class="answer" id="still-out" role="status"></p>
+            <p class="answer" id="still-more" role="status"></p>
+            <button class="button" id="still-again" hidden>{still.again}</button>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="morning" data-fear="0">
+        <p class="sr">{views.morning}</p>
+        <noscript><img {...picture("morning")} alt="" /></noscript>
+      </section>
+
+      <section id="facts" data-fear="0" data-pen="0" aria-labelledby="facts-head">
+        <h2 id="facts-head">{facts.head}</h2>
+        <div class="lead">{facts.lead.map((text) => <p><Rows text={text} /></p>)}</div>
+        <a class="button first play" href={play}>{copy.play}</a>
+        <ul class="shots">
+          {facts.shots.map(([name, text]) => (
+            <li><figure><img src={`/assets/netafuri/${name}.webp`} alt="" width="1280" height="720" loading="lazy" decoding="async" /><figcaption><Rows text={text} /></figcaption></figure></li>
+          ))}
+        </ul>
+        <dl>
+          {facts.list.map(([name, rows]) => <div><dt>{name}</dt><dd><Rows text={rows} /></dd></div>)}
+        </dl>
+        <p class="more"><a href="/#works">{facts.more}</a></p>
+      </section>
+
+      <section class="stay" id="end" data-fear=".05" data-pen="0">
+        <div class="held">
+          <p class="answer" id="end-night" role="status"></p>
+          <p class="answer" id="end-last" role="status"></p>
+          <div id="end-links">
+            <a class="button first play" href={play}>{copy.play}</a>
+            <button class="button" id="again">{end.again}</button>
+            <a class="button" href="/">{end.home}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      import "../../netafuri/page.js";
+    </script>
+  </body>
+</html>
