@@ -46,6 +46,10 @@ h2 { font: inherit; }
 #gate nav > * { display: inline-flex; align-items: center; min-height: 2.75rem; }
 #plain { text-decoration: underline 1px rgb(228 232 238 / .42); text-underline-offset: .4em; padding: 0; }
 
+/* The other language, in the corner. */
+@media (max-width: 340px) { #gate { padding-top: 3.2rem; } }
+.tongue { position: absolute; top: env(safe-area-inset-top); right: env(safe-area-inset-right); display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.15rem; font-size: var(--small); color: var(--paper); }
+
 /* ---- always there */
 .corner { position: fixed; top: env(safe-area-inset-top); z-index: 5; display: inline-flex; align-items: center; gap: .55em; min-height: 3rem; padding: 0 1.15rem; font-size: clamp(.9375rem, .78rem + .36vw, 1.4rem); line-height: 1; color: var(--paper); text-decoration: none; opacity: .74; transition: opacity .25s; text-shadow: 0 0 .5em #000, 0 0 .2em #000; }
 .corner:hover, .corner:focus-visible { opacity: 1; }
@@ -155,6 +159,7 @@ dl { margin-top: 3.2rem; border-top: 1px solid rgb(228 232 238 / .16); }
 dl > div { display: grid; grid-template-columns: 11em 1fr; gap: 0 1.5rem; padding: 1rem 0; border-bottom: 1px solid rgb(228 232 238 / .16); }
 dt { color: var(--paper); }
 #facts .more { margin-top: 2.6rem; }
+#facts .more { display: flex; flex-wrap: wrap; gap: 0 2.2rem; }
 #facts .more a { display: inline-flex; align-items: center; min-height: 3rem; }
 
 /* Only the facts, for whoever asked for them. */
@@ -205,6 +210,34 @@ dt { color: var(--paper); }
   #gate, .name, .hint, .answer { transition-duration: .2s; filter: none; }
 }
 
+/* ---- in English: what stands upright in Japanese lies down, one row a little further in than the other */
+:lang(en) body { letter-spacing: .015em; line-height: 1.75; word-break: normal; overflow-wrap: break-word; }
+:lang(en) .name { flex-direction: column; gap: 0; padding: 17vh 0 0 9vw; }
+:lang(en) h1 { width: min-content; writing-mode: horizontal-tb; font-size: clamp(4rem, min(17vh, 10vw), 12rem); line-height: .98; letter-spacing: -.04em; }
+:lang(en) .name p { writing-mode: horizontal-tb; margin-top: 5.2vh; line-height: 1.6; letter-spacing: 0; }
+:lang(en) .name p .row + .row { margin: 0 0 0 2.6em; }
+:lang(en) .line h2, :lang(en) .stay h2, :lang(en) #facts h2 { letter-spacing: .03em; }
+:lang(en) .voice { line-height: 1.5; letter-spacing: 0; }
+:lang(en) .voice .down { writing-mode: horizontal-tb; }
+:lang(en) .voice .down .row { white-space: pre-wrap; }
+:lang(en) .voice .down .row + .row { margin: 0 0 0 1.7em; }
+:lang(en) #still-head h2 { letter-spacing: 0; }
+/* More signs to a line than in Japanese: they come faster, so that the voice and the words end together. */
+:lang(en) .voice .down .row > span { transition-delay: calc(var(--i) * .058s); }
+:lang(en) .ask p { text-shadow: 0 0 .2em #0e0909, 0 0 .2em #0e0909, 0 0 .2em #0e0909, 0 0 .3em #0e0909, 0 0 .3em #0e0909, 0 0 .5em #0e0909, 0 0 .5em #0e0909, 0 0 .9em #0e0909; }
+:lang(en) #facts { letter-spacing: .01em; line-height: 1.75; }
+@media (max-aspect-ratio: 4/5) {
+  :lang(en) .name { padding: 13vh 0 0 7vw; }
+  :lang(en) h1 { font-size: clamp(3.4rem, min(21vw, 12vh), 10rem); }
+  :lang(en) .name p { margin-top: 2.6vh; }
+  :lang(en) .voice { font-size: clamp(1.5rem, min(6.4vh, 7.4vw), 4.2rem); }
+  :lang(en) .voice .down .row + .row { margin-left: 1em; }
+}
+@media (max-height: 520px) {
+  :lang(en) .name { padding-top: 4.2rem; }
+  :lang(en) h1 { font-size: 21vh; }
+}
+
 /* ---- without a script it is a page like any other */
 html:not(.js) #eye, html:not(.js) #sound, html:not(.js) .hold, html:not(.js) .hint, html:not(.js) #still, html:not(.js) #end { display: none; }
 html:not(.js) .line, html:not(.js) .held, html:not(.js) .name { opacity: 1; filter: none; }
@@ -212,7 +245,7 @@ html:not(.js) .stay, html:not(.js) .held { height: auto; position: static; }
 html:not(.js) .held { padding-block: 12vh; }
 html:not(.js) .dark { padding-block: 12vh; }
 html:not(.js) .line + .line { margin-top: 2.4em; }
-html:not(.js) [data-view] { height: auto; }
+html:not(.js) [data-view], html:not(.js) #title { height: auto; }
 html:not(.js) .name { position: static; height: auto; width: max-content; margin-inline: auto; padding: 14vh 0 12vh; }
 html:not(.js) .voice .down .row > span { opacity: 1; filter: none; }
 html:not(.js) [data-view] img { display: block; width: 100%; height: auto; }

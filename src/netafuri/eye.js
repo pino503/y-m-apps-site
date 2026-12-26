@@ -10,6 +10,8 @@ export const ramp = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 const base = "/assets/netafuri/";
+// There is writing on the telephone: its picture exists once in each language.
+const file = (key) => base + key + (key.endsWith("-phone") && document.documentElement.lang === "en" ? "-en" : "") + ".webp";
 // Which picture a scene is made of, and whose shadow falls into it.
 const scenes = {
   foot: { room: "wide", shape: "tilt" },
@@ -304,7 +306,7 @@ export class Eye {
         done(true);
       };
       image.onerror = () => { p.ready = null; done(false); };
-      image.src = base + key + ".webp";
+      image.src = file(key);
     });
   }
   parts(scene) {
@@ -502,7 +504,7 @@ export class PlainEye {
     return Promise.all(names.map((n) => (this.pictures[this.way + this.picture(n)] ??= new Promise((done) => {
       const i = new Image();
       i.onload = i.onerror = () => done(true);
-      i.src = `${base}${this.way}-${this.picture(n)}.webp`;
+      i.src = file(`${this.way}-${this.picture(n)}`);
     }))));
   }
   ready() {
@@ -510,7 +512,7 @@ export class PlainEye {
   }
   show(scene) {
     this.scene = scene;
-    this.box.style.setProperty("--picture", `url(${base}${this.way}-${this.picture(scene)}.webp)`);
+    this.box.style.setProperty("--picture", `url(${file(`${this.way}-${this.picture(scene)}`)})`);
   }
   resize() {
     const way = innerWidth / innerHeight < 0.8 ? "t" : "w", turned = this.way && way !== this.way;

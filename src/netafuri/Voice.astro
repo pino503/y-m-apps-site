@@ -1,7 +1,7 @@
 ---
 // A line of whoever is in the room: one sign after the other, downwards. Read aloud it is one sentence.
-const { text } = Astro.props;
+const { text, joint = "" } = Astro.props;
 let n = 0;
 const rows = [text].flat().map((row: string) => [...row].map((sign) => ({ sign, i: n++ })));
 ---
-<span class="sr">{[text].flat().join("")}</span><span class="down" aria-hidden="true">{rows.map((row) => <span class="row">{row.map(({ sign, i }) => <span style={`--i:${i}`}>{sign}</span>)}</span>)}</span>
+<span class="sr">{[text].flat().join(joint)}</span><span class="down" aria-hidden="true">{rows.map((row) => <span class="row">{row.map(({ sign, i }) => <span style={`--i:${i}`}>{sign}</span>)}</span>)}</span>

@@ -637,6 +637,31 @@ nav .under button{letter-spacing:.1em}
 #roll::after{content:"";position:absolute;inset:auto 0 0;height:calc(96px + var(--insetB,0px));background:linear-gradient(0deg,#030507cc 30%,#0000);pointer-events:none}
 #skip{z-index:1}
 @keyframes dusk{from{opacity:0}to{opacity:1}}
+/* English. The same two typefaces, written from left to right. */
+#tongue{min-width:4.6em;position:relative;top:-6px;letter-spacing:.06em}
+#latin,.en h1:not(#latin){display:none}
+.en #latin{display:flex;font-size:min(15.5dvh,17vw);line-height:.96;letter-spacing:-.045em}
+.en #latin span{transform:none;font-size:1em}
+.en #latin span:first-child{transform:translateX(-.42em) rotate(-1.5deg)}
+.en #latin span:last-child{transform:translateX(.24em) rotate(1deg)}
+.en .identity{display:flex;flex-direction:column;align-items:center;top:14%}
+.en .identity p{position:static;writing-mode:horizontal-tb;margin-top:1.5em;letter-spacing:.1em;line-height:1.5}
+.en .identity p br{display:none}.en .identity p{word-spacing:.05em}
+.en .identity p:before,.en .identity p:after{display:none}
+.en .main{letter-spacing:.12em;padding-left:.12em}
+.en .under button,.en h2{letter-spacing:.06em}
+.en .paper{letter-spacing:.015em;line-height:1.6}
+.en #caution,.en .text-link{letter-spacing:.04em}
+.en :is(#warning,#spoken,#thought,#release,#hands,#hands button,#hour,#endWhat,#endNote,#endWhen,#endStat,#notice,#boot,#enter){letter-spacing:.03em!important}
+.en :is(p,small,div,label){word-break:normal!important}
+.en #notice{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.en #reel{letter-spacing:.04em}.en #reel h2,.en #gone,.en #nobody{letter-spacing:.03em}.en #reel h2{line-height:1.25;font-size:clamp(34px,6.4vh,max(70px,min(6.481vh,5.385vw)));margin-bottom:17vh}@media(max-aspect-ratio:1/1){.en #reel h2{font-size:min(6.4vh,12vw);white-space:nowrap}}
+.en #voices p{writing-mode:horizontal-tb;text-align:center;letter-spacing:.03em;line-height:1.3;font-size:min(calc(var(--voice)*1.02),calc(var(--wide,30vw)/(var(--n,8)*.54)))!important}
+.en #voices p.held{transform:translate(-50%,-50%)}
+.en #voices span+span{margin-top:0}
+.en #voices i{white-space:pre;transform:translate(calc(var(--x)*.12),.16em) rotate(calc(var(--r)*.4))}
+.en #voices i.on{transform:translate(calc(var(--x)*.12),calc(var(--x)*.35)) rotate(calc(var(--r)*.4))}
+.en #voices .kid{letter-spacing:.06em}
 </style>
 <!-- Three.js / Shippori Mincho / Yuji Syuku
 The MIT License
@@ -875,10 +900,10 @@ A few characters: Noto Serif JP, (c) 2017-2023 Adobe, SIL Open Font License 1.1,
  <section id="title" hidden>
     <div class="mast">
      <button id="listen" class="text-link"><svg><use href="#phones"/></svg><span id="tryLabel">左右の音を確かめる</span></button>
-     <div><button id="mute" class="icon" aria-label="消音"><svg><use href="#speaker"/></svg></button><button id="full" class="icon" aria-label="全画面"><svg><use href="#expand"/></svg></button></div>
+     <div><button id="tongue" class="text-link">English</button><button id="mute" class="icon" aria-label="消音"><svg><use href="#speaker"/></svg></button><button id="full" class="icon" aria-label="全画面"><svg><use href="#expand"/></svg></button></div>
     </div>
     <div class="identity">
-      <h1 aria-label="寝たふり"><span>寝</span><span>た</span><span>ふ</span><span>り</span></h1>
+      <h1 aria-label="寝たふり"><span>寝</span><span>た</span><span>ふ</span><span>り</span></h1><h1 id="latin" aria-label="Fake Asleep"><span>Fake</span><span>Asleep</span></h1>
       <p>ほんとは、<br>起きてるよね。</p>
     </div>
     <nav>
@@ -988,10 +1013,10 @@ return {ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationB
 
 const bundle=Object.create(null);
 async function downloadNight(){
-    const packs=[["a1f601bf30c478ee4821.bin",3329450,[["bed/quilt.bin",1472988],["cave/cave.json",3222],["cave/cave.z",382186],["cave/light.webp",56240],["cave/relief.webp",28008],["cave/thumb.webp",31312],["cave/veil.webp",23388],["cave/weave.webp",66188],["empty/day.webp",127454],["empty/dusk.webp",68434],["empty/evening.webp",106258],["empty/gap0.webp",10256],["empty/gap1.webp",10194],["empty/gap2.webp",10202],["empty/gap3.webp",10218],["empty/gap4.webp",10228],["empty/gap5.webp",10166],["empty/gap6.webp",10190],["empty/gap7.webp",10204],["empty/gap8.webp",10160],["guest/alone.mp3",23240],["guest/awake2.mp3",11642],["guest/blood.mp3",25121],["guest/choke.mp3",14150],["guest/cold2.mp3",17911],["guest/cold3.mp3",31390],["guest/comewith.mp3",20419],["guest/feetwarm.mp3",25748],["guest/found.mp3",44764],["guest/freezing.mp3",20733],["guest/helpme.mp3",12896],["guest/howmany.mp3",14150],["guest/icy.mp3",8194],["guest/look.mp3",21673],["guest/looked.mp3",14150],["guest/maybehere.mp3",13209],["guest/moan1.mp3",17598],["guest/moan2.mp3",32644],["guest/moan3.mp3",15404],["guest/morning.mp3",17284],["guest/moved2.mp3",10702],["guest/moveover.mp3",19479],["guest/myface.mp3",31077],["guest/nothere.mp3",11015],["guest/openup.mp3",12896],["guest/pain.mp3",13523],["guest/ready1.mp3",17284],["guest/ready2.mp3",27002],["guest/saw.mp3",12896],["guest/scream2.mp3",22927],["guest/seeme.mp3",14777],["guest/sheep1.mp3",26375],["guest/sheep2.mp3",25121],["guest/sheep3.mp3",24808],["guest/sheep4.mp3",22300],["guest/sheepon.mp3",14463],["guest/six.mp3",35779],["guest/sob.mp3",27315],["guest/stayin.mp3",19165],["guest/still.mp3",19792],["guest/thatwarm.mp3",23240],["guest/thenhere.mp3",16657],["guest/warm.mp3",14150],["guest/wetclothes.mp3",23554],["guest/whereto.mp3",7880],["guest/whyme.mp3",12269],["guest/yourname.mp3",21046],["people/cold-body-c.webp",43156],["people/cold-body-h.webp",86850],["people/cold-c.webp",176896],["people/cold-cloth-c.webp",317424],["people/cold-h.webp",66046]]],["c969d753e825b2cc65a4.bin",3057499,[["people/cold.bin",4161026],["people/her-body-c.webp",31396],["people/her-body-h.webp",71486],["people/her-c.webp",123894],["people/her-cloth-c.webp",385684],["people/her-h.webp",49128]]],["6ed4b8fd8f9a19dfc4ff.bin",3042968,[["people/her.bin",4119640],["people/kid-body-c.webp",31742],["people/kid-body-h.webp",71486],["people/kid-c.webp",131888],["people/kid-cloth-c.webp",286022],["people/kid-h.webp",39496]]],["18adfe2a63afd5322d1b.bin",2948909,[["people/kid.bin",3867824],["people/man-body-c.webp",44928],["people/man-body-h.webp",86800],["people/man-c.webp",229096],["people/man-cloth-c.webp",240648],["people/man-h.webp",51572]]],["150615ebb756962c0388.bin",2366548,[["people/man.bin",3397600],["people/sister-body-c.webp",35164],["people/sister-body-h.webp",71486],["people/sister-c.webp",142582],["people/sister-cloth-c.webp",296142],["people/sister-h.webp",42918]]],["dd2afae183a6e437e47f.bin",4230108,[["people/sister.bin",4425360],["room/albedo.webp",639728],["room/dawn.webp",480516],["room/depth.z",446362],["room/door-c.webp",14696],["room/door.bin",107812],["room/gap.webp",7928]]],["029640b9efac0ac12097.bin",5343366,[["room/grey.webp",520286],["room/hall.webp",133446],["room/lamp.webp",302752],["room/lines.webp",355730],["room/probes.bin",96768],["room/room.json",3700],["room/sky.webp",420124],["sound/bone.json",1920],["sound/bone.mp3",538028],["sound/feet.json",3149],["sound/feet.mp3",614828],["sound/house.json",2099],["sound/house.mp3",1784876],["sound/leaving.mp3",978668],["sound/raid.json",1518]]],["95c48d795454f918b757.bin",3516379,[["sound/raid.mp3",634412],["sound/title.mp3",942668],["focus.mp3",4844],["foley/buzz.mp3",14156],["foley/drag0.mp3",13484],["foley/drag1.mp3",12140],["foley/drag2.mp3",14492],["foley/drip0.mp3",4076],["foley/drip1.mp3",4076],["foley/drip2.mp3",4076],["guest/acting.mp3",22300],["guest/again.mp3",9134],["guest/asleep.mp3",11015],["guest/asleepkid.mp3",10702],["guest/awake.mp3",13523],["guest/boring.mp3",14777],["guest/bye.mp3",14150],["guest/calledher.mp3",19165],["guest/cantsleep.mp3",31390],["guest/closer.mp3",20419],["guest/darkthere.mp3",25435],["guest/daruma.mp3",44870],["guest/darumafast.mp3",14777],["guest/didmove.mp3",15404],["guest/dontmove.mp3",21046],["guest/dontoff.mp3",11642],["guest/dream.mp3",18538],["guest/eyesopen.mp3",15404],["guest/face.mp3",29196],["guest/finallyup.mp3",15717],["guest/friend.mp3",21986],["guest/giggle.mp3",11955],["guest/giggle2.mp3",7253],["guest/glow.mp3",22927],["guest/goodnight.mp3",15090],["guest/hear.mp3",15090],["guest/hearme.mp3",18852],["guest/herelong.mp3",26688],["guest/hey.mp3",17284],["guest/how.mp3",18538],["guest/hum.mp3",226682],["guest/iamit.mp3",18852],["guest/ignore.mp3",17284],["guest/iknow.mp3",22300],["guest/itsme.mp3",14463],["guest/itsme2.mp3",13209],["guest/koronda.mp3",10075],["guest/koronda2.mp3",9134],["guest/korondaw.mp3",11642],["guest/late.mp3",23867],["guest/lids.mp3",21046],["guest/litup.mp3",21046],["guest/mayicome.mp3",20419],["guest/mycold.mp3",13523],["guest/ne.mp3",6940],["guest/noscare.mp3",15717],["guest/nosleep.mp3",19479],["guest/notyet.mp3",20419],["guest/only.mp3",31077],["guest/open2.mp3",9448],["guest/overnow.mp3",17911],["guest/play.mp3",16971],["guest/pretending.mp3",24808],["guest/safe.mp3",16030],["guest/scream.mp3",22927],["guest/shiver.mp3",27942],["guest/shiver2.mp3",23554],["guest/showface.mp3",21673],["guest/sit.mp3",15717],["guest/song.mp3",23554],["guest/sorrykept.mp3",26062],["guest/talk.mp3",21046],["guest/together.mp3",28883],["guest/who.mp3",17598],["guest/why.mp3",16971],["guest/whynotlook.mp3",25748],["shutter.mp3",14924],["voice/away.mp3",26740],["voice/caught.mp3",40637],["voice/cold.mp3",29666],["voice/dawn.mp3",19792],["voice/finally.mp3",40637],["voice/home.mp3",39174],["voice/key.mp3",29300],["voice/late.mp3",27106],["voice/match.mp3",31494],["voice/moved.mp3",18694],["voice/neighbor.mp3",56729],["voice/open.mp3",18694],["voice/replace.mp3",24180],["voice/sleep.mp3",23083],["voice/slow.mp3",34054],["voice/where.mp3",31129],["night.wasm",167163]]]];
+    const packs=[["284a7f90db7fa16aa2ed.bin",3337460,[["bed/quilt.bin",1472988],["cave/cave.json",3222],["cave/cave.z",382186],["cave/light.webp",56240],["cave/relief.webp",28008],["cave/thumb.webp",31312],["cave/veil.webp",23388],["cave/weave.webp",66188],["empty/day.webp",127454],["empty/dusk.webp",68434],["empty/evening.webp",106258],["empty/gap0.webp",10256],["empty/gap1.webp",10194],["empty/gap2.webp",10202],["empty/gap3.webp",10218],["empty/gap4.webp",10228],["empty/gap5.webp",10166],["empty/gap6.webp",10190],["empty/gap7.webp",10204],["empty/gap8.webp",10160],["guest/alone.mp3",23240],["guest/awake2.mp3",11642],["guest/blood.mp3",25121],["guest/choke.mp3",14150],["guest/cold2.mp3",17911],["guest/cold3.mp3",31390],["guest/comewith.mp3",20419],["guest/feetwarm.mp3",25748],["guest/found.mp3",44764],["guest/freezing.mp3",20733],["guest/helpme.mp3",12896],["guest/howmany.mp3",14150],["guest/icy.mp3",8194],["guest/look.mp3",21673],["guest/looked.mp3",14150],["guest/maybehere.mp3",13209],["guest/moan1.mp3",17598],["guest/moan2.mp3",32644],["guest/moan3.mp3",15404],["guest/morning.mp3",17284],["guest/moved2.mp3",10702],["guest/moveover.mp3",19479],["guest/myface.mp3",31077],["guest/nothere.mp3",11015],["guest/openup.mp3",12896],["guest/pain.mp3",13523],["guest/ready1.mp3",22300],["guest/ready2.mp3",29510],["guest/saw.mp3",12896],["guest/scream2.mp3",22927],["guest/seeme.mp3",14777],["guest/sheep1.mp3",26375],["guest/sheep2.mp3",25121],["guest/sheep3.mp3",24808],["guest/sheep4.mp3",22300],["guest/sheepon.mp3",14463],["guest/six.mp3",35779],["guest/sob.mp3",27315],["guest/stayin.mp3",19165],["guest/still.mp3",19792],["guest/thatwarm.mp3",23240],["guest/thenhere.mp3",16657],["guest/warm.mp3",14150],["guest/wetclothes.mp3",23554],["guest/whereto.mp3",7880],["guest/whyme.mp3",12269],["guest/yourname.mp3",21046],["people/cold-body-c.webp",43156],["people/cold-body-h.webp",86850],["people/cold-c.webp",176896],["people/cold-cloth-c.webp",317424],["people/cold-h.webp",66046]]],["c969d753e825b2cc65a4.bin",3057499,[["people/cold.bin",4161026],["people/her-body-c.webp",31396],["people/her-body-h.webp",71486],["people/her-c.webp",123894],["people/her-cloth-c.webp",385684],["people/her-h.webp",49128]]],["6ed4b8fd8f9a19dfc4ff.bin",3042968,[["people/her.bin",4119640],["people/kid-body-c.webp",31742],["people/kid-body-h.webp",71486],["people/kid-c.webp",131888],["people/kid-cloth-c.webp",286022],["people/kid-h.webp",39496]]],["18adfe2a63afd5322d1b.bin",2948909,[["people/kid.bin",3867824],["people/man-body-c.webp",44928],["people/man-body-h.webp",86800],["people/man-c.webp",229096],["people/man-cloth-c.webp",240648],["people/man-h.webp",51572]]],["150615ebb756962c0388.bin",2366548,[["people/man.bin",3397600],["people/sister-body-c.webp",35164],["people/sister-body-h.webp",71486],["people/sister-c.webp",142582],["people/sister-cloth-c.webp",296142],["people/sister-h.webp",42918]]],["dd2afae183a6e437e47f.bin",4230108,[["people/sister.bin",4425360],["room/albedo.webp",639728],["room/dawn.webp",480516],["room/depth.z",446362],["room/door-c.webp",14696],["room/door.bin",107812],["room/gap.webp",7928]]],["029640b9efac0ac12097.bin",5343366,[["room/grey.webp",520286],["room/hall.webp",133446],["room/lamp.webp",302752],["room/lines.webp",355730],["room/probes.bin",96768],["room/room.json",3700],["room/sky.webp",420124],["sound/bone.json",1920],["sound/bone.mp3",538028],["sound/feet.json",3149],["sound/feet.mp3",614828],["sound/house.json",2099],["sound/house.mp3",1784876],["sound/leaving.mp3",978668],["sound/raid.json",1518]]],["a11700f33168465c77c0.bin",3516377,[["sound/raid.mp3",634412],["sound/title.mp3",942668],["focus.mp3",4844],["foley/buzz.mp3",14156],["foley/drag0.mp3",13484],["foley/drag1.mp3",12140],["foley/drag2.mp3",14492],["foley/drip0.mp3",4076],["foley/drip1.mp3",4076],["foley/drip2.mp3",4076],["guest/acting.mp3",22300],["guest/again.mp3",9134],["guest/asleep.mp3",11015],["guest/asleepkid.mp3",10702],["guest/awake.mp3",13523],["guest/boring.mp3",14777],["guest/bye.mp3",14150],["guest/calledher.mp3",19165],["guest/cantsleep.mp3",31390],["guest/closer.mp3",20419],["guest/darkthere.mp3",25435],["guest/daruma.mp3",44870],["guest/darumafast.mp3",14777],["guest/didmove.mp3",15404],["guest/dontmove.mp3",21046],["guest/dontoff.mp3",11642],["guest/dream.mp3",18538],["guest/eyesopen.mp3",15404],["guest/face.mp3",29196],["guest/finallyup.mp3",15717],["guest/friend.mp3",21986],["guest/giggle.mp3",11955],["guest/giggle2.mp3",7253],["guest/glow.mp3",22927],["guest/goodnight.mp3",15090],["guest/hear.mp3",15090],["guest/hearme.mp3",18852],["guest/herelong.mp3",26688],["guest/hey.mp3",17284],["guest/how.mp3",18538],["guest/hum.mp3",226682],["guest/iamit.mp3",18852],["guest/ignore.mp3",17284],["guest/iknow.mp3",22300],["guest/itsme.mp3",14463],["guest/itsme2.mp3",13209],["guest/koronda.mp3",10075],["guest/koronda2.mp3",9134],["guest/korondaw.mp3",11642],["guest/late.mp3",23867],["guest/lids.mp3",21046],["guest/litup.mp3",21046],["guest/mayicome.mp3",20419],["guest/mycold.mp3",13523],["guest/ne.mp3",6940],["guest/noscare.mp3",15717],["guest/nosleep.mp3",19479],["guest/notyet.mp3",20419],["guest/only.mp3",31077],["guest/open2.mp3",9448],["guest/overnow.mp3",17911],["guest/play.mp3",16971],["guest/pretending.mp3",24808],["guest/safe.mp3",16030],["guest/scream.mp3",22927],["guest/shiver.mp3",27942],["guest/shiver2.mp3",23554],["guest/showface.mp3",21673],["guest/sit.mp3",15717],["guest/song.mp3",23554],["guest/sorrykept.mp3",26062],["guest/talk.mp3",21046],["guest/together.mp3",28883],["guest/who.mp3",17598],["guest/why.mp3",16971],["guest/whynotlook.mp3",25748],["shutter.mp3",14924],["voice/away.mp3",26740],["voice/caught.mp3",40637],["voice/cold.mp3",29666],["voice/dawn.mp3",19792],["voice/finally.mp3",40637],["voice/home.mp3",39174],["voice/key.mp3",29300],["voice/late.mp3",27106],["voice/match.mp3",31494],["voice/moved.mp3",18694],["voice/neighbor.mp3",56729],["voice/open.mp3",18694],["voice/replace.mp3",24180],["voice/sleep.mp3",23083],["voice/slow.mp3",34054],["voice/where.mp3",31129],["night.wasm",167163]]]];
     const sizes=packs.map(([,n])=>n), total=sizes.reduce((a,b)=>a+b,0);
     let done=0;
-    const progress=()=>{ $('status').textContent='読み込み中　'+Math.floor(100*done/total)+'%' };
+    const progress=()=>{ $('status').textContent=say_('読み込み中')+(english()?' ':'　')+Math.floor(100*done/total)+'%' };
     progress();
     await Promise.all(packs.map(async ([file,size,items])=>{
         const response=await fetch('/games/netafuri/'+file);
@@ -1010,7 +1035,7 @@ async function downloadNight(){
         }
         if(pos!==raw.byteLength)throw Error('Unexpected game pack length');
     }));
-    $('status').textContent='寝室を準備中';
+    $('status').textContent=say_('寝室を準備中');
 }
 ;
 // No fetches. An installed copy, a local file and a static server all run the same code.
@@ -4149,7 +4174,9 @@ const bounce=t=>t<0?0:exp(-t*9)*cos(t*24);
 // face, and outside it whoever is standing there takes the last light away.
 const handset={wide:.0706,tall:.1496,screen:[.0668,.1444],pitch:-.42,far:.292,view:.285,W:640,H:1384};
 // Twelve keys, as on every phone here: three columns of kana between two of tools.
-const keyAt=i=>({x:192+128*(i%3),y:962+121*Math.floor(i/3)});
+const keyAt=i=>english()?latinKeys[i]:{x:192+128*(i%3),y:962+121*Math.floor(i/3)};
+// The rest of what the phone expects her to write, once she has begun: English is completed, where kana are turned into kanji.
+function expected(typed,full){let i=0;for(const ch of typed){while(full[i]!==undefined&&full[i]!==ch&&!/[a-z ]/.test(full[i]))i++;i++}return full.slice(i)}
 class Screen{
     constructor(){
         const c=document.createElement('canvas');c.width=handset.W;c.height=handset.H;
@@ -4174,7 +4201,7 @@ class Screen{
     }
     paint(draft,tap,minutes,time){
         const {strokes,words,full,n,sent,log,battery}=draft,c=this.ink,W=handset.W,num=Math.floor(n),tick=time%1.24<.84,part=n-num,hh=clockText(minutes);
-        const cache=[JSON.stringify(log),words,num,sent,tap,hh,!sent&&tick,Math.floor(part*12),battery].join();
+        const cache=[tongue,JSON.stringify(log),words,num,sent,tap,hh,!sent&&tick,Math.floor(part*12),battery].join();
         if(this.previous===cache)return;this.previous=cache;
         const box=(x,y,w,h,r,tint)=>{c.fillStyle=tint;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
         const font=(size,weight=500)=>{c.font=weight+' '+size+'px "Yu Gothic UI",Meiryo,"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif'};
@@ -4186,36 +4213,46 @@ class Screen{
         let bottom=base-26;const top=168,limit=440;
         for(let i=log.length-1;i>=0&&bottom>top;i--){
             const entry=log[i],fresh=i===log.length-1&&!entry.day;
-            if(entry.day){box(W/2-56,bottom-46,112,42,21,'#1b2735');say(entry.day,W/2,bottom-24,26,'#8ea6b5','center');bottom-=70;continue}
-            const size=fresh?46:40,pad=26,row=Math.round(size*1.32);font(size,600);
+            if(entry.day){const half=english()?80:56;box(W/2-half,bottom-46,half*2,42,21,'#1b2735');say(say_(entry.day),W/2,bottom-24,26,'#8ea6b5','center');bottom-=70;continue}
+            const size=english()?fresh?42:38:fresh?46:40,pad=26,row=Math.round(size*1.32);font(size,600);
             // Lines break where a phone would break them, never in the middle of a word she put on its own line.
-            const rows=[];for(const p of entry.text.split('\n')){let r='';for(const ch of p){if(c.measureText(r+ch).width>limit){rows.push(r);r=''}r+=ch}rows.push(r)}
+            const rows=[];for(const p of say_(entry.text).split('\n')){let r='';for(const ch of english()?p.match(/\S+\s*/g):p){if(r&&c.measureText((r+ch).trimEnd()).width>limit){rows.push(r.trimEnd());r=''}r+=ch}rows.push(r)}
             const h=row*rows.length+30,up=bottom-h,w=Math.max(...rows.map(t=>c.measureText(t).width))+pad*2,x=entry.me?W-26-w:92;
             if(!entry.me){c.fillStyle='#4a6378';c.beginPath();c.arc(48,up+32,29,0,7);c.fill();c.fillStyle='#a9c0cf';c.beginPath();c.arc(48,up+24,11,0,7);c.fill();c.beginPath();c.arc(48,up+58,21,PI*1.08,PI*1.92);c.fill()}
             box(x,up,w,h,Math.min(h/2,30),entry.me?'#7cc7a4':fresh?'#2f4358':'#24344a');
             rows.forEach((text,j)=>say(text,x+pad,up+15+(j+.5)*row+2,size,entry.me?'#0c2119':fresh?'#f3f8ff':'#c3d3df','left',600,limit+20));
-            if(entry.me&&entry.read)say('既読',x-14,bottom-20,24,'#8fa9b4','right');
+            if(entry.me&&entry.read)say(say_('既読'),x-14,bottom-20,24,'#8fa9b4','right');
             bottom=up-20;
         }
         c.fillStyle='#152030';c.fillRect(0,0,W,150);
         say(hh,38,34,30,'#c9d7e2','left',600);say(battery+'%',W-90,34,27,battery<4?'#e58c7c':'#b9c9d6','right');
         box(W-78,21,46,25,6,'#7c91a3');box(W-75,24,40,19,4,'#152030');box(W-75,24,40*battery/100,19,4,'#b7d6d9');box(W-30,29,4,10,2,'#7c91a3');
-        line([[48,86],[30,104],[48,122]],5,'#adc6d2');say('お姉ちゃん',74,105,42,'#ecf7ff','left',700);
+        line([[48,86],[30,104],[48,122]],5,'#adc6d2');say(say_('お姉ちゃん'),74,105,42,'#ecf7ff','left',700);
         c.fillStyle='#0b1119';c.fillRect(0,150,W,2);
         // What she is writing. The kana stay underlined until the last flick.
         c.fillStyle='#152030';c.fillRect(0,base,W,92);
         box(24,base+13,W-122,66,33,'#263547');box(W-86,base+13,66,66,33,sent?'#33475a':'#62b98f');
         line([[W-66,base+58],[W-53,base+34],[W-40,base+58],[W-53,base+51],[W-66,base+58]],4,sent?'#7d93a5':'#0d2119');
-        if(sent){say('メッセージを入力',50,base+47,30,'#647a8c');this.sheet.needsUpdate=true;return}
+        if(sent){say(say_('メッセージを入力'),50,base+47,30,'#647a8c');this.sheet.needsUpdate=true;return}
         const last=num>=words.length-1&&part>.80,typed=last?full:words.slice(0,num),kana=strokes[Math.min(num,strokes.length-1)],two=kana.length>1;
         const next=last?'':two&&part>.45&&part<.92?kana[0].ch:part>(two?.91:.76)?kana.at(-1).ch:'',shown=typed+next;let end=50;
-        if(shown){say(shown,50,base+47,40,'#f2f9ff','left',600,440);const w=Math.min(440,c.measureText(shown).width);end+=w;if(!last)line([[50,base+72],[48+w,base+72]],2.5,'#7addea')}
+        if(shown){say(shown,50,base+47,40,'#f2f9ff','left',600,440);const w=Math.min(440,c.measureText(shown).width);end+=w;if(english()){const rest=last||num<words.length*.55?'':expected(shown,full);if(rest)say(rest,50+w,base+47,40,'#7f93a4','left',600,Math.max(40,440-w))}else if(!last)line([[50,base+72],[48+w,base+72]],2.5,'#7addea')}
         if(tick)box(end+4,base+26,4,42,2,'#7addea');
         c.fillStyle='#1b2530';c.fillRect(0,base+92,W,handset.H-base-92);
+        if(english()){this.latin(tap,box,say,line);this.sheet.needsUpdate=true;return}
         for(let i=0;i<12;i++){const {x,y}=keyAt(i),lit=i===tap;box(x-59,y-54,118,109,14,lit?'#abdeef':i===9||i===11?'#33424f':'#465767');say(this.cells[i],x,y+3,this.cells[i].length>1?36:48,lit?'#152437':'#e4edf1','center',600)}
         ['☆','ABC','あ','☺'].forEach((s,i)=>{box(5,908+121*i,118,109,14,'#2b3843');say(s,64,965+121*i,30,'#9fb2bf','center')});
         [['⌫',1],['空白',1],['改行',2]].reduce((y,[s,h])=>{box(517,y,118,121*h-12,14,'#2b3843');say(s,576,y+(121*h-12)/2+2,30,'#9fb2bf','center');return y+121*h},908);
         this.sheet.needsUpdate=true;
+    }
+    latin(tap,box,say,line){
+        latinKeys.forEach(({ch,x,y,w},i)=>{box(x-w/2,y-52,w,105,9,i===tap?'#abdeef':ch===' '?'#465767':/[a-z]/.test(ch)?'#465767':'#33424f');if(ch!==' ')say(ch,x,y+1,40,i===tap?'#152437':'#e4edf1','center',600)});
+        const y=n=>962+121*n,tool=(x,n,w)=>box(x-w/2,y(n)-52,w,105,9,'#2b3843');
+        tool(147,2,72);line([[147,y(2)-17],[131,y(2)+1],[139,y(2)+1],[139,y(2)+14],[155,y(2)+14],[155,y(2)+1],[163,y(2)+1],[147,y(2)-17]],3,'#9fb2bf');
+        tool(589,2,72);say('⌫',589,y(2)+2,32,'#9fb2bf','center');
+        tool(159,3,96);say('123',159,y(3)+2,28,'#9fb2bf','center');tool(580,3,100);line([[604,y(3)-15],[604,y(3)+5],[562,y(3)+5]],3.5,'#9fb2bf');line([[573,y(3)-6],[561,y(3)+5],[573,y(3)+16]],3.5,'#9fb2bf');
+        // The way back to a keyboard as wide as the phone.
+        line([[62,y(1.5)-20],[42,y(1.5)],[62,y(1.5)+20]],4,'#6f8494');
     }
 }
 // Under the quilt. The light on the cloth is traced (art/cave): one picture for each half of the screen, one for the window
@@ -4770,6 +4807,139 @@ class KeyRoom{
     }
 }
 const bump=(t,at,w)=>exp(-Math.pow((t-at)/w,2));
+
+// The English of the game. Left: the line as it stands in the source. A few lines put together while playing have a form below.
+const inEnglish={
+// The title, the settings, the rules.
+'寝たふり':'Fake Asleep','ほんとは、':"You're awake, ",'起きてるよね。':"aren't you?",'読み込み中':'Loading','寝室を準備中':'Preparing the bedroom','読み込めませんでした。通信環境を確認して、もう一度お試しください。':"The game couldn't load. Check your connection and try again.",'再読み込み':'Reload','左右の音を確かめる':'Test left and right','消音':'Mute','音を出す':'Unmute','全画面':'Full screen',
+'寝たふりをする':'Pretend to sleep','遊び方':'How to play','設定':'Settings','ヘッドホン推奨　／　音量は控えめに':'Headphones recommended  /  Keep the volume low','一時停止':'Paused',
+'薄目':'Peek','スマホ':'Phone','お姉ちゃんからLINE':'Message from your sister','長押しで薄目を開ける':'Hold to peek','長押しで、布団の中のスマホを見る':'Hold to look at your phone under the covers','長押しで、お姉ちゃんにLINEする':'Hold to text your sister','長押しで目を閉じる':'Hold to keep your eyes shut',
+'薄目で部屋を見る。目が合う前に離す。白い線は、音がした方向。':'Peek at the room. Let go before your eyes meet. White lines show where sounds come from.',
+'布団の中で、お姉ちゃんにLINEする。来てくれるまで、寝たふりを続ける。離しても、打った文字は消えない。返事もここで読む。':"Text your sister under the covers, and pretend to sleep until she gets here. What you type stays when you let go. Read her replies here too.",
+'こらえて、おさまったらすぐ離す。':'Hold on, and let go as soon as it passes.','心拍数は、こわさ':'Heart rate shows your fear',
+'長く見つめるほど上がり、上がりすぎるとパニックになる。目を閉じているか、お姉ちゃんの返事を読むと下がる。':"It climbs the longer you stare. Too high, and you panic. Shutting your eyes or reading your sister's replies brings it down.",
+'マイクやカメラは使いません。':'This game never uses your microphone or camera.','実際にLINEが送られることもありません。':'No real messages are sent.','マイクは使いません。':'This game never uses your microphone.',
+'音量':'Volume','心臓の音':'Heartbeat','明るさ':'Brightness','ヘッドホン用の立体音響':'3D sound for headphones','音がした方向を白い線で示す':'Show sound direction with white lines','物音も文字で表示する':'Captions for sounds','文字を大きくする':'Larger text','びっくりする演出を弱くする':'Softer jump scares','気づかれにくくする':'Less likely to be noticed','危ないときは自動で目を閉じる':'Shut eyes automatically when in danger',
+'戻る':'Back','タイトルへ':'Title screen','もう一度':'Try again','寝たふりを続ける':'Keep pretending','左':'Left','右':'Right','もう一度確かめる':'Test again','音を再生できません':'Sound is unavailable','目を閉じて……':'Close your eyes...',
+'画面をタップすると、音が出ます。':'Tap to turn on the sound.','画面をクリックすると、音が出ます。':'Click to turn on the sound.','ゲームを表示できません。WebGL 2 に対応したブラウザでお試しください。':"This game can't run here. Please try a browser that supports WebGL 2.",
+'画面の上半分を長押し':'Hold the top half of the screen','スペースキー、または画面の上半分を長押し':'Hold Space, or the top half of the screen','画面の下半分を長押し':'Hold the bottom half of the screen','F または画面の下半分を長押し':'Hold F, or the bottom half of the screen','まぶたが開きかけたら、上半分を長押し':'If your eyelids start to open, hold the top half','まぶたが開きかけたら、スペースキーを長押し':'If your eyelids start to open, hold Space',
+'朝になるまで、寝たふりを続ける。':'Keep pretending to sleep until morning.','お姉ちゃんが来るまで、寝たふりを続ける。':'Keep pretending to sleep until your sister gets here.','落ち着いたら、すぐに離す。':'Let go as soon as they settle.','気づかれそうになったら離す。打った文字は消えない。':"Let go if you're about to be noticed. What you've typed stays.",'返事がきたら、同じところで読める。':'Her replies show up in the same place.','目を閉じて、物音を聞く。':'Keep your eyes shut and listen.',
+'試作版：薄目のまま、左右を見る（男の夜だけ）':'Trial: look left and right while you peek',
+// The end, and the names.
+'助かった。':"You're safe.",'五つの夜を、全部やり過ごした。':'You made it through all five nights.','次の夜は、お姉ちゃんが泊まってくれる。':'Next time, your sister will stay the night.','次の夜へ':'Next night','もう一度遊ぶ':'Play again','少し前から':'Go back a little',
+'この部屋を、':'I decided to ','出ることにした。':'move out.','いない。':'Not here.','声':'Voices','効果音':'Sound effects','人物':'Characters','書体':'Fonts','しっぽり明朝':'Shippori Mincho','プログラム':'Code','制作':'Made by','遊んでくれて、':'Thank you','ありがとうございました。':'for playing.','Freesound（CC0）':'Freesound (CC0)','MakeHuman（CC0）':'MakeHuman (CC0)','Three.js（MIT）':'Three.js (MIT)','（SIL OFL 1.1）':'(SIL OFL 1.1)','Shiona　Akiko　Mitsuki　Pico　Ryo Kazuma':'Shiona, Akiko, Mitsuki, Pico, Ryo Kazuma',
+// Below the picture: what she can do, what is happening to her.
+'上':'Top','下':'Bottom','目を閉じる':'Shut eyes','指を離す':'Let go','Space を離す':'Let go of Space','スマホから指を離す':'Let go of the phone','F を離す':'Let go of F',
+'薄目で部屋を見る':'peek at the room','ぎゅっと閉じる':'squeeze your eyes shut','お姉ちゃんのLINEを読む':"read your sister's messages",'返事を読む':'read her reply','返事を打つ':'type a reply','続きを打つ':'keep typing','お姉ちゃんに返事をする':'text your sister back','スマホを使う':'use your phone','お姉ちゃんにLINEする':'text your sister','お姉ちゃんに助けを求める':'text your sister for help',
+'自動で目を閉じている':'Your eyes shut automatically','そのまま、まだ離さない':"Keep holding. Don't let go yet",'スマホから指を離す。上を長押しして、目を閉じる':'Let go of the phone. Hold the top to shut your eyes','F を離す。Space を長押しして、目を閉じる':'Let go of F. Hold Space to shut your eyes','いったん離して、もう一度長押し':'Let go, then hold again','Space をいったん離して、もう一度長押し':'Let go of Space, then hold it again',
+'まだ、動かないほうがいい':'Better not move yet','長押しのまま入力。離しても消えない':'Keep holding to type. It stays when you let go','返事を待つ':'Wait for her reply','朝になるまで、寝たふりをする':'Pretend to sleep until morning','お姉ちゃんが来るまで、目を閉じて待つ':'Keep your eyes shut until your sister gets here','送れた。':'Sent.','気づかれなかった。':"You weren't noticed.",
+'こわくて、息が荒くなる。':"You're breathing hard from fear.",'まぶたを、こじ開けられる。':'Your eyelids are being pried open.','まぶたが勝手に開く。':'Your eyelids are opening by themselves.','もう離していい。':'You can let go now.','体が、動かない。':"You can't move.",
+'見ているほど、こわくなる':'The longer you look, the more scared you get','お姉ちゃんの返事を読むと、落ち着く':"Reading your sister's reply calms you down",'返事を読み返すか、目を閉じていると落ち着く':'Reading her replies or shutting your eyes calms you down','目を閉じていると、少しずつ落ち着く':'Keeping your eyes shut slowly calms you down',
+'また動きだすまで待つ':'Wait until the noises start again','離れるまで待つ':'Wait until she moves away','また歌いだすまで待つ':'Wait until the humming starts again',
+'押したまま指を左右にずらすと、見る向きが変わる':'Slide your finger left or right while holding to look around','Space を押したままマウスを動かすと、見る向きが変わる':'Move the mouse while holding Space to look around',
+'廊下の足音が聞こえない':'No footsteps in the hallway','まだ、水の落ちる音がする':'Water is still dripping','声が、途中で止まった':'The voice broke off','すぐ横で、小さな息がする':'Small breaths, right beside you','足音が、止まった':'The footsteps stopped','探す音が、止まった':'The searching stopped','押入れの中に、もう一人いる':"There's another one in the closet",'横から入ってくる':"It's coming in from the side",'一気に這い上がってくる':"It's crawling up fast",'寝息が、止まった':'The slow breathing stopped','枕元から、のぞきこんでいる':"It's peering at you from beside your pillow",'鼻歌が、こっちを向いた':'The humming turned toward you','数える声が、止まった':'The counting stopped','鼻歌は遠いのに、手が近い':'The humming is far away, but the hand is close','すぐ横で、止まった':'It stopped right beside you','震えたのは、このスマホじゃない':"That wasn't your phone buzzing",'まだ、部屋の中にいる':'Still in the room',
+'「ころんだ」で、すぐ離す':'Let go the moment you hear "Red light"','「だるまさんが」のあいだだけ打てる':'You can only type during "Green light"','「ころんだ」のあとは、こっちを見ている':'After "Red light," the child is watching you','物音が止まったら、すぐ離す':'Let go the moment the noises stop','物音がしているあいだだけ打てる':"You can only type while he's making noise",'こっちを見ている。目を閉じる':"He's looking at you. Shut your eyes",'光に寄ってくる。離すと下がる':'The light draws it in. Let go and it backs away','下がるまで待つ':'Wait until it backs away','鼻歌が止まったら、すぐ離す':'Let go the moment the humming stops','鼻歌のあいだだけ打てる':'You can only type during the humming','見ているあいだは動かない':"She doesn't move while you watch",'見ていないと、近づいてくる':'She comes closer when you look away',
+'物音が止まった。':'The noises stopped.','足音が止まった。':'The footsteps stopped.','まだ、部屋にいる。':'Still in the room.','ライトを向けられた。':'A light is pointed at you.','カメラを向けられた。':'A camera is pointed at you.','布団に影が落ちた。':'A shadow fell across the covers.','こっちを見てる。':'Looking right at you.','天井から、こっちを見ている。':'Watching you from the ceiling.','逆さの顔が、こっちを見ている。':'An upside-down face is watching you.','顔が、上がってきた。':'A face is coming up.','こっちを向いた。':'It turned toward you.','手が、光のほうへ来る。':'A hand is reaching for the light.','すぐそばにいる。':'Right next to you.','一気に、上がってくる。':'Coming up fast.','寝息が、止まった。':'The slow breathing stopped.','枕元から、のぞいている。':'Peering at you from beside your pillow.','枕の下に、いる。':'Under your pillow.','光が、漏れている。':'Light is leaking out.','近づいてきた。':'Getting closer.','すぐそこにいる。':'Right there.','数える声が、止まった。':'The counting stopped.','手が、すぐそこにある。':'The hand is right there.','すぐ横にいる。':'Right beside you.','鼻歌が止まった。':'The humming stopped.','まだ、部屋の中にいる。':'Still in the room.','押入れから、見られている。':'Something is watching from the closet.','布団をのぞきこんでいる。':'Peering under the covers.',
+// On the phone.
+'お姉ちゃん':'Sis','既読':'Read','メッセージを入力':'Message','昨日':'Yesterday','今日':'Today','明日早番だから先に寝るね':"early shift tomorrow, so i'm going to bed",'何かあったら呼んで。\n上の階だし、すぐ行くから':"text me if anything happens.\ni'm right upstairs",'うん。おやすみ':'ok. night',
+'助けて':'help','部屋に誰かいる':"someone's in my room",'無理':'no','どうした？':"what's wrong?",'え、逃げられる？':'what?? can you get out?','警察呼ぶ。私もすぐ行く。\n寝たふりしてて':"calling the police. i'm coming too.\npretend you're asleep",'さっき知らない男が\n階段を駆け下りてった。\nいま部屋の前。入るね':"some man just ran down the stairs.\ni'm at your door. coming in",
+'誰かいる':"there's someone here",'違う':'no.','え、どうしたの':"wait, what's wrong",'うそ、泥棒？':'oh my god. a burglar?','今すぐ行く。\n着くまで目つぶってて':"coming right now.\nkeep your eyes shut till i get there",'着いた。鍵あけるね':"i'm here. unlocking the door",
+'子どもがいる':"there's a kid in here",'押入れ':'closet','どうした？\nこわい夢でも見た？':"what's wrong?\nbad dream?",'え、どこに？':'what? where??','すぐ行く。\n絶対に動かないで':"on my way.\ndon't move at all",
+'何かいる':"there's something here",'布団の中':'in my bed','どうした？\n具合悪い？':"what's wrong?\nare you sick?",'え、虫？ どこに？':'what, like a bug? where?','すぐ行く。\n足、動かさないで':"on my way.\ndon't move your feet",
+'今来た？':'are you here?','声がする':'i can hear a voice','お姉ちゃんの':"it's yours",'行ってないよ。\nまだ家だけど':"no?\ni'm still at my place",'え、誰の？':'what? whose?','それ、私じゃない。\nすぐ行く。\n着いたらLINEする。\nそれまで絶対に\n返事しないで':"that's not me.\ni'm coming.\ni'll text you when i'm there.\ndo NOT answer it\nuntil then",'エレベーター来ない。\n階段で行くね':"elevator's not coming.\ntaking the stairs",
+'今日はそっちに泊まるね。\nベッドの横に布団敷くね':"i'm staying over tonight.\ni'll sleep on the floor by your bed",'うん。ありがとう':'ok. thanks','起きてる？':'you awake?','うん':'yeah','そのまま寝たふりして':"keep pretending you're asleep",'足元に誰か立ってる':"someone's standing at the foot of the bed",
+// The morning.
+'枕元の机に、この部屋の合鍵が残っていた。':'A copy of your key had been left on the nightstand.','濡れた足あとが、ベッドの横で途切れていた。':'A trail of wet footprints ended beside the bed.','押入れには誰もいなかった。\n戸に、小さな手のあとがいくつもついていた。':'There was nobody in the closet.\nThe door was covered in small handprints.','布団をめくっても、何もいなかった。\n足元のシーツだけが、冷たく濡れていた。':'There was nothing under the covers.\nOnly the sheet at your feet was cold and wet.','今度は、本物だった。':'This time, it was really her.','ベッドの端が、誰かが座ったあとみたいにへこんでいた。':'There was a dip at the edge of the bed, as if someone had been sitting there.','ふたりで、\n朝まで寝たふりをした。':'We both pretended to sleep\nuntil morning.',
+// Lost to the man.
+'目が合った。':'Your eyes met.','男がこっちを見たら、すぐに薄目をやめる。':'When he looks your way, stop peeking at once.','撮られた。':'He took your picture.','カメラを向けられたら、薄目もスマホもやめる。':"When the camera points at you, don't peek and don't use the phone.",'光でばれた。':'The light gave you away.','布団に影が落ちたら、スマホから指を離す。\n打った文字は消えない。':"When a shadow falls on the covers, let go of the phone.\nWhat you've typed stays.",'帰っていなかった。':'He never left.','ドアが閉まっても、廊下の足音がしなかったら、\nまだ部屋の中にいる。':"If the door shuts but no footsteps follow in the hallway,\nhe's still in the room.",'照らされた。':'The light found you.','ライトがベッドに近づいてきたら、薄目もスマホもやめる。':"When the flashlight nears the bed, don't peek and don't use the phone.",'服のあいだにいた。':'He was hiding among the clothes.','押入れの中にいた。':'He was in the closet.',
+// To the woman.
+'すぐそばに来たら、スマホから指を離す。\n打った文字は消えない。':"When she's right next to you, let go of the phone.\nWhat you've typed stays.",'見つめていると、こっちを向く。\n向ききる前に、目を閉じる。':'Stare at her and she turns toward you.\nShut your eyes before she turns all the way.','まだ、そこにいた。':'She was still there.','足音が遠ざかっても、水の落ちる音がしていたら、\nまだすぐそばにいる。':"Even if the footsteps fade, as long as water is dripping,\nshe's still right beside you.",'真上にいた。':'She was right above you.','布団の上に水が落ちる音がしたら、\nまだ真上にいる。':"If water is dripping onto the covers,\nshe's still right above you.",'天井にいた。':'She was on the ceiling.','誰もいないのに、水の落ちる音が近づいてきたら、\n天井を這ってきている。目を閉じて、待つ。':"If the dripping comes closer and nobody's there,\nshe's crawling along the ceiling. Shut your eyes and wait.",'光に、手が伸びてきた。':'A hand reached for the light.','布団の上を手が探ってきたら、スマホから指を離す。\n打った文字は消えない。':"When a hand feels its way over the covers, let go of the phone.\nWhat you've typed stays.",
+// To the child.
+'「ころんだ」が聞こえたら、スマホから指を離す。\n打った文字は消えない。':'When you hear "Red light," let go of the phone.\nWhat you\'ve typed stays.','「ころんだ」のあとは、目を閉じておく。':'After "Red light," keep your eyes shut.','もう、こっちを見ていた。':'The child was already watching.','「だるまさんが」が途中で止まったら、\nもうこっちを見ている。':'If "Green light" breaks off halfway,\nthe child is already watching you.','まだ、横にいた。':'The child was still beside you.','押入れが閉まっても、すぐ横で小さな息がしていたら、\nまだそこにいる。':'Even if the closet shuts, small breaths right beside you\nmean the child is still there.','足音が、止まっていた。':'The footsteps had stopped.','走り回る足音が止まったら、\nもうこっちを見ている。':'When the running footsteps stop,\nthe child is already watching you.','見つかった。':'You were found.','探す音が止まったら、布団をのぞきに来る。\n目を閉じて、待つ。':'When the searching stops, the child comes to look under the covers.\nShut your eyes and wait.','もう一人いた。':'There was another one.','押入れの中から笑い声がしたら、\n数えているあいだも、もう一人が見ている。':'If you hear giggling from the closet,\nanother one is watching even during "Green light."',
+// To the cold one.
+'光に寄ってきた。':'The light drew it in.','近づいてきたら、スマホから指を離して暗くする。\n打った文字は消えない。':"When it gets close, let go of the phone to make it dark.\nWhat you've typed stays.",'布団のふくらみが近づいてきたら、目を閉じる。':'When the lump under the covers comes closer, shut your eyes.','横から入ってきた。':'It came in from the side.','布団の横がめくれる音がしたら、\nスマホから指を離して、下がるまで待つ。':'When you hear the side of the covers lift,\nlet go of the phone and wait until it backs away.','もう一つ、いた。':'There was one more.','足元にいるあいだに、横からも入ってくる。\n布団の横がめくれる音がしたら、下がるまで待つ。':"While one is at your feet, another comes in from the side.\nWhen you hear the side of the covers lift, wait until it backs away.",'胸の上にいた。':'It was on your chest.','一気に這い上がってきたら、\n動けなくなる前に、スマホを離して目を閉じる。':'When it crawls up fast, let go of the phone\nand shut your eyes while you can still move.','眠っていなかった。':"It wasn't asleep.",'背中の寝息が止まったら、起きている。\nまた寝息が聞こえるまで、目を閉じて待つ。':"When the slow breathing behind you stops, it's awake.\nKeep your eyes shut until you hear it again.",'ベッドの下にいた。':'It was under the bed.','ベッドの下をたたく音が枕まで来たら、\n枕元からのぞいてくる。目を閉じて、待つ。':'When the knocking under the bed reaches your pillow,\nit comes up to look at you. Shut your eyes and wait.','光が、漏れていた。':'Light was leaking out.','布団がずれていると、光が漏れて早く寄ってくる。\n短く打って、すぐに離す。':"When the covers have slipped, light leaks out and it comes faster.\nType a little, then let go right away.",'枕の下にいた。':'It was under your pillow.','枕の下で布をかく音がしたら、\nすぐにスマホから指を離す。':'When something scratches the cloth under your pillow,\nlet go of the phone at once.',
+// To the voice.
+'鼻歌が止まったら、スマホから指を離す。\n打った文字は消えない。':"When the humming stops, let go of the phone.\nWhat you've typed stays.",'鼻歌が止まったら、目を閉じる。':'When the humming stops, shut your eyes.','歌いながら、見ていた。':'It was humming, and watching.','鼻歌が急にはっきり聞こえたら、\nもうこっちを向いている。':'If the humming suddenly sounds clearer,\nit has already turned toward you.','数えるのを、やめていた。':'It had stopped counting.','羊を数える声が途切れたら、こっちを見ている。\n次の鼻歌が聞こえるまで、目を閉じて待つ。':"When it stops counting sheep, it's watching you.\nKeep your eyes shut until the humming starts again.",'枕元に、手があった。':'There was a hand by your pillow.','鼻歌が遠くても、手だけが伸びてくる。\n布団の上を這う音が近づいたら、目を閉じる。':'Even when the humming is far away, the hand can reach you.\nWhen something creeps closer over the covers, shut your eyes.','すぐ横にいた。':'It was right beside you.','鼻歌と床を這う音は、ベッドのまわりを回る。\n鼻歌が止まったら、すぐそばで見ている。':"The humming and the crawling circle the bed.\nWhen the humming stops, it's watching from right beside you.",'にせものの音だった。':"That wasn't your phone.",'本物は、布団の中で震える。\n離れた所から聞こえたら、スマホを見ない。':"Yours buzzes under the covers.\nIf it comes from somewhere else, don't look at your phone.",'まだ、6時じゃなかった。':"It wasn't six yet.",'時計は、まだ6時になっていなかった。\n何を言われても、目を開けない。':"The clock hadn't reached six yet.\nNo matter what you're told, don't open your eyes.",'まだ、部屋の中にいた。':'It was still in the room.','ドアの外から声がしても、\n次の鼻歌が聞こえるまで、目を閉じて待つ。':'Even if the voice comes from outside the door,\nkeep your eyes shut until the humming starts again.','本物じゃなかった。':"It wasn't really her.",'お姉ちゃんは、着いたらLINEすると言っていた。\nそれまでは、何を言われても目を開けない。':"Your sister said she'd text when she got there.\nUntil then, no matter what you're told, don't open your eyes.",
+// To her own body.
+'目が開いた。':'Your eyes opened.','寝たふりがばれた。':"You weren't fooling anyone.",'まぶたが落ち着いたら、すぐに離す。\nぎゅっと閉じたままだと、起きていると気づかれる。':"Let go as soon as your eyelids settle.\nKeep them squeezed shut, and it shows you're awake.",'息でばれた。':'Your breathing gave you away.',
+// The first and the second time.
+'物音を、よく聞く。':'Listen closely to the noises.','物色の合間に、ベッドのほうを見る。':'Between searches, he looks toward the bed.','寝ているところを、撮りにくる。':'He comes to take pictures of you sleeping.','布団の中の光は、外からも見える。':'Light under the covers can be seen from outside.','ライトで、部屋を照らしてまわる。':'He goes around the room with a flashlight.','ドアの音だけでは、出ていったかわからない。':"The sound of the door doesn't mean he left.",
+'薄目で見るときは、気をつける。':'Be careful when you peek.','水の音を、よく聞く。':'Listen closely to the water.','近くにいると、布団の中の光に気づく。':'Up close, she notices light under the covers.','見られていると、わかるらしい。':"She seems to know when she's being watched.",'足音だけでは、いなくなったかわからない。':"Footsteps alone don't tell you she's gone.",'布団の上を、手で探ってくる。':'She feels her way over the covers.','いるのは、床の上だけじゃない。':"She isn't only on the floor.",
+'あの声を、よく聞く。':'Listen closely to that voice.','「だるまさんが」を、最後まで言うとは限らない。':'The child won\'t always finish saying "Green light."','押入れの音だけでは、戻ったかわからない。':"The sound of the closet doesn't mean the child went back.",'足音が止まるのには、わけがある。':'The footsteps stop for a reason.','探しても見つからないと、こっちへ来る。':"When the search finds nothing, it's your turn.",'押入れにいるのは、ひとりとは限らない。':'There may be more than one in the closet.','「ころんだ」のあと、こっちを見ている。':'After "Red light," the child is watching you.',
+'布団の音を、よく聞く。':'Listen closely to the covers.','寝息を、よく聞く。':'Listen closely to the slow breathing.','布団のふくらみが、動いている。':'The lump under the covers is moving.','入ってくるのは、足元からだけじゃない。':"It doesn't only come in at your feet.",'ゆっくり来るとは限らない。':"It isn't always slow.",'背中の寝息は、ずっとは続かない。':"The slow breathing behind you won't last.",'ベッドの下にも、いる。':"There's one under the bed, too.",'布団がずれると、光が外に漏れる。':'When the covers slip, light leaks out.','枕の下から、音がする。':'There are sounds under your pillow.','光を見つけると、近づいてくる。':'When it sees light, it comes closer.',
+'お姉ちゃんの声を、よく聞く。':"Listen closely to your sister's voice.",'どこで震えたか、よく聞く。':'Listen closely to where it buzzed.','鼻歌を、よく聞く。':'Listen closely to the humming.','お姉ちゃんの声でも、本物とは限らない。':"Your sister's voice isn't always your sister.",'鼻歌が続いていても、見ていないとは限らない。':"Humming doesn't mean it isn't watching.",'羊を数えているあいだは、こっちを見ていない。':"While it counts sheep, it isn't watching you.",'遠くにいても、手は届く。':'Even from far away, the hand can reach you.','ベッドのまわりを、回っている。':"It's circling the bed.",'震えたのが、このスマホとは限らない。':"It isn't always your phone that buzzes.",'声がしたほうに、いるとは限らない。':"It isn't always where the voice is.",'言われたことが、本当とは限らない。':"What you're told isn't always true.",'鼻歌が止まると、こっちを見ている。':"When the humming stops, it's watching you.",
+// What the man says.
+'もう寝た？':'Asleep yet?','足、冷たいね。':'Your feet are cold.','今、動いた？':'Did you just move?','こっち向かなくて\nいいよ。':"You don't have to\nface me.",'今日はなかなか\n寝ないね。':'Having trouble\nsleeping tonight?','もう朝だよ。':"It's morning.",'目、開けて。':'Open your eyes.','今、目が合ったよね。':'Our eyes just met,\ndidn\'t they?','お隣です。\n壁、薄いですね。':"I'm your neighbor.\nThin walls, huh?",'合鍵、\n返しに来ました。':'I came to return\nyour spare key.','おはよう。\n遅刻するよ。':"Morning.\nYou'll be late.",'ほら、僕の寝息に\n合わせて。':'Come on, breathe\nalong with me.','ただいま。\n今日もひとり？':"I'm home.\nAlone again?",'ベッド、\n買い替えるの？':'Getting\na new bed?','僕、どこで\n寝ればいいの？':'Where am I\nsupposed to sleep?','やっとこっち\n見てくれた。':'You finally\nlooked at me.',
+// The woman.
+'うう……':'Uugh...','う……うう……':'Uh... uugh...','いたい……':'It hurts...','こっち、みて……':'Look at me...','おきてる……':"You're awake...",'ううう……':'Uuugh...','みたね……':'You saw me...','まだ、いるよ……':"I'm still here...",'あけて……':'Let me in...','たすけて……':'Help me...','血が、\nとまらないの……':"It won't stop\nbleeding...",'くるしい……':"I can't breathe...",'わたしのかお、\nどうなってる……？':"What's wrong\nwith my face...?",'どうして……':'Why...','どうして、\nみてくれないの……':"Why won't you\nlook at me...",'ねたふり、\nしてるでしょ……':"You're only\npretending to sleep...",'いっしょに、\nきて……':'Come\nwith me...','きこえてる\nくせに……':'I know you\ncan hear me...','みえてるよね……':'You can see me...','なまえ、\nおしえて……':'Tell me\nyour name...','ひとりに、\nしないで……':"Don't leave me\nalone...",'みてくれた……':'You looked at me...','うう……っ':'Hhh...',
+// The child.
+'ねえ、あそぼ。':"Hey, let's play.",'だーるーまーさーんーがー':'Greeeeen liiiight...','ころんだ。':'Red light.','だるまさんが':'Green light','ころんだ！':'Red light!','もういっかい。':'One more time.','ふふっ':'Hehe','ねてるの？':'Are you asleep?','うごいた。':'You moved.','またあそぼうね。':"Let's play again.",'じゃあ、\nおにやるね。':"Okay,\nI'll be it.",'うごいたら、\nだめだよ。':"You're not\nallowed to move.",'もっと、\nちかくでやろ。':"Let's play\ncloser.",'まだ、\nうごかないの？':"Still not\nmoving?",'いま、うごいた？':'Did you move?','いま、\nひかったよね。':'Something just\nlit up.','まだ、\nねちゃだめ。':"You can't\nsleep yet.",'つまんない。':'Boring.','ずっと、\nここにいたんだよ。':"I was here\nthe whole time.",'くらくて、\nさみしかった。':'It was dark\nand lonely.','おきてるの、\nしってるよ。':"I know\nyou're awake.",'おかお、\nみーせーて。':'Let me see\nyour faaace.','ともだちに、\nなってくれる？':'Will you be\nmy friend?','おねえちゃん、\nよんだの？':'Did you call\nyour sister?','もう、おしまい？':'Is it over already?','もういいかい。':'Ready or not...','もういいかーい。':'Here I cooome...','ここかな？':'In here?','じゃあ、ここ。':'Then... here.',
+// The cold one.
+'さむい……':'Cold...','さむい、さむい、\nさむい……':'Cold, cold,\nso cold...','あったかい……':'Warm...','みつけた……':'Found you...','あし、\nあったかい……':'Your feet...\nso warm...','こごえそう……':"I'm freezing...",'ふくが、\nかわかないの……':"My clothes\nwon't dry...",'それ、\nあったかそう……':'That looks\nwarm...','そっち、\nいっていい……？':'Can I come\nover there...?','すこし、\nつめて……':'Move over\na little...','つめたい……':'So cold...','つめたいでしょ……':"I'm cold,\naren't I...",'けさないで……':"Don't turn it off...",'どこ……':'Where...','もう、\nでたくない……':"I don't want\nto leave...",'もう、あさ……':'Morning already...',
+// The voice of her sister.
+'ねえ、起きてる？':'Hey, you awake?','開けるね。':"I'm coming in.",'寝てるの？':'Are you asleep?','ねえ。':'Hey.','スマホ、\n光ってるよ。':'Your phone\nis glowing.','起きてるんでしょ。':"You're awake,\naren't you?",'お待たせ。\nもう大丈夫だよ。':"Sorry I took so long.\nYou're safe now.",'なんで\n返事しないの。':"Why won't you\nanswer me?",'なんで、\nわかったの。':'How did\nyou know?','やっと起きた。':"You're finally up.",'お姉ちゃんだよ。':"It's me, your sister.",'明日早いのに、\n眠れなくて。':"I have to be up early,\nand I can't sleep.",'なんだ、\n寝てるのか。':"Oh.\nYou're asleep.",'寝顔、\n昔と変わらないね。':"Your sleeping face\nhasn't changed.",'ここ、座るね。':"I'll sit here.",'この歌、\n好きだったよね。':'You used to love\nthis song.','怖い夢でも見た？':'Bad dream?','誰と\nLINEしてるの？':'Who are you\ntexting?','ちょっとだけ、\n話そうよ。':"Let's talk,\njust a little.",'昔みたいに、\n一緒に寝よっか。':'Can I sleep here,\nlike when we were kids?','じゃあ、おやすみ。':'Good night, then.','もう怖くないよ。':"There's nothing\nto be scared of now.",'聞こえてるよね。':'You can hear me.','まぶた、\n動いてるよ。':'Your eyelids\nare twitching.','無視しないでよ。':"Don't ignore me.",'寝たふり、\n上手だね。':"You're good at\npretending.",'羊が一匹。':'One sheep.','羊が二匹。':'Two sheep.','羊が三匹。':'Three sheep.','羊が四匹。':'Four sheep.','羊が……':'Sheep...','何匹だっけ。':'How many was that?','もう6時だよ。\n起きて。':"It's six already.\nWake up.",'ごめん、\n遅くなった。':'Sorry\nI took so long.','もう大丈夫だよ。':"You're safe now.",
+// Sounds.
+'玄関のドアが開く音':'The front door opens','すぐそばで、布のこすれる音':'Cloth rustles right beside you','布のこすれる音が止まった':'The rustling stops','ベッドの縁を、爪でたたく音':'Fingernails tap the edge of the bed','真上から、爪でたたく音':'Fingernails tap right above you','足元から、爪でたたく音':'Fingernails tap at your feet','右から、爪でたたく音':'Fingernails tap on your right','左から、爪でたたく音':'Fingernails tap on your left','ベッドがきしむ音':'The bed creaks','すぐそばで、息を吸う音':'A breath drawn right beside you','目の前で、息をのむ音':'A gasp in front of your face',
+'布団の中を下がっていく音':'Something slides back down under the covers','骨の鳴る音':'Bones crack','上の階を急ぐ足音':'Hurried footsteps upstairs','上の階でドアが閉まる音':'A door shuts upstairs','階段を駆け下りてくる足音':'Footsteps race down the stairs',
+'水の落ちる音':'Water drips','天井のほうで、背骨の鳴る音':'A spine cracks up by the ceiling','足元の布団に、水が落ちた':'Water drips on the covers at your feet','膝のあたりに、水が落ちた':'Water drips near your knees','お腹の上に、水が落ちた':'Water drips on your stomach','顔のすぐ横に、水が落ちた':'Water drips right beside your face','濡れた手と足で、床を這う音':'Wet hands and feet crawl across the floor','床を這う音':'Something crawls on the floor','床を這う音が、近づいてくる':'The crawling comes closer','ベッドのすぐ横を、這う音':'Something crawls right beside the bed','ベッドの縁に、濡れた手がかかる音':'A wet hand grips the edge of the bed','顔に、濡れた髪が垂れてくる':'Wet hair hangs down onto your face','髪が、ブチブチと抜ける音':'Hair tears out in clumps','ベッドの縁に手がかかり、指の鳴る音':'A hand grips the edge of the bed, knuckles cracking','布団の上を、手が探ってくる音':'A hand feels its way over the covers','指を鳴らしながら、手が探ってくる音':'A hand feels its way closer, knuckles cracking','探る手が、近づいてくる音':'The searching hand comes closer','探る手が、すぐそばまで来た':'The searching hand is right beside you',
+'小さな足音が、部屋を走り回る':'Small footsteps run around the room','天井から、小さな足音':'Small footsteps on the ceiling','天井から、床に飛び下りた音':'Something jumps down from the ceiling','ベッドに、よじ登ってくる音':'Something climbs onto the bed','ベッドから、下りる音':'Something climbs off the bed','押入れの中を、探し回る音':'Something rummages through the closet','ベッドの下を、爪で引っかいて探す音':'Fingernails scratch around under the bed','押入れの中から、笑い声':'A giggle from the closet','脚の上に、何かが乗った':'Something climbs onto your legs','押入れの奥へ、何かが下がっていく音':'Something backs deeper into the closet','布団の中を、一気に這い上がってくる音':'Something crawls up fast under the covers','胸の上に、何かが乗った':'Something settles on your chest','胸の上から、下りていく音':'It slides off your chest','布団の中で、背中のほうへ回りこむ音':'Something slips around behind your back','背中から、離れていく音':'It pulls away from your back','背中のほうから、寝息':'Slow breathing behind you, as if asleep',
+'布団が、また引っ張られる音':'The covers are pulled again','布団が、足元へ引っ張られる音':'The covers are pulled toward your feet','布団を、引き上げる音':'You pull the covers back up','ベッドの下から、足元をたたく音':'Knocking from under the bed, at your feet','ベッドの下から、腰のあたりをたたく音':'Knocking from under the bed, at your waist','枕の真下を、たたく音':'Knocking right under your pillow','枕元の床から、何かが上がってくる音':'Something rises from the floor beside your pillow','枕の下で、布をかく音':'Something scratches the cloth under your pillow','冷たい指が、まぶたに触れた':'Cold fingers touch your eyelids','指が、枕の下へ戻っていく音':'The fingers slip back under the pillow',
+'布団を、そっとたたく音':'A hand gently pats the covers','足元で、ベッドの沈む音':'The bed sinks at your feet','布団の上を、手が這ってくる音':'A hand creeps up over the covers','腕が、ミチミチと伸びる音':'An arm stretches, tendons creaking','手が、枕元まで来た':'The hand reaches your pillow','顔のすぐ横で、指の動く音':'Fingers stir right beside your face','手が、戻っていく音':'The hand draws back','床に手をついて、背骨の鳴る音':'Hands meet the floor, and a spine cracks','床を這う音が、ベッドのまわりを回ってくる':'The crawling circles the bed','鼻歌が、すぐ左で止まった':'The humming stops right on your left','床を這う音が、離れていく':'The crawling moves away','足元のほうから、スマホの震える音':'A phone buzzes somewhere past your feet','廊下から、スリッパの足音':'Slippers in the hallway','部屋の中で、息をする音':'Someone breathes in the room','すぐ横で、水の落ちる音':'Water drips right beside you','右から、水の落ちる音':'Water drips on your right','左から、水の落ちる音':'Water drips on your left',
+'玄関で鍵が回る音':'A key turns in the front door','歯ぎしりの音':'Teeth grind','口から、水のこぼれる音':'Water spills from a mouth','水の混じった息づかい':'Wet, gurgling breaths','のどの奥が鳴る音':'A clicking deep in a throat','耳元で、小さな息づかい':'Small breaths at your ear','小さな硬いものが、床を転がる音':'Something small and hard rolls across the floor','顔のすぐ上で、息を吸う音':'A breath drawn right above your face','耳元で、ねばついた口の開く音':'A sticky mouth opens at your ear','耳元で、歯の鳴る音':'Teeth chatter at your ear','耳元で、つばを飲む音':'Someone swallows at your ear','ベッドの端が沈む音':'The edge of the bed sinks',
+'すぐ横で息の音':'Breathing right beside you','ピピッという音':'A beep','シャッターの音':'A camera shutter','電気をつける音':'A light switch clicks','自分の息が荒くなる音':'Your own breathing gets ragged','廊下を歩いてくる足音':'Footsteps come down the hallway','寝室の前で足音が止まった':'The footsteps stop outside the bedroom','寝室のドアノブが回る音':'The bedroom doorknob turns','寝室のドアが開く音':'The bedroom door opens','引き出しを開ける音':'A drawer opens','押入れを開ける音':'The closet opens','かばんを探る音':'Someone goes through your bag','枕元の机で、物を動かす音':'Things are moved on the nightstand','ベッドの端が軽くなった':'The edge of the bed rises again','音が止まった':'The noises stop','また、物をあさる音':'The rummaging starts again','足音が離れていく':'Footsteps move away','ドアが閉まって、足音が遠ざかる':'The door shuts and footsteps fade','ドアが閉まったのに、足音がしない':'The door shut, but no footsteps','部屋の中で、床がきしむ音':'The floor creaks inside the room','廊下の足音が、途中で止まった':'The footsteps stop partway down the hallway','ベッドのすぐ横で、床がきしむ音':'The floor creaks right beside the bed','ベッドの横にしゃがむ音':'Someone crouches beside the bed','ベッドの下を、手で探る音':'A hand feels around under the bed','ベッドの横で立ち上がる音':'Someone stands up beside the bed','カチッという音':'A click','何かを持ち上げる音':'Something is picked up','物が床に落ちた音':'Something falls to the floor','ハンガーの揺れる音':'Hangers sway','押入れの戸が、少しだけ動く音':'The closet door shifts slightly','指を、パキパキと鳴らす音':'Knuckles crack, one by one',
+'震えるような息の音':'Shivering breaths','遠くでパトカーのサイレン':'A police siren in the distance','外の階段を駆け下りる足音':'Footsteps race down the stairs outside','廊下を走ってくる足音':'Footsteps run down the hallway','押入れの中から、たたく音が二回':'Two knocks from inside the closet','押入れの戸が開く音':'The closet door slides open','小さな足音が離れていく':'Small footsteps move away','小さな足音が近づいてくる':'Small footsteps come closer','押入れの戸が閉まる音':'The closet door slides shut','水が落ちる音':'Water drips','足元で布団がめくれる音':'The covers lift at your feet','布団の中を這う音':'Something crawls under the covers','冷たい手が、足首に触れた':'A cold hand touches your ankle','冷たい手が、首に触れた':'A cold hand touches your neck','廊下から、濡れた足音':'Wet footsteps in the hallway','足音が、寝室の前で止まった':'The footsteps stop outside the bedroom','廊下からスリッパの足音':'Slippers in the hallway','スリッパの足音が離れていく':'The slippers move away','スリッパの足音が近づいてくる':'The slippers come closer','鼻歌まじりの足音が離れていく':'Footsteps and humming move away','鼻歌まじりの足音が近づいてくる':'Footsteps and humming come closer','寝室のドアをノックする音':'A knock on the bedroom door','鼻歌':'Humming','鼻歌が止まった':'The humming stops','寝室のドアが閉まる音':'The bedroom door shuts','濡れた足音が、ドアの向こうへ遠ざかっていく':'Wet footsteps fade away beyond the door','まだ、部屋の中で水の落ちる音がする':'Water is still dripping in the room','布団の横がめくれる音':'The side of the covers lifts','足元で布団が落ちる音':'The covers drop at your feet','すぐ横で、小さな息の音':'A small breath right beside you'
+};
+const key_={'上':'the top','下':'the bottom','上半分':'the top half','画面の上半分':'the top half of the screen','画面の下半分':'the bottom half of the screen','スペースキー':'Space','F キー':'F'},keyOf=k=>key_[k]||k,capital=s=>s[0].toUpperCase()+s.slice(1);
+const englishForms=[
+    [/^午前 六時$/,'6:00 AM'],[/^午前 (\S+)$/,'$1 AM'],[/^助かった夜　(\d)／(\d)$/,(a,b)=>'Nights survived  '+a+' / '+b],
+    [/^(上|下)　(.+)$/,'$1: $2'],[/^(.+)　(Space|F)$/,'$2: $1'],
+    [/^未読あり。(.+)$/,l=>'Unread message. '+say_(l)],
+    [/^気づかれないように、(.+)$/,l=>capital(say_(l))+" without being noticed"],
+    [/^まぶたが開きかけたら、《?(.+?)》?を長押しして閉じる。$/,k=>'If your eyelids start to open, hold '+keyOf(k)+' to shut them.'],
+    [/^落ち着くまで離さない。$/,"Don't let go until they settle."],
+    [/^息が荒くなったら、(.+)を長押ししてこらえる。$/,k=>'When your breathing gets ragged, hold '+keyOf(k)+' to keep it in.'],
+    [/^長く見つめるほど、こわさがたまる。$/,'The longer you stare, the more fear builds up.'],
+    [/^(.+)を長押しすると、お姉ちゃんのLINEを読める。$/,k=>'Hold '+keyOf(k)+" to read your sister's messages."],
+    [/^(.+)を長押しして、お姉ちゃんにLINEする。$/,k=>'Hold '+keyOf(k)+' to text your sister.'],
+    [/^(.+)を長押しすると、薄目で部屋を見られる。$/,k=>'Hold '+keyOf(k)+' to peek at the room.'],
+    [/^(上|下|Space|F) ?を長押しで、(.+)$/,(k,l)=>'Hold '+keyOf(k)+' to '+say_(l)]
+];
+// What her thumb types, and what the phone makes of it. As many keys as there are strokes in the Japanese: the nights are the same.
+const typedEnglish=[['help','someones','no'],['help','there','no.'],['help','theres','clos'],['help','there','in my '],['are ','i can','its you'],['ye']];
+
+// Two languages. Everything in the game is written, compared and timed in Japanese; only what is about to be shown goes
+// through say_(), and in English that looks the line up in en.js. The voices stay as they were recorded.
+const tongues=['ja','en'];
+let tongue='ja';
+const missing=new Set();
+const english=()=>tongue==='en';
+const kanaOrKanji=/[ぁ-んァ-ヶ一-龥々「」]/;
+function look(line){
+    const whole=inEnglish[line];if(whole!==undefined)return whole;
+    for(const [form,into] of englishForms){const m=form.exec(line);if(m)return typeof into==='string'?into.replace(/\$(\d)/g,(_,i)=>say_(m[i])):into(...m.slice(1))}
+    // Several lines, or a name and a key beside each other: each part by itself.
+    for(const by of ['\n','　'])if(line.includes(by))return line.split(by).map(say_).join(by==='\n'?'\n':'  ');
+    if(kanaOrKanji.test(line)){if(!missing.has(line)){missing.add(line);console.warn('No English for '+line)}}
+    return line;
+}
+const say_=line=>english()&&line?look(line):line;
+// What stands in the page itself, once in Japanese, kept so that it can be changed back.
+const written_=[];
+function gatherPage(){
+    const walk=document.createTreeWalker($('root'),NodeFilter.SHOW_TEXT);
+    for(let n;(n=walk.nextNode());)if((kanaOrKanji.test(n.nodeValue)||/[（　]/.test(n.nodeValue))&&!n.parentElement.closest('h1'))written_.push([n,'nodeValue',n.nodeValue]);
+    for(const e of $('root').querySelectorAll('[aria-label]'))written_.push([e,'aria-label',e.getAttribute('aria-label')]);
+}
+function speakPage(){
+    document.documentElement.lang=tongue;document.title=say_('寝たふり')+' | Y.M Apps';$('root').classList.toggle('en',english());
+    for(const [n,what,line] of written_)what==='nodeValue'?n.nodeValue=english()?say_(line.trim()):line:n.setAttribute(what,say_(line));
+    $('tongue').textContent=english()?'日本語':'English';$('tongue').lang=english()?'ja':'en';
+}
+// The language of the address (?lang=en), else the one chosen before, else that of the browser.
+function firstTongue(){
+    const asked=new URLSearchParams(location.search).get('lang'),kept=recall('tongue','');
+    return tongues.includes(asked)?asked:tongues.includes(kept)?kept:qa||/^ja/i.test(navigator.language||'ja')?'ja':'en';
+}
 
 // All spoken lines are local, separately cut ElevenLabs takes.
 // Diegetic sounds are synthesized at the audio clock, with no microphone access.
@@ -6105,9 +6275,13 @@ function strokesOf(kana){
         return plain===ch?[first]:[first,{cell:markKey,way:flickWay[0],ch}];
     });
 }
+// The English keyboard, pushed to the side of the thumb as phones do it for one hand. One key, one letter.
+const latinRows=['qwertyuiop','asdfghjkl','zxcvbnm',', .'],latinKeys=[];
+latinRows.forEach((row,r)=>[...row].forEach((ch,i)=>latinKeys.push({ch,x:r===3?[235,368,501][i]:134+52*(i+[0,.5,1.5][r]),y:962+121*r,w:r===3&&i===1?204:46})));
+const latinStrokes=text=>strokeCache[text]??=[...text].map(ch=>{const cell=latinKeys.findIndex(k=>k.ch===ch);if(cell<0)throw Error('No key for '+ch);return[{cell,way:flickWay[0],ch}]});
 function checkTalk(){
     [...nights,lastOfAll].forEach((n,i)=>n.mine.forEach(([kana],k)=>{
-        if(engine.lineLength(i,k)!==strokesOf(kana).length)throw Error('Message length '+i+'/'+k);
+        if(engine.lineLength(i,k)!==strokesOf(kana).length||latinStrokes(typedEnglish[i][k]).length!==strokesOf(kana).length)throw Error('Message length '+i+'/'+k);
     }));
 }
 // The conversation is rebuilt from counters, so a rewind can never leave a
@@ -6126,8 +6300,8 @@ function thread(m,visible){
     return log;
 }
 function privateDraft(m){
-    const n=tonight(),[kana,full]=n.mine[Math.min(n.mine.length-1,m.turn|0)];
-    return {strokes:strokesOf(kana),words:kana,full,n:m.progress,sent:!m.available,
+    const n=tonight(),at=Math.min(n.mine.length-1,m.turn|0),[kana,full]=n.mine[at],latin=english()&&typedEnglish[nights.indexOf(n)<0?nights.length:nights.indexOf(n)][at];
+    return {strokes:latin?latinStrokes(latin):strokesOf(kana),words:latin||kana,full:say_(full),n:m.progress,sent:!m.available,
         log:thread(m,attention.under&&attention.level>.94),battery:38-Math.floor(score.clock/96)};
 }
 const clockText=m=>Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0');
@@ -6252,10 +6426,11 @@ class Spoken{
     // at: where the voice comes from. length: how long it takes to say.
     say(who,words,at,{length=1.6,delay=0,hold=.95,loop=false}={}){
         if(!words)return;
+        words=say_(words);
         // The same voice does not write two lines on top of each other.
         for(const l of this.lines)if(l.who===who&&!l.gone)l.end=Math.min(l.end,this.clock+delay+.05);
         const el=document.createElement('p'),rnd=random((words.length*7919+this.clock*997)|0||1);
-        el.className=who;el.setAttribute('aria-label',words.replace('\n',''));
+        el.className=who;el.setAttribute('aria-label',words.replace('\n',english()?' ':''));
         const letters=[];
         for(const row of words.split('\n')){
             const col=document.createElement('span');col.ariaHidden='true';
@@ -6276,6 +6451,7 @@ class Spoken{
         const {el,at}=line,held=line.held=attention.under>.5;
         el.style.setProperty('--n',Math.max(...[...el.children].map(c=>c.children.length)));
         el.classList.toggle('held',held);
+        if(english()){this.placeFlat(line,held);return}
         if(held){
             const a=innerWidth/innerHeight,h=Math.min(1.08,.784*a),left=at[0]<-.04,beside_=a>1.15;
             const u=beside_?Math.min(.462,(left?.713:.64)*h/1.08/a+.044):.30;
@@ -6291,6 +6467,25 @@ class Spoken{
         // A long line may not run off the top, nor under the pause button.
         const top=el.offsetHeight/2/innerHeight+(wide&&u>.35?.085:.035);
         el.style.left=(50+100*u).toFixed(2)+'%';el.style.top=(100*Math.max(v,top)).toFixed(2)+'%';
+    }
+    // English runs from left to right, so it takes width instead of height. On a wide screen it stands on the speaker's outer
+    // side, on a narrow one above the face, and beside or above the phone while she is on it.
+    placeFlat({el,at},held){
+        const a=innerWidth/innerHeight,left=at[0]<-.04,side=left?-1:1,wide=a>1;
+        let room,x,y;
+        if(held){
+            if(a>1.15){room=.25;x=.5+side*.355;y=.21}else{room=.60;x=.60;y=.15}
+        }else{
+            const [cx,cy]=stage.where(at),d=at[2];el.classList.toggle('near',d<.62);
+            if(wide){
+                room=.30;el.style.setProperty('--wide','30vw');y=clamp(.40+.5*cy,.30,.46);
+                // Where there is no room left on the outer side, it goes to the other side of the face.
+                const half=el.offsetWidth/2/innerWidth,free=mix(.07,.13,ramp(1.9,.5,d)),u=Math.max(.24,Math.abs(cx)+free+half);
+                x=.5+side*(u+half<.487?u:Math.min(Math.abs(cx),.5)-free-half);
+            }
+            else{room=.80;x=.5+side*clamp(Math.abs(cx)*.5,.02,.08);y=clamp(.21+.10*cy,.17,.24)}
+        }
+        el.style.setProperty('--wide',(100*room).toFixed(2)+'vw');el.style.left=(100*x).toFixed(2)+'%';el.style.top=(100*y).toFixed(2)+'%';
     }
     // Nobody says the rest of it. What has been said stays a moment.
     breakOff(who){for(const l of this.lines)if(l.who===who&&!l.gone){for(const i of l.letters.splice(l.shown))i.remove();l.end=Math.min(l.end,this.clock+1.1)}}
@@ -6821,9 +7016,9 @@ function controls(){
     ac.classList.toggle('relax',!!release);
     const lid=$('eyeKey'),phone=$('phoneKey');
     lid.setAttribute('aria-pressed',String(peek||pressing));
-    lid.setAttribute('aria-label',blink||pressing?'長押しで目を閉じる':'長押しで薄目を開ける');
+    lid.setAttribute('aria-label',say_(blink||pressing?'長押しで目を閉じる':'長押しで薄目を開ける'));
     phone.setAttribute('aria-pressed',String(under));
-    phone.setAttribute('aria-label',(unread?'未読あり。':'')+(m.sent?'長押しで、布団の中のスマホを見る':'長押しで、お姉ちゃんにLINEする'));
+    phone.setAttribute('aria-label',say_((unread?'未読あり。':'')+(m.sent?'長押しで、布団の中のスマホを見る':'長押しで、お姉ちゃんにLINEする')));
     phone.hidden=!phoneOK;
     $('hands').classList.toggle('single',!phoneOK);
     $('lid').setAttribute('href',(peek||blink&&!pressing)?'#eye':'#closed');
@@ -7734,7 +7929,9 @@ function credits(){
 function seenAll(){if(mode==='end'){storePref('ended',today());home()}}
 let slowFrames=0,soundTest=-1,booted=false;
 function word(id,line){
-    if($(id).textContent!==line)$(id).textContent=line;
+    // What a test reads is always the line as it is in the source.
+    if(qa)$(id).source=line;
+    line=say_(line);if($(id).textContent!==line)$(id).textContent=line;
 }
 function switchMode(next){
     mode=next;
@@ -7779,7 +7976,8 @@ function conclude(){
     clearControls();spoken.clear();sound.stop();letGo();switchMode('end');$('again').disabled=false;
     $('end').classList.toggle('clear',!!d.success);$('end').classList.toggle('mirrored',!!d.success&&traces[attention.night]?.right<0);document.body.dataset.end=d.success?'dawn':'lost';
     $('end').scrollTop=0;
-    const heading=text=>{word('endWhat',text);$('endWhat').style.setProperty('--n',Math.max(7,...text.split('\n').map(l=>l.length)))};
+    // Latin letters are half as wide as kana.
+    const heading=text=>{word('endWhat',text);$('endWhat').style.setProperty('--n',Math.max(7,...say_(text).split('\n').map(l=>l.length*(english()?.55:1))))};
     $('again').hidden=$('back').hidden=false;$('end').inert=false;
     if(d.success&&attention.night===stay){
         // Nothing to press here: what follows comes by itself.
@@ -7810,7 +8008,7 @@ function configure(){
     document.body.classList.toggle('calm',options.reduced);
     $('root').classList.toggle('large',options.large);
     $('mute').querySelector('use').setAttribute('href',options.muted?'#silent':'#speaker');
-    $('mute').setAttribute('aria-label',options.muted?'音を出す':'消音');
+    $('mute').setAttribute('aria-label',say_(options.muted?'音を出す':'消音'));
     sound.volume(options);music.volume();leaving.volume();
     if(mode==='title'&&!startBusy&&!sound.ctx&&heard())soundOn();
     storePref('settings',options);
@@ -7882,7 +8080,7 @@ async function touched(){
     if(free){soundOn();return false}
     if(qa&&location.hash!=='#touch')return false;
     const page=$('boot'),way=$('enter');
-    way.querySelector('span').textContent=coarse.matches?'画面をタップすると、音が出ます。':'画面をクリックすると、音が出ます。';
+    way.querySelector('span').textContent=say_(coarse.matches?'画面をタップすると、音が出ます。':'画面をクリックすると、音が出ます。');
     $('loader').hidden=$('status').hidden=true;way.hidden=false;page.classList.add('asking');
     await new Promise(done=>{
         const go=e=>{
@@ -7995,6 +8193,13 @@ function bind(){
     $('guide').onclick=()=>showDialog('help');
     $('primary').onclick=closeDialog;
     $('listen').onclick=checkSound;
+    $('tongue').onclick=()=>{
+        if(startBusy||dialog)return;
+        tongue=english()?'ja':'en';storePref('tongue',tongue);speakPage();configure();
+        // An address that asks for a language asks for the new one from now on, also when the page is loaded again.
+        if(/[?&]lang=/.test(location.search))try{history.replaceState(null,'',location.search.replace(/([?&]lang=)[^&]*/,'$1'+tongue)+location.hash)}catch{}
+        word('begin','寝たふりをする');word('tryLabel','左右の音を確かめる');
+    };
     $('mute').onclick=()=>{options.muted=!options.muted;configure()};
     $('full').hidden=!document.fullscreenEnabled;
     $('full').onclick=async()=>{
@@ -8109,6 +8314,7 @@ function render(t){
     }
 }
 (async function boot(){
+    tongue=firstTongue();gatherPage();speakPage();
     try{
         await downloadNight();
     }catch(error){

@@ -2,11 +2,14 @@
 // whenever they open there is a room, and it has changed. Scrolling moves the lids.
 import { Eye, PlainEye, clamp, mix, ramp } from "./eye.js";
 import { Night } from "./sound.js";
-import { copy } from "./copy.js";
+import { copy as ja } from "./copy.js";
+import { copy as en } from "./copy.en.js";
 
 const $ = (s) => document.querySelector(s);
 const all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement;
+const english = root.lang === "en", copy = english ? en : ja;
+const whole = (text) => [text].flat().join(english ? " " : ""); // a line of several rows, read in one go
 const state = { started: false, loud: false, weak: matchMedia("(prefers-reduced-motion: reduce)").matches, plain: false, again: false };
 const night = new Night();
 let eye;
@@ -147,7 +150,7 @@ function utter(box, text) {
   down.setAttribute("aria-hidden", "true");
   box.classList.remove("said", "in");
   box.classList.add("voice");
-  box.replaceChildren(span("sr", rows.join("")), down);
+  box.replaceChildren(span("sr", whole(rows)), down);
   soon(() => box.classList.add("said"));
 }
 // Written, but not to be seen yet: what comes later keeps its place, and nothing jumps when it appears.
@@ -408,7 +411,7 @@ function caught() {
     forced = null;
     lids.quick = 0.3;
     root.classList.remove("struck");
-    speakTitle(copy.still.moved);
+    speakTitle(whole(copy.still.moved));
     await p.wait(0.3);
     o.zoom = 1;
     o.turn = o.frame = 0;
@@ -570,7 +573,7 @@ function speakTitle(text) {
 document.addEventListener("visibilitychange", () => {
   if (!state.started || state.plain) return;
   clearTimeout(titled);
-  document.title = document.hidden ? copy.whisper.join("") : copy.title;
+  document.title = document.hidden ? whole(copy.whisper) : copy.title;
   if (state.loud) night.still(document.hidden);
   if (document.hidden) press(false);
 });
