@@ -4,12 +4,13 @@ import { Eye, PlainEye, clamp, mix, ramp } from "./eye.js";
 import { Night } from "./sound.js";
 import { copy as ja } from "./copy.js";
 import { copy as en } from "./copy.en.js";
+import { copy as ko } from "./copy.ko.js";
 
 const $ = (s) => document.querySelector(s);
 const all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement;
-const english = root.lang === "en", copy = english ? en : ja;
-const whole = (text) => [text].flat().join(english ? " " : ""); // a line of several rows, read in one go
+const copy = { ja, en, ko }[root.lang];
+const whole = (text) => [text].flat().join(root.lang === "ja" ? "" : " "); // a line of several rows, read in one go
 const state = { started: false, loud: false, weak: matchMedia("(prefers-reduced-motion: reduce)").matches, plain: false, again: false };
 const night = new Night();
 let eye;

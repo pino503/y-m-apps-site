@@ -7,7 +7,7 @@
   --paper: #cfc7ba;
   --dim: #9a9187;
   --clock: #ff5a3d;
-  --text: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --text: "Shippori Mincho", "Gowun Batang", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
   --brush: "Yuji Syuku", "Yu Mincho", "Hiragino Mincho ProN", serif;
   color-scheme: dark;
 }
@@ -46,9 +46,10 @@ h2 { font: inherit; }
 #gate nav > * { display: inline-flex; align-items: center; min-height: 2.75rem; }
 #plain { text-decoration: underline 1px rgb(228 232 238 / .42); text-underline-offset: .4em; padding: 0; }
 
-/* The other language, in the corner. */
+/* The other languages, in the corner. */
 @media (max-width: 340px) { #gate { padding-top: 3.2rem; } }
-.tongue { position: absolute; top: env(safe-area-inset-top); right: env(safe-area-inset-right); display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.15rem; font-size: var(--small); color: var(--paper); }
+.tongue { position: absolute; top: env(safe-area-inset-top); right: env(safe-area-inset-right); display: flex; padding: 0 .55rem; font-size: var(--small); color: var(--paper); }
+.tongue a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 .6rem; }
 
 /* ---- always there */
 .corner { position: fixed; top: env(safe-area-inset-top); z-index: 5; display: inline-flex; align-items: center; gap: .55em; min-height: 3rem; padding: 0 1.15rem; font-size: clamp(.9375rem, .78rem + .36vw, 1.4rem); line-height: 1; color: var(--paper); text-decoration: none; opacity: .74; transition: opacity .25s; text-shadow: 0 0 .5em #000, 0 0 .2em #000; }
@@ -236,6 +237,23 @@ dt { color: var(--paper); }
 @media (max-height: 520px) {
   :lang(en) .name { padding-top: 4.2rem; }
   :lang(en) h1 { font-size: 21vh; }
+}
+
+/* ---- in Korean: the title stands upright as in Japanese, whole sentences lie down */
+:lang(ko) { --text: "Gowun Batang", "Shippori Mincho", "Apple SD Gothic Neo", "Malgun Gothic", serif; --brush: "Song Myung", "Gowun Batang", "Batang", serif; }
+:lang(ko) body { letter-spacing: .01em; line-height: 1.8; overflow-wrap: break-word; }
+:lang(ko) h1 { word-spacing: -.12em; letter-spacing: -.01em; }
+:lang(ko) .name p { text-orientation: upright; letter-spacing: .06em; word-spacing: -.3em; }
+:lang(ko) .line h2, :lang(ko) .stay h2, :lang(ko) #facts h2, :lang(ko) #still-head h2 { letter-spacing: .03em; }
+:lang(ko) .voice { line-height: 1.5; letter-spacing: .02em; }
+:lang(ko) .voice .down { writing-mode: horizontal-tb; }
+:lang(ko) .voice .down .row { white-space: pre-wrap; }
+:lang(ko) .voice .down .row + .row { margin: 0 0 0 1.7em; }
+:lang(ko) .ask p { text-shadow: 0 0 .2em #0e0909, 0 0 .2em #0e0909, 0 0 .2em #0e0909, 0 0 .3em #0e0909, 0 0 .3em #0e0909, 0 0 .5em #0e0909, 0 0 .5em #0e0909, 0 0 .9em #0e0909; }
+:lang(ko) #facts { line-height: 1.8; }
+:lang(ko) .row, :lang(ko) figcaption { text-wrap: balance; }
+@media (max-aspect-ratio: 4/5) {
+  :lang(ko) .voice .down .row + .row { margin-left: 1em; }
 }
 
 /* ---- without a script it is a page like any other */
