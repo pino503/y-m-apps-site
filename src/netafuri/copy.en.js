@@ -57,8 +57,8 @@ export const copy = {
     lead: [
       "Shortly before dawn, something comes into your room.",
       "From under the covers, you text your sister for help. Then you pretend to be asleep until she gets to you.",
-      "There are five nights. What comes is different every night, and so is the way to survive it. Make it through all five to see the ending.",
-      "You work out how to survive as you play. Each time you're caught, the hints get a little clearer.",
+      "For five nights, a different visitor comes to your room. Each one calls for a different way to survive. Get through all five and there's one last night waiting for you.",
+      "Each time you're caught, the hints get a little clearer. After the credits, you can replay any night and try a bonus night, too.",
     ],
     shots: [
       ["screen-peek", "Peek at the room"],
@@ -71,7 +71,7 @@ export const copy = {
       ["Plays in", ["A browser, on a computer or a phone. There is nothing to install."]],
       ["On a computer", ["Hold Space to peek.", "Hold F to look at your phone."]],
       ["On a phone", ["Hold the top half of the screen to peek.", "Hold the bottom half to look at your phone."]],
-      ["Languages", ["English, Japanese, and Korean.", "The voices are in Japanese, with the words on screen in English."]],
+      ["Text and subtitles", ["English, Japanese, Korean, Simplified Chinese and Traditional Chinese.", "Switch languages on the title screen or in Settings. Most dialogue is spoken in Japanese."]],
       ["Sound", ["Headphones are recommended.", "If you can't have the sound on, noises can be shown as captions."]],
       ["If it's too scary", ["You can soften the jump scares, or make yourself less likely to be noticed.", "Softening the jump scares also takes out the blood."]],
       ["Content warning", ["Violence and blood."]],

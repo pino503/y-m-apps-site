@@ -11,7 +11,7 @@ export const ramp = (a, b, x) => {
 };
 const base = "/assets/netafuri/";
 // There is writing on the telephone: its picture exists once in each language.
-const file = (key) => base + key + (key.endsWith("-phone") && document.documentElement.lang !== "ja" ? "-" + document.documentElement.lang : "") + ".webp";
+const file = (key) => base + key + (key.endsWith("-phone") ? document.documentElement.dataset.tail || "" : "") + ".webp";
 // Which picture a scene is made of, and whose shadow falls into it.
 const scenes = {
   foot: { room: "wide", shape: "tilt" },

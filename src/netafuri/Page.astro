@@ -1,24 +1,22 @@
 ---
 // 『寝たふり』: a page read with the eyes shut. It is a document of its own, without the frame of the other pages.
-// The same page in three languages: every word comes from copy.js, copy.en.js or copy.ko.js, and pictures with words in them are taken once for each.
 import "./page.css";
-import { copy as ja } from "./copy.js";
-import { copy as en } from "./copy.en.js";
-import { copy as ko } from "./copy.ko.js";
+import { editions } from "./editions.js";
 import Voice from "./Voice.astro";
 import Rows from "./Rows.astro";
 
 const { lang = "ja" } = Astro.props;
-const copy = { ja, en, ko }[lang as "ja" | "en" | "ko"], tail = lang === "ja" ? "" : "-" + lang;
-const here = { ja: "/works/netafuri", en: "/works/netafuri/en", ko: "/works/netafuri/ko" };
-const others = [{ lang: "ja", href: here.ja, name: "日本語" }, { lang: "en", href: here.en, name: "English" }, { lang: "ko", href: here.ko, name: "한국어" }].filter((other) => other.lang !== lang);
+const edition = editions.find((it) => it.lang === lang);
+if (!edition) throw new Error(`Unknown game language: ${lang}`);
+const { copy, tail, href, locale, joint } = edition;
+const others = editions.filter((other) => other.lang !== lang);
 const play = `/games/netafuri?lang=${lang}`; // the game speaks the language of the page
 const full = (path: string) => new URL(path, Astro.site).href;
-const url = full(here[lang as "ja" | "en" | "ko"]);
+const url = full(href);
 const share = full(`/assets/netafuri/share${tail}.jpg`);
 const { gate, peek, phone, ear, still, facts, end, views } = copy;
 
-// Both typefaces, with only the signs this page needs.
+// Chinese uses system Song and Kai faces, as in the game. No font request is needed.
 const strings = (x: unknown): string => (typeof x === "string" ? x : Object.values(x as object).map(strings).join(""));
 const signs = (...x: unknown[]) => encodeURIComponent([...new Set(strings(x))].sort().join(""));
 const font = (family: string, text: string) => `https://fonts.googleapis.com/css2?family=${family}&text=${text}&display=swap`;
@@ -27,37 +25,39 @@ const brush = font(brushes, signs(copy.name, copy.whisper, copy.shut, peek.caugh
 const mincho = font(letters, signs(copy, others.map((other) => other.name)));
 // The names of the other languages, in a typeface that has them.
 const abroad = lang === "ko" ? font("Shippori+Mincho:wght@500", signs("日本語")) : font("Gowun+Batang", signs("한국어"));
+const fonts = lang.startsWith("zh") ? [] : [brush, mincho, abroad];
 const picture = (name: string) => ({ src: `/assets/netafuri/w-${name}.webp`, width: 2560, height: 1440 });
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-tail={tail}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{copy.title}</title>
     <meta name="description" content={copy.description} />
     <link rel="canonical" href={url} />
-    <link rel="alternate" hreflang="ja" href={full(here.ja)} />
-    <link rel="alternate" hreflang="en" href={full(here.en)} />
-    <link rel="alternate" hreflang="ko" href={full(here.ko)} />
-    <link rel="alternate" hreflang="x-default" href={full(here.ja)} />
+    {editions.map((other) => <link rel="alternate" hreflang={other.lang} href={full(other.href)} />)}
+    <link rel="alternate" hreflang="x-default" href={full(editions[0].href)} />
     <meta name="theme-color" content="#060404" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/favicon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Y.M Apps" />
+    <meta property="og:locale" content={locale} />
+    {others.map((other) => <meta property="og:locale:alternate" content={other.locale} />)}
     <meta property="og:title" content={copy.name} />
     <meta property="og:description" content={copy.description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={share} />
+    <meta property="og:image:alt" content={copy.name + " — " + copy.whisper.join(joint)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={brush} />
-    <link rel="stylesheet" href={mincho} />
-    <link rel="stylesheet" href={abroad} />
+    {fonts.length > 0 && <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      {fonts.map((href) => <link rel="stylesheet" href={href} />)}
+    </>}
     <script is:inline>
       // Should the rest of the script never arrive, the page can still be read.
       document.documentElement.classList.add("js", "wait");
@@ -65,6 +65,10 @@ const picture = (name: string) => ({ src: `/assets/netafuri/w-${name}.webp`, wid
     </script>
   </head>
   <body>
+    <script id="cues" type="application/json" is:inline set:html={JSON.stringify({
+      joint, title: copy.title, whisper: copy.whisper, heard: copy.heard, sound: copy.sound,
+      peek, still, end
+    }).replaceAll("<", "\\u003c")} />
     <canvas id="eye" aria-hidden="true"></canvas>
 
     <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-text" hidden>
@@ -110,7 +114,7 @@ const picture = (name: string) => ({ src: `/assets/netafuri/w-${name}.webp`, wid
       </section>
 
       <section class="dark" data-fear=".44" data-pen=".3">
-        <p class="line voice"><Voice text={copy.shut} joint={lang === "ja" ? "" : " "} /></p>
+        <p class="line voice"><Voice text={copy.shut} joint={joint} /></p>
       </section>
 
       <section class="stay" id="peek" data-fear=".30" data-pen=".3">

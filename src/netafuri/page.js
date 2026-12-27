@@ -2,15 +2,12 @@
 // whenever they open there is a room, and it has changed. Scrolling moves the lids.
 import { Eye, PlainEye, clamp, mix, ramp } from "./eye.js";
 import { Night } from "./sound.js";
-import { copy as ja } from "./copy.js";
-import { copy as en } from "./copy.en.js";
-import { copy as ko } from "./copy.ko.js";
 
 const $ = (s) => document.querySelector(s);
 const all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement;
-const copy = { ja, en, ko }[root.lang];
-const whole = (text) => [text].flat().join(root.lang === "ja" ? "" : " "); // a line of several rows, read in one go
+const copy = JSON.parse($("#cues").textContent);
+const whole = (text) => [text].flat().join(copy.joint); // a line of several rows, read in one go
 const state = { started: false, loud: false, weak: matchMedia("(prefers-reduced-motion: reduce)").matches, plain: false, again: false };
 const night = new Night();
 let eye;
@@ -502,14 +499,22 @@ $("#again").addEventListener("click", () => {
   once.clear();
   state.again = true;
   for (const v of views) v.at = v.seen = 0;
-  Object.assign(peek, { stage: 0, seen: 0, tilt: 0, cracked: 0, done: false });
+  // Visibility is measured at the end of a frame. Leave the last scene now,
+  // or the first frame back at the title will trigger its whisper a second time.
+  end.run?.stop();
+  end.stay.in = false;
+  Object.assign(peek, { stage: 0, seen: 0, tilt: 0, cracked: 0, down: false, done: false });
   peek.stay.el.classList.remove("done");
   o.frame = 0;
   still.button.click();
   end.mode = "wait";
   end.links.classList.remove("in");
   end.links.inert = true;
-  for (const box of [peek.out, end.night, end.last]) box.replaceChildren();
+  for (const box of [peek.out, end.night, end.last]) {
+    box.classList.remove("in", "voice", "said");
+    box.replaceChildren();
+  }
+  $("main").focus({ preventScroll: true });
   scrollTo({ top: 0, behavior: "instant" });
 });
 
