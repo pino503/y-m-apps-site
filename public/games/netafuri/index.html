@@ -1423,7 +1423,7 @@ A few characters: Noto Serif JP, (c) 2017-2023 Adobe, SIL Open Font License 1.1,
       <p id="endNote"></p>
       <small id="endStat"></small>
       <button class="main" id="again">もう一度</button>
-      <div class="under"><button id="wholeNight" hidden>もう一晩</button><i hidden></i><button id="reselect" hidden>夜を選ぶ</button><i hidden></i><button id="back">タイトルへ</button></div>
+      <div class="under"><button id="wholeNight" hidden>最初から</button><i hidden></i><button id="reselect" hidden>夜を選ぶ</button><i hidden></i><button id="back">タイトルへ</button></div>
     </div>
  </section>
  <section id="roll" hidden>
@@ -5460,7 +5460,7 @@ const inEnglish={
 'スマホをしまう':'Put the phone away','目が合いそう。':"Our eyes are about to meet.",'寝たふりを続けるなら、離す':"Let go to keep pretending",
 '何かが、こっちを向いた。':'Something turned towards me.',
 '引っ越して、最初の夜。':'My first night in the new place.',
-'起きてるの、ばれた。':"She knows I'm awake.",'今夜は、ほんとに眠れそう。':"I think I can really sleep tonight.",'もう一晩':'One more night',
+'起きてるの、ばれた。':"She knows I'm awake.",'今夜は、ほんとに眠れそう。':"I think I can really sleep tonight.",'最初から':'Start over',
 '長押しで薄目を開ける。':'Hold to peek.','Space 長押しで薄目を開ける。':'Hold Space to peek.','離して寝たふり。':'Let go to pretend to sleep.',
 '足元に、何かが乗った。':'Something landed at my feet.','小さな足音が近づいてくる。':'Little footsteps coming closer.',
 '布団を、ふみふみ。':'Soft paws kneading the covers.','小さく、にゃあ。':'A tiny meow.','布団の中で、ごそごそ。':'Rustling under the covers.',
@@ -5603,7 +5603,7 @@ const inKorean={
 'スマホをしまう':'휴대폰 내려놓기','目が合いそう。':'눈이 마주칠 것 같다.','寝たふりを続けるなら、離す':'계속 자는 척하려면 떼기',
 '何かが、こっちを向いた。':'뭔가가 이쪽을 돌아봤다.',
 '引っ越して、最初の夜。':'이사 온 첫날 밤.',
-'起きてるの、ばれた。':'깨어 있는 걸 들켰다.','今夜は、ほんとに眠れそう。':'오늘 밤은 정말 푹 잘 수 있을 것 같다.','もう一晩':'하룻밤 더',
+'起きてるの、ばれた。':'깨어 있는 걸 들켰다.','今夜は、ほんとに眠れそう。':'오늘 밤은 정말 푹 잘 수 있을 것 같다.','最初から':'처음부터',
 '長押しで薄目を開ける。':'길게 눌러 실눈 뜨기','Space 長押しで薄目を開ける。':'스페이스바를 길게 눌러 실눈 뜨기','離して寝たふり。':'떼면 자는 척해요.',
 '足元に、何かが乗った。':'발치에 뭔가 올라왔다.','小さな足音が近づいてくる。':'작은 발소리가 가까워진다.',
 '布団を、ふみふみ。':'앞발로 이불을 꾹꾹 누르는 소리.','小さく、にゃあ。':'작게 야옹.','布団の中で、ごそごそ。':'이불 속에서 부스럭부스럭.',
@@ -5767,7 +5767,7 @@ const chineseLines={
     "引っ越して、最初の夜。":["搬家后的第一晚。","搬家後的第一晚。"],
     "起きてるの、ばれた。":["装睡被识破了。","裝睡被識破了。"],
     "今夜は、ほんとに眠れそう。":["今晚，真的能睡着了。","今晚，真的能睡著了。"],
-    "もう一晩":["再来一晚","再來一晚"],
+    "最初から":["从头开始","從頭開始"],
     "長押しで薄目を開ける。":["长按，眯起眼睛。","長按，瞇起眼睛。"],
     "Space 長押しで薄目を開ける。":["按住空格键，眯起眼睛。","按住空白鍵，瞇起眼睛。"],
     "離して寝たふり。":["松开，继续装睡。","放開，繼續裝睡。"],
@@ -11836,8 +11836,10 @@ class CatNight {
         word('endWhen','癒し殺しの夜');heading(noticed?'起きてるの、ばれた。':'寝たふり、成功。');
         word('endNote','');word('endStat','');
         $('again').disabled=$('again').hidden=$('back').hidden=false;
-        word('again',retry?'少し前から':'もう一晩');
-        offerNights('reselect');
+        // After a clear the picker is the primary action. It also lets
+        // the player repeat this night without suggesting an extra night.
+        word('again',!noticed?'夜を選ぶ':retry?'少し前から':'最初から');
+        offerNights('reselect',noticed);
         $('wholeNight').hidden=$('wholeNight').nextElementSibling.hidden=!retry;
         $('end').hidden=false;$('end').scrollTop=0;
     }
@@ -12656,7 +12658,11 @@ function bind(){
     };
     $('reload').onclick=()=>location.reload();
     $('begin').onclick=startGame;
-    $('again').onclick=e=>mode==='cat'?startVisit(e):startGame(e);
+    $('again').onclick=e=>{
+        if(mode!=='cat')return startGame(e);
+        if(catNight?.done&&catNight.caught==null)return openNights();
+        return startVisit(e);
+    };
     $('back').onclick=$('leave').onclick=home;$('skip').onclick=seenAll;
     $('pause').onclick=pauseNight;
     $('settings').onclick=$('pauseSettings').onclick=()=>showDialog('prefs');
