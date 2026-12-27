@@ -7957,18 +7957,35 @@ function privateDraft(m){
 const clockText=m=>Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0');
 // The five nights go round. None comes twice before the others have been
 // survived, and a night that was lost stays until it is won.
-const newcomers=[2,3,4];
+// The player must be rescued by the real sister once before the quilt or her voice can betray them.
+const openingNights=[0,1,2];
 function drawNight(){
     if(roving)return 0;
-    if(recall('survived',[]).length>=nights.length&&!finishedStory())return stay;
+    const done=recall('survived',[]);
+    if(done.length>=nights.length&&!finishedStory())return stay;
+    const opening=!done.length&&!finishedStory();
     let bag=recall('bag',[]);
-    if(!Array.isArray(bag)||!bag.length||bag.some(n=>!nights[n])){
-        const last=recall('lastNight',-1),mix_=list=>{for(let i=list.length;i>1;){const j=Math.floor(Math.random()*i--);[list[i],list[j]]=[list[j],list[i]]}return list};
-        bag=mix_(nights.map((_,i)=>i));
-        const first=bag.findIndex(n=>last<0?newcomers.includes(n):n!==last);
-        [bag[0],bag[first]]=[bag[first],bag[0]];
-        storePref('bag',bag);
+    if(Array.isArray(bag)&&bag.length&&bag.every(n=>Number.isInteger(n)&&nights[n])){
+        if(!opening||openingNights.includes(bag[0]))return bag[0];
+        // In an older save, move the first eligible night up without losing the postponed one.
+        const i=bag.findIndex(n=>openingNights.includes(n));
+        if(i>=0){
+            [bag[0],bag[i]]=[bag[i],bag[0]];
+            storePref('bag',bag);
+            return bag[0];
+        }
     }
+    // Choose the opener first, then shuffle only the rest so all four slots are equally likely.
+    bag=nights.map((_,i)=>i);
+    const last=recall('lastNight',-1);
+    const choices=opening?openingNights:bag.filter(n=>n!==last);
+    const first=choices[Math.floor(Math.random()*choices.length)];
+    [bag[0],bag[first]]=[bag[first],bag[0]];
+    for(let i=bag.length-1;i>1;i--){
+        const j=1+Math.floor(Math.random()*i);
+        [bag[i],bag[j]]=[bag[j],bag[i]];
+    }
+    storePref('bag',bag);
     return bag[0];
 }
 // What each of them has done so far, as bits. The things that have not happened yet come first. After all of them it starts anew.
