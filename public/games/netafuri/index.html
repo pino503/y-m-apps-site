@@ -916,6 +916,14 @@ body[data-mode="cat"] .abroad #voices p{left:50%!important;top:clamp(9%,22vh - 1
     transform:translate(-50%,-50%) rotate(-90deg);left:63%;top:50%;width:132%;
     font-size:clamp(13px,4.2vw,24px);
 }
+/* The very last page: it sleeps, and there are a few small words. The choices come after them. */
+#end.waiting :is(.main,.under){visibility:hidden}
+#end.goodnight :is(.main,.under){opacity:var(--choice,0)}
+#end.goodnight:not(.ready) :is(.main,.under){pointer-events:none}
+#end.goodnight #endWhat{font-size:clamp(17px,2.95vh,max(32px,min(2.963vh,2.462vw)));line-height:2;letter-spacing:.09em;margin:0 auto 2.4vh}
+#end.goodnight #endNote{font-size:clamp(14px,2.2vh,max(24px,min(2.222vh,1.846vw)));line-height:1.9;letter-spacing:.07em}
+@media(max-aspect-ratio:6/5){#end.goodnight #endWhat{font-size:clamp(16px,2.3vh,max(24px,min(2.222vh,1.846vw)))}#end.goodnight #endNote{font-size:clamp(14px,1.9vh,max(20px,min(1.852vh,1.538vw)))}}
+@media(max-height:560px) and (min-aspect-ratio:6/5){#end.goodnight #endWhat{font-size:clamp(14px,4.3vh,max(19px,min(1.759vh,1.462vw)));margin-bottom:1.6vh}#end.goodnight #endNote{font-size:clamp(12px,3.5vh,max(15px,min(1.389vh,1.154vw)))}}
 </style>
 <!-- Three.js / Shippori Mincho / Yuji Syuku / Song Myung / Gowun Batang
 The MIT License
@@ -1470,7 +1478,7 @@ return {ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationB
 
 const bundle=Object.create(null);
 async function downloadNight(){
-    const packs=[["74a01c88617506b7d212.bin",3544530,[["bed/flat.webp",45978],["bed/quilt.bin",1472988],["bed/unpacked.webp",60438],["cave/cave.json",3222],["cave/cave.z",382186],["cave/light.webp",56240],["cave/relief.webp",28008],["cave/thumb.webp",31312],["cave/veil.webp",23388],["cave/weave.webp",66188],["empty/day.webp",127454],["empty/dusk.webp",68434],["empty/evening.webp",106258],["empty/gap0.webp",10256],["empty/gap1.webp",10194],["empty/gap2.webp",10202],["empty/gap3.webp",10218],["empty/gap4.webp",10228],["empty/gap5.webp",10166],["empty/gap6.webp",10190],["empty/gap7.webp",10204],["empty/gap8.webp",10160],["guest/alone.mp3",23240],["guest/awake2.mp3",11642],["guest/blood.mp3",25121],["guest/choke.mp3",14150],["guest/cold2.mp3",17911],["guest/cold3.mp3",31390],["guest/comewith.mp3",20419],["guest/feetwarm.mp3",25748],["guest/found.mp3",44764],["guest/freezing.mp3",20733],["guest/helpme.mp3",12896],["guest/howmany.mp3",14150],["guest/icy.mp3",8194],["guest/look.mp3",21673],["guest/looked.mp3",14150],["guest/maybehere.mp3",13209],["guest/moan1.mp3",17598],["guest/moan2.mp3",32644],["guest/moan3.mp3",15404],["guest/morning.mp3",17284],["guest/moved2.mp3",10702],["guest/moveover.mp3",19479],["guest/myface.mp3",31077],["guest/nothere.mp3",11015],["guest/openup.mp3",12896],["guest/pain.mp3",13523],["guest/ready1.mp3",22300],["guest/ready2.mp3",29510],["guest/saw.mp3",12896],["guest/scream2.mp3",22927],["guest/seeme.mp3",14777],["guest/sheep1.mp3",26375],["guest/sheep2.mp3",25121],["guest/sheep3.mp3",24808],["guest/sheep4.mp3",22300],["guest/sheepon.mp3",14463],["guest/six.mp3",35779],["guest/sob.mp3",27315],["guest/stayin.mp3",19165],["guest/still.mp3",19792],["guest/thatwarm.mp3",23240],["guest/thenhere.mp3",16657],["guest/warm.mp3",14150],["guest/wetclothes.mp3",23554],["guest/whereto.mp3",7880],["guest/whyme.mp3",12269],["guest/yourname.mp3",21046],["memories/dent.webp",14922],["memories/hands.webp",16608],["memories/key.webp",21710],["memories/sheet.webp",12478],["memories/sister.webp",20598],["memories/steps.webp",16366],["people/cold-body-c.webp",43156],["people/cold-body-h.webp",86850],["people/cold-c.webp",176896],["people/cold-cloth-c.webp",317424],["people/cold-h.webp",66046]]],["c969d753e825b2cc65a4.bin",3057499,[["people/cold.bin",4161026],["people/her-body-c.webp",31396],["people/her-body-h.webp",71486],["people/her-c.webp",123894],["people/her-cloth-c.webp",385684],["people/her-h.webp",49128]]],["6ed4b8fd8f9a19dfc4ff.bin",3042968,[["people/her.bin",4119640],["people/kid-body-c.webp",31742],["people/kid-body-h.webp",71486],["people/kid-c.webp",131888],["people/kid-cloth-c.webp",286022],["people/kid-h.webp",39496]]],["18adfe2a63afd5322d1b.bin",2948909,[["people/kid.bin",3867824],["people/man-body-c.webp",44928],["people/man-body-h.webp",86800],["people/man-c.webp",229096],["people/man-cloth-c.webp",240648],["people/man-h.webp",51572]]],["150615ebb756962c0388.bin",2366548,[["people/man.bin",3397600],["people/sister-body-c.webp",35164],["people/sister-body-h.webp",71486],["people/sister-c.webp",142582],["people/sister-cloth-c.webp",296142],["people/sister-h.webp",42918]]],["b45214d35ac758c3e973.bin",3269316,[["people/sister.bin",4425360],["people/tall-body-c.webp",38230],["people/tall-body-h.webp",71486],["people/tall-c.webp",180918],["people/tall-cloth-c.webp",314024],["people/tall-h.webp",47412]]],["d6bc43f8616d7f56d07b.bin",4434418,[["people/tall.bin",3467160],["room/albedo.webp",639728],["room/dawn.webp",480516],["room/depth.z",446362],["room/door-c.webp",14696],["room/door.bin",107812],["room/gap.webp",7928],["room/grey.webp",520286],["room/hall.webp",133446],["room/lamp.webp",302752]]],["a30009e0844260a3a151.bin",5230920,[["room/lines.webp",355730],["room/probes.bin",96768],["room/room.json",3700],["room/sky.webp",420124],["sound/bone.json",1920],["sound/bone.mp3",538028],["sound/cradle.mp3",22844],["sound/delight1.mp3",25244],["sound/delight2.mp3",26684],["sound/farewell.mp3",19004],["sound/feet.json",3149],["sound/feet.mp3",614828],["sound/house.json",2099],["sound/house.mp3",1784876],["sound/leaving.mp3",978668],["sound/mew.mp3",8204],["sound/purring.mp3",110204],["sound/raid.json",1518],["sound/raid.mp3",634412]]],["89cbfecf72103ee78b19.bin",2985680,[["sound/title.mp3",942668],["sound/watch-en.mp3",27452],["sound/watch-ko.mp3",19052],["sound/watch-zh.mp3",30644],["focus.mp3",4844],["foley/buzz.mp3",14156],["foley/drag0.mp3",13484],["foley/drag1.mp3",12140],["foley/drag2.mp3",14492],["foley/drip0.mp3",4076],["foley/drip1.mp3",4076],["foley/drip2.mp3",4076],["guest/acting.mp3",22300],["guest/again.mp3",9134],["guest/asleep.mp3",11015],["guest/asleepkid.mp3",10702],["guest/awake.mp3",13523],["guest/boring.mp3",14777],["guest/bye.mp3",14150],["guest/calledher.mp3",19165],["guest/cantsleep.mp3",31390],["guest/closer.mp3",20419],["guest/darkthere.mp3",25435],["guest/daruma.mp3",44870],["guest/darumafast.mp3",14777],["guest/didmove.mp3",15404],["guest/dontmove.mp3",21046],["guest/dontoff.mp3",11642],["guest/dream.mp3",18538],["guest/eyesopen.mp3",15404],["guest/face.mp3",29196],["guest/finallyup.mp3",15717],["guest/friend.mp3",21986],["guest/giggle.mp3",11955],["guest/giggle2.mp3",7253],["guest/glow.mp3",22927],["guest/goodnight.mp3",15090],["guest/hear.mp3",15090],["guest/hearme.mp3",18852],["guest/herelong.mp3",26688],["guest/hey.mp3",17284],["guest/how.mp3",18538],["guest/hum.mp3",226682],["guest/iamit.mp3",18852],["guest/ignore.mp3",17284],["guest/iknow.mp3",22300],["guest/itsme.mp3",14463],["guest/itsme2.mp3",13209],["guest/koronda.mp3",10075],["guest/koronda2.mp3",9134],["guest/korondaw.mp3",11642],["guest/late.mp3",23867],["guest/lids.mp3",21046],["guest/litup.mp3",21046],["guest/mayicome.mp3",20419],["guest/mycold.mp3",13523],["guest/ne.mp3",6940],["guest/noscare.mp3",15717],["guest/nosleep.mp3",19479],["guest/notyet.mp3",20419],["guest/only.mp3",31077],["guest/open2.mp3",9448],["guest/overnow.mp3",17911],["guest/play.mp3",16971],["guest/pretending.mp3",24808],["guest/safe.mp3",16030],["guest/scream.mp3",22927],["guest/shiver.mp3",27942],["guest/shiver2.mp3",23554],["guest/showface.mp3",21673],["guest/sit.mp3",15717],["guest/song.mp3",23554],["guest/sorrykept.mp3",26062],["guest/talk.mp3",21046],["guest/together.mp3",28883],["guest/who.mp3",17598],["guest/why.mp3",16971],["guest/whynotlook.mp3",25748],["shutter.mp3",14924],["voice/away.mp3",26740],["voice/caught.mp3",40637],["voice/cold.mp3",29666],["voice/dawn.mp3",19792],["voice/finally.mp3",40637],["voice/home.mp3",39174],["voice/key.mp3",29300],["voice/late.mp3",27106],["voice/match.mp3",31494],["voice/moved.mp3",18694],["voice/neighbor.mp3",56729],["voice/open.mp3",18694],["voice/replace.mp3",24180],["voice/sleep.mp3",23083],["voice/slow.mp3",34054],["voice/where.mp3",31129],["night.wasm",179977]]]];
+    const packs=[["74a01c88617506b7d212.bin",3544530,[["bed/flat.webp",45978],["bed/quilt.bin",1472988],["bed/unpacked.webp",60438],["cave/cave.json",3222],["cave/cave.z",382186],["cave/light.webp",56240],["cave/relief.webp",28008],["cave/thumb.webp",31312],["cave/veil.webp",23388],["cave/weave.webp",66188],["empty/day.webp",127454],["empty/dusk.webp",68434],["empty/evening.webp",106258],["empty/gap0.webp",10256],["empty/gap1.webp",10194],["empty/gap2.webp",10202],["empty/gap3.webp",10218],["empty/gap4.webp",10228],["empty/gap5.webp",10166],["empty/gap6.webp",10190],["empty/gap7.webp",10204],["empty/gap8.webp",10160],["guest/alone.mp3",23240],["guest/awake2.mp3",11642],["guest/blood.mp3",25121],["guest/choke.mp3",14150],["guest/cold2.mp3",17911],["guest/cold3.mp3",31390],["guest/comewith.mp3",20419],["guest/feetwarm.mp3",25748],["guest/found.mp3",44764],["guest/freezing.mp3",20733],["guest/helpme.mp3",12896],["guest/howmany.mp3",14150],["guest/icy.mp3",8194],["guest/look.mp3",21673],["guest/looked.mp3",14150],["guest/maybehere.mp3",13209],["guest/moan1.mp3",17598],["guest/moan2.mp3",32644],["guest/moan3.mp3",15404],["guest/morning.mp3",17284],["guest/moved2.mp3",10702],["guest/moveover.mp3",19479],["guest/myface.mp3",31077],["guest/nothere.mp3",11015],["guest/openup.mp3",12896],["guest/pain.mp3",13523],["guest/ready1.mp3",22300],["guest/ready2.mp3",29510],["guest/saw.mp3",12896],["guest/scream2.mp3",22927],["guest/seeme.mp3",14777],["guest/sheep1.mp3",26375],["guest/sheep2.mp3",25121],["guest/sheep3.mp3",24808],["guest/sheep4.mp3",22300],["guest/sheepon.mp3",14463],["guest/six.mp3",35779],["guest/sob.mp3",27315],["guest/stayin.mp3",19165],["guest/still.mp3",19792],["guest/thatwarm.mp3",23240],["guest/thenhere.mp3",16657],["guest/warm.mp3",14150],["guest/wetclothes.mp3",23554],["guest/whereto.mp3",7880],["guest/whyme.mp3",12269],["guest/yourname.mp3",21046],["memories/dent.webp",14922],["memories/hands.webp",16608],["memories/key.webp",21710],["memories/sheet.webp",12478],["memories/sister.webp",20598],["memories/steps.webp",16366],["people/cold-body-c.webp",43156],["people/cold-body-h.webp",86850],["people/cold-c.webp",176896],["people/cold-cloth-c.webp",317424],["people/cold-h.webp",66046]]],["c969d753e825b2cc65a4.bin",3057499,[["people/cold.bin",4161026],["people/her-body-c.webp",31396],["people/her-body-h.webp",71486],["people/her-c.webp",123894],["people/her-cloth-c.webp",385684],["people/her-h.webp",49128]]],["6ed4b8fd8f9a19dfc4ff.bin",3042968,[["people/her.bin",4119640],["people/kid-body-c.webp",31742],["people/kid-body-h.webp",71486],["people/kid-c.webp",131888],["people/kid-cloth-c.webp",286022],["people/kid-h.webp",39496]]],["18adfe2a63afd5322d1b.bin",2948909,[["people/kid.bin",3867824],["people/man-body-c.webp",44928],["people/man-body-h.webp",86800],["people/man-c.webp",229096],["people/man-cloth-c.webp",240648],["people/man-h.webp",51572]]],["150615ebb756962c0388.bin",2366548,[["people/man.bin",3397600],["people/sister-body-c.webp",35164],["people/sister-body-h.webp",71486],["people/sister-c.webp",142582],["people/sister-cloth-c.webp",296142],["people/sister-h.webp",42918]]],["b45214d35ac758c3e973.bin",3269316,[["people/sister.bin",4425360],["people/tall-body-c.webp",38230],["people/tall-body-h.webp",71486],["people/tall-c.webp",180918],["people/tall-cloth-c.webp",314024],["people/tall-h.webp",47412]]],["d6bc43f8616d7f56d07b.bin",4434418,[["people/tall.bin",3467160],["room/albedo.webp",639728],["room/dawn.webp",480516],["room/depth.z",446362],["room/door-c.webp",14696],["room/door.bin",107812],["room/gap.webp",7928],["room/grey.webp",520286],["room/hall.webp",133446],["room/lamp.webp",302752]]],["a30009e0844260a3a151.bin",5230920,[["room/lines.webp",355730],["room/probes.bin",96768],["room/room.json",3700],["room/sky.webp",420124],["sound/bone.json",1920],["sound/bone.mp3",538028],["sound/cradle.mp3",22844],["sound/delight1.mp3",25244],["sound/delight2.mp3",26684],["sound/farewell.mp3",19004],["sound/feet.json",3149],["sound/feet.mp3",614828],["sound/house.json",2099],["sound/house.mp3",1784876],["sound/leaving.mp3",978668],["sound/mew.mp3",8204],["sound/purring.mp3",110204],["sound/raid.json",1518],["sound/raid.mp3",634412]]],["646b5d0fb45f91ab47f2.bin",2985866,[["sound/title.mp3",942668],["sound/watch-en.mp3",27452],["sound/watch-ko.mp3",19052],["sound/watch-zh.mp3",30644],["focus.mp3",4844],["foley/buzz.mp3",14156],["foley/drag0.mp3",13484],["foley/drag1.mp3",12140],["foley/drag2.mp3",14492],["foley/drip0.mp3",4076],["foley/drip1.mp3",4076],["foley/drip2.mp3",4076],["guest/acting.mp3",22300],["guest/again.mp3",9134],["guest/asleep.mp3",11015],["guest/asleepkid.mp3",10702],["guest/awake.mp3",13523],["guest/boring.mp3",14777],["guest/bye.mp3",14150],["guest/calledher.mp3",19165],["guest/cantsleep.mp3",31390],["guest/closer.mp3",20419],["guest/darkthere.mp3",25435],["guest/daruma.mp3",44870],["guest/darumafast.mp3",14777],["guest/didmove.mp3",15404],["guest/dontmove.mp3",21046],["guest/dontoff.mp3",11642],["guest/dream.mp3",18538],["guest/eyesopen.mp3",15404],["guest/face.mp3",29196],["guest/finallyup.mp3",15717],["guest/friend.mp3",21986],["guest/giggle.mp3",11955],["guest/giggle2.mp3",7253],["guest/glow.mp3",22927],["guest/goodnight.mp3",15090],["guest/hear.mp3",15090],["guest/hearme.mp3",18852],["guest/herelong.mp3",26688],["guest/hey.mp3",17284],["guest/how.mp3",18538],["guest/hum.mp3",226682],["guest/iamit.mp3",18852],["guest/ignore.mp3",17284],["guest/iknow.mp3",22300],["guest/itsme.mp3",14463],["guest/itsme2.mp3",13209],["guest/koronda.mp3",10075],["guest/koronda2.mp3",9134],["guest/korondaw.mp3",11642],["guest/late.mp3",23867],["guest/lids.mp3",21046],["guest/litup.mp3",21046],["guest/mayicome.mp3",20419],["guest/mycold.mp3",13523],["guest/ne.mp3",6940],["guest/noscare.mp3",15717],["guest/nosleep.mp3",19479],["guest/notyet.mp3",20419],["guest/only.mp3",31077],["guest/open2.mp3",9448],["guest/overnow.mp3",17911],["guest/play.mp3",16971],["guest/pretending.mp3",24808],["guest/safe.mp3",16030],["guest/scream.mp3",22927],["guest/shiver.mp3",27942],["guest/shiver2.mp3",23554],["guest/showface.mp3",21673],["guest/sit.mp3",15717],["guest/song.mp3",23554],["guest/sorrykept.mp3",26062],["guest/talk.mp3",21046],["guest/together.mp3",28883],["guest/who.mp3",17598],["guest/why.mp3",16971],["guest/whynotlook.mp3",25748],["shutter.mp3",14924],["voice/away.mp3",26740],["voice/caught.mp3",40637],["voice/cold.mp3",29666],["voice/dawn.mp3",19792],["voice/finally.mp3",40637],["voice/home.mp3",39174],["voice/key.mp3",29300],["voice/late.mp3",27106],["voice/match.mp3",31494],["voice/moved.mp3",18694],["voice/neighbor.mp3",56729],["voice/open.mp3",18694],["voice/replace.mp3",24180],["voice/sleep.mp3",23083],["voice/slow.mp3",34054],["voice/where.mp3",31129],["night.wasm",180412]]]];
     const sizes=packs.map(([,n])=>n), total=sizes.reduce((a,b)=>a+b,0);
     let done=0;
     const progress=()=>{ $('status').textContent=say_('読み込み中')+(abroad()?' ':'　')+Math.floor(100*done/total)+'%' };
@@ -5454,6 +5462,7 @@ const inEnglish={
 '反対のほっぺにも。':'And the other cheek.',
 'みゃあ……':'Meeow…',
 '布団から、重みが消えた。':'The weight lifts from the covers.',
+'最後まで寝たふりをしてくれて、\nありがとうございました。':'Thank you for pretending to sleep\nall the way to the end.','今夜は、ゆっくり眠ってください。':'Sleep well tonight.',
 '寝たふり、成功。':"She thinks I'm asleep.",
 '……行っちゃった。':'…She left.',
 
@@ -5471,6 +5480,7 @@ const inEnglish={
 'スマホをしまう':'Put the phone away','目が合いそう。':"Our eyes are about to meet.",'寝たふりを続けるなら、離す':"Let go to keep pretending",
 '何かが、こっちを向いた。':'Something turned towards me.',
 '引っ越して、最初の夜。':'My first night in the new place.',
+'目を閉じるのが遅かった。':'I shut my eyes too late.','指を離すのが早かった。':'I let go too soon.','Space を離すのが早かった。':'I let go of Space too soon.','指を離すのが遅かった。':'I let go too late.','Space を離すのが遅かった。':'I let go of Space too late.','こわくて、息が荒くなった。':'I was scared and breathing hard.','薄目で見ていて、目が合った。':'I was peeking, and our eyes met.','スマホの光が漏れていた。':'Light was leaking from my phone.',
 '起きてるの、ばれた。':"She knows I'm awake.",'今夜は、ほんとに眠れそう。':"I think I can really sleep tonight.",'最初から':'Start over',
 '長押しで薄目を開ける。':'Hold to peek.','Space 長押しで薄目を開ける。':'Hold Space to peek.','離して寝たふり。':'Let go to pretend to sleep.',
 '足元に、何かが乗った。':'Something landed at my feet.','小さな足音が近づいてくる。':'Little footsteps coming closer.',
@@ -5597,6 +5607,7 @@ const inKorean={
 '反対のほっぺにも。':'반대쪽 볼에도.',
 'みゃあ……':'야아옹……',
 '布団から、重みが消えた。':'이불이 가벼워졌다.',
+'最後まで寝たふりをしてくれて、\nありがとうございました。':'끝까지 자는 척해 주셔서\n감사합니다.','今夜は、ゆっくり眠ってください。':'오늘 밤은 푹 주무세요.',
 '寝たふり、成功。':'자는 척 성공.',
 '……行っちゃった。':'……가 버렸다.',
 
@@ -5614,6 +5625,7 @@ const inKorean={
 'スマホをしまう':'휴대폰 내려놓기','目が合いそう。':'눈이 마주칠 것 같다.','寝たふりを続けるなら、離す':'계속 자는 척하려면 떼기',
 '何かが、こっちを向いた。':'뭔가가 이쪽을 돌아봤다.',
 '引っ越して、最初の夜。':'이사 온 첫날 밤.',
+'目を閉じるのが遅かった。':'눈을 너무 늦게 감았다.','指を離すのが早かった。':'손을 너무 일찍 뗐다.','Space を離すのが早かった。':'Space에서 손을 너무 일찍 뗐다.','指を離すのが遅かった。':'손을 너무 늦게 뗐다.','Space を離すのが遅かった。':'Space에서 손을 너무 늦게 뗐다.','こわくて、息が荒くなった。':'무서워서 숨이 거칠어졌다.','薄目で見ていて、目が合った。':'실눈으로 보다가 눈이 마주쳤다.','スマホの光が漏れていた。':'핸드폰 불빛이 새고 있었다.',
 '起きてるの、ばれた。':'깨어 있는 걸 들켰다.','今夜は、ほんとに眠れそう。':'오늘 밤은 정말 푹 잘 수 있을 것 같다.','最初から':'처음부터',
 '長押しで薄目を開ける。':'길게 눌러 실눈 뜨기','Space 長押しで薄目を開ける。':'스페이스바를 길게 눌러 실눈 뜨기','離して寝たふり。':'떼면 자는 척해요.',
 '足元に、何かが乗った。':'발치에 뭔가 올라왔다.','小さな足音が近づいてくる。':'작은 발소리가 가까워진다.',
@@ -5755,6 +5767,8 @@ const chineseLines={
     "反対のほっぺにも。":["另一边也蹭蹭。","另一邊也蹭蹭。"],
     "みゃあ……":["喵……","喵……"],
     "布団から、重みが消えた。":["被子上忽然一轻。","被子上忽然一輕。"],
+    "最後まで寝たふりをしてくれて、\nありがとうございました。":["谢谢你一直装睡到最后。","謝謝你一直裝睡到最後。"],
+    "今夜は、ゆっくり眠ってください。":["今晚，好好睡一觉吧。","今晚，好好睡一覺吧。"],
     "寝たふり、成功。":["装睡成功。","裝睡成功。"],
     "……行っちゃった。":["……走了。","……走了。"],
     "それでも、寝たふりを続ける":["还是要继续装睡","還是要繼續裝睡"],
@@ -5778,6 +5792,14 @@ const chineseLines={
     "寝たふりを続けるなら、離す":["想继续装睡就松手","想繼續裝睡就放開"],
     "何かが、こっちを向いた。":["有什么东西转过来了。","有什麼東西轉過來了。"],
     "引っ越して、最初の夜。":["搬家后的第一晚。","搬家後的第一晚。"],
+    "目を閉じるのが遅かった。":["闭眼闭得太晚了。","閉眼閉得太晚了。"],
+    "指を離すのが早かった。":["手指松开得太早了。","手指放開得太早了。"],
+    "Space を離すのが早かった。":["空格键松开得太早了。","空白鍵放開得太早了。"],
+    "指を離すのが遅かった。":["手指松开得太晚了。","手指放開得太晚了。"],
+    "Space を離すのが遅かった。":["空格键松开得太晚了。","空白鍵放開得太晚了。"],
+    "こわくて、息が荒くなった。":["太害怕，呼吸变急了。","太害怕，呼吸變急了。"],
+    "薄目で見ていて、目が合った。":["眯着眼偷看时，对上了视线。","瞇著眼偷看時，對上了視線。"],
+    "スマホの光が漏れていた。":["手机的光漏出去了。","手機的光漏出去了。"],
     "起きてるの、ばれた。":["装睡被识破了。","裝睡被識破了。"],
     "今夜は、ほんとに眠れそう。":["今晚，真的能睡着了。","今晚，真的能睡著了。"],
     "最初から":["从头开始","從頭開始"],
@@ -10900,8 +10922,9 @@ function underQuilt(t){
     return {x:-.86+.52*a+.87*b-.78*c+.18*d,
         depth:6.947-1.42*a-1.294*b-1.014*c-.48*d,step:spring};
 }
-function kittenPose(t,caught,calm,peeked=-9,extra=0,heard=false){
-    if(caught==null&&t>=34.41)return carriedHome(t,calm);
+function kittenPose(t,caught,calm,peeked=-9,extra=0,heard=false,asleep=false){
+    // Once it lies on its back everything has settled but its breath, its toes and its tail, and they go on for as long as one likes.
+    if(caught==null&&t>=34.41&&!asleep)return carriedHome(t,calm);
     const r=(a,b)=>ramp(a,b,t),b=(a,w)=>exp(-(((t-a)/w)**2)),h=(a,b,c,d)=>r(a,b)*(1-r(c,d));
     const V=visiting,age=caught==null?-1:t-caught,seen=age>=0;
     const breath=sin(t*2.81+.19*sin(2.17*t)),sway=sin(1.21*t);
@@ -11147,7 +11170,7 @@ class CatNest {
             tips:{value:[vec(),vec()]},tuck:{value:new T.Vector2()},
             sec:{value:0},bulge:{value:new T.Vector4()},rise:{value:0},pop:{value:0},dip:{value:0},
             page:{value:this.target.texture},texel_:{value:new T.Vector2()},
-            opening:{value:1},strength:{value:1},near:{value:0},alarm:{value:new T.Vector2()},ring:{value:new T.Vector4(0,0,0,0)},
+            opening:{value:1},strength:{value:1},near:{value:0},alarm:{value:new T.Vector2()},
         };
         const plane=(fragmentShader)=>new T.ShaderMaterial({uniforms:this.u,depthTest:false,depthWrite:false,
             vertexShader:'varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader});
@@ -11165,6 +11188,8 @@ class CatNest {
         back.frustumCulled=false;back.renderOrder=-3;this.scene.add(back);
         this.cloth(false);this.cover=this.cloth(true);
         this.finish=plane(CatNest.finishShader);
+        // Laid over the shut lids of the other nights, which show through where these are shut.
+        Object.assign(this.finish,{transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor});
     }
     cloth(cover){
         const material=new T.ShaderMaterial({uniforms:this.u,defines:{COVER:cover?1:0},side:T.DoubleSide,
@@ -11382,7 +11407,6 @@ class CatNest {
         uniform vec2 texel_;
         uniform float opening,strength,near,sec,warm;
         uniform vec2 alarm;
-        uniform vec4 ring;
         varying vec2 st;
         float noise(vec2 xy){vec3 p=fract(xy.xyx*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
         void main(){
@@ -11397,25 +11421,23 @@ class CatNest {
             c=mix(cold*.57,c,warm)*(1.-(.79-.28*warm)*off)*strength;
             float u=abs(p.y+.037*p.x*p.x);
             float lid=1.-smoothstep(-.065,.067,u-opening*(.626-.561*p.x*p.x)+.058);
+            lid*=smoothstep(0.,.05,opening);
             vec3 dark=vec3(.012,.017,.032)+.013*(1.-edge);
-            float radius=length((st-ring.xy)*vec2(texel_.y/texel_.x,1.));
-            dark+=vec3(.596,.617,.63)*ring.w*exp(-pow(abs(radius-ring.z)*142.,2.));
-            // A fine trace of the nest through closed lids, like the room.
-            float hint=1.-smoothstep(.06,.41,opening);
-            vec3 edged=abs(texture2D(page,st+d*1.36).rgb-texture2D(page,st-d*1.36).rgb);
-            dark+=hint*(.044*c+.091*min(vec3(.7),edged));
+            // Nothing of the kitten comes through closed lids. What is behind them is drawn by lids.js.
+            float seen=lid+(1.-lid)*smoothstep(.004,.12,opening);
             // At the pillow the same heartbeat darkens the corners until
             // she recognises what is coming towards her.
             float fear=alarm.x*(1.-warm),pulse=alarm.y*fear;
             float rim=smoothstep(.05,.36,edge+.028*pulse);
             c*=1.-(.24*fear+.31*pulse)*rim;
             dark+=vec3(.062,.018,.011)*fear*(.69+.31*rim);
-            vec3 rgb=mix(dark,c,lid)+vec3(.048,.005,.003)*pulse*rim;
-            rgb+=(noise(gl_FragCoord.xy+floor(sec*19.))-.5)*.016;
-            gl_FragColor=vec4(rgb,1.);
+            vec3 rgb=c*lid+dark*(seen-lid)+vec3(.048,.005,.003)*pulse*rim*seen;
+            rgb+=(noise(gl_FragCoord.xy+floor(sec*19.))-.5)*.016*seen;
+            gl_FragColor=vec4(rgb,seen);
         }`;
-    draw(t,caught,open,options,peeked,wait=0,heard=false){
-        const p=kittenPose(t,caught,options.reduced,peeked,wait,heard),f=this.frame,[w,h]=f.size;
+    // light: how much of the picture there is. asleep: the last one of all, where it sleeps on, and there are words beside it.
+    draw(t,caught,open,options,peeked,wait=0,heard=false,{light=1,asleep=false}={}){
+        const p=kittenPose(t,caught,options.reduced,peeked,wait,heard,asleep),f=this.frame,[w,h]=f.size;
         const a=w/h,u=this.u,c=this.camera;
         const size=this.detail*Math.min(1,Math.sqrt((coarse.matches?1400000:2650000)/(w*h)));
         this.target.setSize(Math.ceil(w*size),Math.ceil(h*size));
@@ -11424,7 +11446,7 @@ class CatNest {
         const turnOver=side?exp(-(((t-29.14)/.591)**2)):0;
         const portrait=options.reduced?0:ramp(.99,.45,a);
         const leave=p.carried,come=leave?.follow||0,back=leave?.turn||0,hug=leave?.lift||0;
-        const away=p.seen?0:ramp(34.32,37.32,t);
+        const away=p.seen||asleep?0:ramp(34.32,37.32,t);
         const rise=1-ramp(25.69,28.22,t),peek=p.pop;
         const mood=ramp(visiting.reveal,5.62,t);
         u.warm.value=mood;
@@ -11439,12 +11461,12 @@ class CatNest {
         const watch=leave?.watch||0,near=leave?.near||0;
         const catLens=mix(zoom*(1.095-.083*p.touch),Math.max(.562,.904/a)+.025*back,away);
         const walkLens=mix(Math.max(.457,.615/a),Math.max(.596,.701/a),near);
-        const lens=mix(mix(catLens,walkLens,watch),Math.max(.399,.374/a),hug);
+        const lens=mix(mix(catLens,walkLens,watch),Math.max(.399,.374/a),hug)*(asleep?1+.33*ramp(1.,1.5,a):1);
         // Make room for the same results as in the bedroom: beside the
         // subject in landscape, below the subject in portrait.
         const end=p.seen?visiting.rest:visiting.rescued;
-        const result=(p.seen||leave)?ramp(end-.34,end+.91,t):0;
-        const right=result*(a>=1.2?(p.seen?.13:.201):0),above=result*(a<1.2?.166:0);
+        const result=asleep?1:(p.seen||leave)?ramp(end-.34,end+.91,t):0;
+        const right=result*(a>=1.2?(p.seen?.13:asleep?.155:.201):0),above=result*(a<1.2?.166:0);
         c.aspect=a;c.fov=Math.atan(lens)*360/PI;
         if(right||above)c.setViewOffset(w,h,-right*w,above*h,w,h);
         else c.clearViewOffset();
@@ -11461,7 +11483,7 @@ class CatNest {
         u.extent.value.set(Math.min(lens*a,1.31,height*Math.max(a,.627)),height);
         u.aim.value.set(-c.rotation.y*(1-.55*back+.50*watch)-2*right*u.extent.value.x,
             c.rotation.x*(1-.32*come)-2*above*height);
-        u.guest.value.set(ramp(45.31,46.51,t),near,(leave?.cup||0)*(1-ramp(50.84,51.54,t)),hug);
+        u.guest.value.set(asleep?0:ramp(45.31,46.51,t),near,(leave?.cup||0)*(1-ramp(50.84,51.54,t)),hug);
         u.face.value.copy(p.face);u.chest.value.copy(p.chest);u.hip.value.copy(p.hip);u.side_.value=side;
         for(const [i,v] of p.feet.entries()){
             const q=v.where;
@@ -11470,7 +11492,7 @@ class CatNest {
         u.rise.value=rise;u.pop.value=peek;u.dip.value=p.press;
         u.bulge.value.set(p.face.x,-p.face.z,p.burrow,0);
         u.opening.value=open*(1-(options.reduced?0:.258)*press);
-        u.strength.value=options.brightness*.0103;u.near.value=Math.max(p.touch,press*.79);
+        u.strength.value=options.brightness*.0103*light;u.near.value=Math.max(p.touch,press*.79);
         u.sec.value=t;
         this.cat.group.visible=t>4.15;
         this.cat.exposure.value=.06+.94*ramp(4.167,4.867,t);
@@ -11654,6 +11676,20 @@ class UnpackedRoom {
 // game's. What happens when she is caught is a surprise, not a sixth defeat.
 let catNight=null,endedHere='';
 const finishedStory=()=>endedHere||recall('ended','');
+// How often in a row she was found out here. Kept for this tab, too, for those who cannot save.
+let caughtHere=0;
+const timesCaught=()=>Math.max(caughtHere,+recall('foundOut',0)||0);
+// Why she was found out, in one line. The ordinary nights say it, too.
+function foundBecause(why,early){
+    const hand=coarse.matches;
+    return why===8?early?hand?'指を離すのが早かった。':'Space を離すのが早かった。':'目を閉じるのが遅かった。':
+        why===9?hand?'指を離すのが遅かった。':'Space を離すのが遅かった。':
+        why===12?'こわくて、息が荒くなった。':
+        why===7?'薄目で見ていて、目が合った。':'スマホの光が漏れていた。';
+}
+// After the hug: the picture goes dark, only the purring is left, and then it sleeps on its back next to her pillow, for as long as
+// one likes to look. The words beside it are for whoever has played this far. In seconds since the night was over.
+const goodnight={dusk:2.9,dark:5.1,turn:5.9,wake:6.2,lit:8.9,thanks:8.3,sleep:10.1,choose:11.7,ready:12.5};
 class CatNight {
     constructor(){
         this.nest=new CatNest(stage.f,stage.figures);
@@ -11665,11 +11701,23 @@ class CatNight {
         this.near=false;this.beside=false;this.surprise=null;this.late=false;
         this.lastCry=-Infinity;
         this.done=false;this.purr=null;this.peeked=-9;this.wasHeld=false;
+        this.farewell(null);
+        this.shut=this.early=false;
         word('spoken','');
-        this.nest.u.ring.value.w=0;this.nest.u.alarm.value.set(0,0);
+        this.seenFor=0;this.nest.u.alarm.value.set(0,0);
     }
     dispose(){
+        this.farewell(null);
         this.room.leave(this.nest);this.room.wall.dispose();this.room.outline.dispose();this.nest.dispose();
+    }
+    // Behind shut lids there is only the room as she remembers it, and what can be heard,
+    // as in the other nights. The kitten is there for open eyes.
+    paint(t,caught,open,peeked,wait=0,heard=false,dt=0){
+        if(open>.05)this.seenFor+=dt;
+        else if(this.seenFor){stage.lids.fresh=ramp(.15,.7,this.seenFor);this.seenFor=0}
+        if(open<.17)stage.show(gameState,{...mind,aperture:0},options);
+        return open>.004?this.nest.draw(t,caught,open,options,peeked,wait,heard):
+            kittenPose(t,caught,options.reduced,peeked,wait,heard);
     }
     restHelp(){
         const upper=coarse.matches?'上を長押しで、':'Space を長押しで、';
@@ -11719,19 +11767,24 @@ class CatNight {
         }
     }
     onDuvet(company,v,now){
-        if(v.beat>=6)return;
         const s=this.nest.sleeper;
         s.under(company);
         if(v.beat<5)this.room.hide(company,v,now);
         s.room(company,stage.f.camera.aspect);
         this.room.outline.draw(s);
     }
-    // The five flinches, the phone and each of the four close looks use the
+    // The five flinches, the phone and each of the close looks use the
     // main game's input state. Only a resolved outcome hands over to advance().
     play(dt,input){
         advanceDream(dt,input,eventSound);
         const s=gameState,d=mind,v=visit,g=attention;
         const then=this.time,t=this.time=v.shown,held=g.action===1;
+        // Letting go too soon and never closing them end in the same way.
+        if(!v.noticed){
+            const pressed=g.struggle&&g.squeezing;
+            this.early=!!(this.shut&&g.struggle&&!pressed);
+            this.shut=!!(pressed||g.struggle&&this.shut);
+        }
         if(held&&!this.wasHeld&&t>visiting.clear&&t<12.35&&t-this.peeked>1.65)this.peeked=t;
         this.wasHeld=held;
         if(v.noticed&&t>=visiting.reveal&&this.caught==null)this.caught=t;
@@ -11741,9 +11794,8 @@ class CatNight {
         }
         if(v.beat>=6){
             if(!this.beside){
-                this.beside=true;this.room.leave(this.nest);
+                this.beside=true;
                 if(!v.noticed)this.open=0;
-                this.nest.u.ring.value.w=0;
                 sound.still();
             }
             if(v.beat===7){
@@ -11756,10 +11808,10 @@ class CatNight {
                 this.advance(0);return;
             }
             this.quality(dt);
-            const glimpse=.52+.075*sin(1.71*t)+.21*ramp(23.17,23.6,t)*(1-ramp(24.88,25.71,t))+.15*ramp(27.4,29.7,t)*(1-ramp(32.3,33.1,t));
-            const target=ramp(17.91,18.72,t)*(g.squeezing?.008:Math.max(glimpse,d.aperture*1.06));
+            // What is on the screen is what counts: her eyes are shut unless she opens them or they open by themselves.
+            const target=ramp(17.91,18.72,t)*(g.squeezing?0:d.aperture*1.06);
             this.open+= (clamp(target)-this.open)*(1-exp(-dt*(g.squeezing?24:16)));
-            const p=this.nest.draw(t,null,this.open,options,this.peeked);
+            const p=this.paint(t,null,this.open,this.peeked,0,false,dt);
             this.foley(then,t,p);
             for(const [at,line] of [[18.34,'小さな寝息。'],[22.06,'耳元で、ごろごろ。'],
                 [24.12,'手の甲を、ちょん。'],[27.86,'ころん。'],[31.1,'小さな寝息。'],[36.88,'耳元で、かすかに鳴いた。'],
@@ -11781,20 +11833,10 @@ class CatNight {
             // Blinking here must not jump back to the wide view of the bed.
             let p;
             if(!phone){
-                const {ring,alarm}=this.nest.u;
-                alarm.value.set(ramp(.28,.67,g.fear)*(options.reduced?.32:1),exp(-4.6*d.beatAge));
-                ring.value.w=0;
-                if(options.lines&&this.open<.23){
-                    const e=stage.lines.at(s.elapsed).at(-1);
-                    if(e&&e.age<e.life){
-                        const a=e.age/e.life;
-                        ring.value.set(.5+.41*clamp(e.p[0]/Math.max(.32,e.p[2]),-1,1),
-                            .376+.077*e.p[2],.015+a*e.reach*.174,e.level*sin(PI*a)*(1-a));
-                    }
-                }
+                this.nest.u.alarm.value.set(ramp(.28,.67,g.fear)*(options.reduced?.32:1),exp(-4.6*d.beatAge));
                 this.quality(dt);
                 stage.pocket.amount.value=0;
-                p=this.nest.draw(t,this.caught,this.open,options,this.peeked,v.wait,!!v.safe);
+                p=this.paint(t,this.caught,this.open,this.peeked,v.wait,!!v.safe,dt);
             }else{
                 p=kittenPose(t,this.caught,options.reduced,this.peeked,v.wait,!!v.safe);
                 stage.show(s,d,options);
@@ -11820,10 +11862,12 @@ class CatNight {
         }
     }
     redraw(){
+        if(this.after!==null)return this.sleepOn(0);
         const blink=this.surprise;
-        this.nest.draw(blink?blink.when:this.time,blink?null:this.caught,this.open,options,this.peeked,visit.wait,!!visit.safe);
+        this.paint(blink?blink.when:this.time,blink?null:this.caught,this.open,this.peeked,visit.wait,!!visit.safe);
     }
     advance(dt){
+        if(this.after!==null)return this.sleepOn(dt);
         this.quality(dt);
         if(this.surprise){
             const blink=this.surprise,a=blink.age+=dt;
@@ -11834,7 +11878,7 @@ class CatNight {
         const then=this.time,t=this.time+=dt,noticed=this.caught!=null;
         this.open=noticed?ramp(22.37,22.85,t):
             mix(this.open,1,1-exp(-dt*5.53));
-        const p=this.nest.draw(t,this.caught,this.open,options,this.peeked);
+        const p=this.paint(t,this.caught,this.open,this.peeked);
         if(this.done)return;
         this.foley(then,t,p);
         // Speech follows the same brush strokes and reading direction as the
@@ -11860,12 +11904,14 @@ class CatNight {
         // Reuse the main results screen. All that the save keeps of this night is that it is over,
         // which takes the notice of it off the title. Do not roll the main story's credits a second time.
         if(!noticed)storePref('moved',true);
+        // Every time she is found out, the next try is a little more patient.
+        caughtHere=noticed?Math.min(9,timesCaught()+1):0;storePref('foundOut',caughtHere);
         const retry=noticed&&lensState.chapter>0;
         $('hud').hidden=true;
         $('end').classList.toggle('clear',!noticed);$('end').classList.remove('mirrored');
         document.body.dataset.end=noticed?'lost':'dawn';
         word('endWhen','癒し殺しの夜');heading(noticed?'起きてるの、ばれた。':'寝たふり、成功。');
-        word('endNote','');word('endStat','');
+        word('endNote',noticed?foundBecause(visit.noticed,this.early):'');word('endStat','');
         $('again').disabled=$('again').hidden=$('back').hidden=false;
         // After a clear the picker is the primary action. It also lets
         // the player repeat this night without suggesting an extra night.
@@ -11873,6 +11919,53 @@ class CatNight {
         offerNights('reselect',noticed);
         $('wholeNight').hidden=$('wholeNight').nextElementSibling.hidden=!retry;
         $('end').hidden=false;$('end').scrollTop=0;
+        if(!noticed)this.farewell(0);
+    }
+    // The choices keep their place from the beginning, but there is nothing to choose before the last word.
+    farewell(after){
+        this.after=after;this.rest=0;this.hurried=false;
+        const end=$('end');
+        end.classList.toggle('waiting',after!==null);end.classList.remove('goodnight','ready');
+        for(const id of ['endWhen','endWhat','endNote'])$(id).style.opacity='';
+        end.style.removeProperty('--choice');
+    }
+    // Whoever has seen it need not wait. The same thing happens, only faster.
+    hurry(){if(this.after!==null&&this.after<goodnight.choose)this.hurried=true}
+    sleepOn(dt){
+        const G=goodnight,end=$('end'),then=this.after,t=this.after+=dt*(this.hurried&&then<G.choose?5:1);
+        const asleep=t>=G.turn;
+        if(then<G.turn&&asleep){
+            // Its own sleep starts here, on its back already.
+            this.rest=0;end.classList.add('goodnight');
+            word('endWhen','');heading('最後まで寝たふりをしてくれて、\nありがとうございました。');word('endNote','今夜は、ゆっくり眠ってください。');
+        }
+        if(!asleep){
+            this.time+=dt;
+            const light=1-ramp(G.dusk,G.dark,t);
+            this.nest.draw(this.time,this.caught,this.open,options,this.peeked,0,false,{light});
+            for(const id of ['endWhen','endWhat'])$(id).style.opacity=light;
+        }else{
+            const past=this.rest;this.rest+=dt;
+            this.nest.draw(33.2+this.rest,null,1,options,-9,0,false,{light:ramp(G.wake,G.lit,t),asleep:true});
+            $('endWhat').style.opacity=ramp(G.thanks,G.thanks+1.5,t);$('endNote').style.opacity=ramp(G.sleep,G.sleep+1.5,t);
+            end.style.setProperty('--choice',ramp(G.choose,G.ready,t));
+            // A quick second tap must not land on a choice that has only just appeared.
+            end.classList.toggle('waiting',t<G.choose);end.classList.toggle('ready',t>=G.ready);
+            this.breathe(past,this.rest);
+        }
+        if(this.purr&&sound.ctx){
+            const {level,low,pan}=this.purr,at=sound.ctx.currentTime;
+            level.gain.setTargetAtTime(.17+.12*ramp(G.dusk,G.turn,t)-.10*ramp(G.lit,G.lit+7,t),at,.35);
+            low.frequency.setTargetAtTime(2900,at,.3);pan.pan.setTargetAtTime(asleep?.16:.05,at,.4);
+        }
+    }
+    // Small breaths, one with every rise of its belly: the same clock as rollOver().
+    breathe(then,now){
+        const b=sound,a=b.ctx;if(!a)return;
+        const turn=s=>Math.floor((2.09*(33.2+s)+.11*sin(3.61*(33.2+s)))/PI-.5),n=turn(now);
+        if(n===turn(then))return;
+        const out=n%2===0,to=b.spot([.16,.02,.42],a.currentTime,{wet:.08,low:out?6200:7600});
+        b.grain(b.one(out?'myOut':'myIn'),to,a.currentTime,out?.30:.46,out?1.62:1.78,{up:.12,down:.3,length:out?1.05:.85});
     }
     foley(then,t,p){
         const b=sound,a=b.ctx;
@@ -11880,7 +11973,7 @@ class CatNight {
         const rustle=(at,id,level,x,rate,span,low=3900,depth=0)=>{
             if(!crosses(at))return;
             const spot=depth?[x*bedUnit,-.10,depth*bedUnit]:[x,-.12,.26];
-            if(t<visiting.turn)stage.lines.stamp(gameState.elapsed,id,spot,0,rate,null,level);
+            if(mode==='play')stage.lines.stamp(gameState.elapsed,id,spot,0,rate,null,level);
             if(a)b.grain(id,b.spot(spot,a.currentTime,{wet:.19,low}),a.currentTime,level,rate,{up:.024,down:.083,length:span});
         };
         // No paws, purring or voice to identify her in the dark. Alternating
@@ -11998,7 +12091,7 @@ async function startVisit(event){
             await stage.f.gpu.compileAsync(scene,camera);
         }
         catNight.reset();
-        engine.soften(+options.reduced);
+        engine.soften(+options.reduced);engine.bear(timesCaught());
         begin(retry?null:(Math.random()*4294967295)>>>0,options.easy,options.auto,-1,newFlat);
         if(retry){
             // Restore the sound cursor as well. Do not replay every footfall
@@ -12755,6 +12848,7 @@ function bind(){
     for(const event of ['blur','focus','resize'])window.addEventListener(event,dismiss);
     document.addEventListener('visibilitychange',dismiss);
     $('wholeNight').onclick=startVisit;
+    $('end').addEventListener('pointerdown',()=>catNight?.hurry());
     $('revisit').onclick=$('reselect').onclick=$('pickNight').onclick=openNights;
     for(const b of $('nights').children)b.onclick=pickNight;
     $('nights').onkeydown=e=>{
@@ -12820,7 +12914,7 @@ function bind(){
             if(dialog)closeDialog();else pauseNight();
         }else if(mode==='cat'&&!dialog&&!pausing){
             if(e.code==='KeyP'&&!e.repeat)pauseNight();
-
+            else if(!e.repeat&&['Space','Enter'].includes(e.code))catNight?.hurry();
         }else if(accessible()){
             if(keyMode(e)){e.preventDefault();if(!e.repeat){sight.clear();sight.set(e.code,{mode:keyMode(e)})}}
             if(roams()&&turnKeys.includes(e.code)){e.preventDefault();gaze.keys.add(e.code)}
@@ -12833,9 +12927,9 @@ function bind(){
         if(document.hidden){
             clearControls();pauseNight();
             if(mode==='title'){sound.stop();soundTest=-1}
-            if(mode==='rush'||mode==='morning'||mode==='title'||leaving.on)sound.suspend();
+            if(mode==='rush'||mode==='morning'||mode==='title'||leaving.on||catNight?.done)sound.suspend();
         }else{
-            if(mode==='rush'||mode==='morning'||(mode==='title'||leaving.on)&&sound.ctx)soundOn();
+            if(mode==='rush'||mode==='morning'||(mode==='title'||leaving.on||catNight?.done)&&sound.ctx)soundOn();
             if(mode==='title'){$('listen').disabled=false;word('tryLabel','左右の音を確かめる')}
             refreshTime();
         }
