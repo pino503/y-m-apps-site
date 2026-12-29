@@ -40,17 +40,17 @@
 <div id="town" hidden>
  <div class="street"><canvas id="street-art" height="124" aria-hidden="true"></canvas>
   <button class="store-front" data-shop="0" aria-label="アプリ工房に入る。アプリ" style="left:0%"><span class="store-name">アプリ工房</span></button>
-  <button class="store-front" data-shop="1" aria-label="ゲーム屋に入る。ゲーム" style="left:25%"><span class="store-name">ゲーム屋</span></button>
-  <button class="store-front" data-shop="2" aria-label="スタンプ郵便局に入る。スタンプ" style="left:50%"><span class="store-name">スタンプ郵便局</span></button>
-  <button class="store-front" data-shop="3" aria-label="港の本屋さんに入る。note記事" style="left:75%"><span class="store-name">港の本屋さん</span></button>
-
+  <button class="store-front" data-shop="1" aria-label="ゲーム屋に入る。ゲーム" style="left:20%"><span class="store-name">ゲーム屋</span></button>
+  <button class="store-front" data-shop="2" aria-label="スタンプ郵便局に入る。スタンプ" style="left:40%"><span class="store-name">スタンプ郵便局</span></button>
+  <button class="store-front" data-shop="3" aria-label="港の本屋さんに入る。note記事" style="left:60%"><span class="store-name">港の本屋さん</span></button>
+  <button class="store-front" data-shop="4" aria-label="U.R.A.調査室に入る。怪談の報告" style="left:80%"><span class="store-name">U.R.A.調査室</span></button>
  </div>
  <div class="shop-controls">
   <button id="go-left" aria-label="左の店に移動"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
   <button id="enter-shop" aria-live="polite"><b>A</b><span></span></button>
   <button id="go-right" aria-label="右の店に移動"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
  </div>
- <div class="town-map" role="group" aria-label="移動先"><button aria-label="アプリ工房へ歩く。アプリ" title="アプリ工房（アプリ）" data-walk="0"><i></i></button><button aria-label="ゲーム屋へ歩く。ゲーム" title="ゲーム屋（ゲーム）" data-walk="1"><i></i></button><button aria-label="スタンプ郵便局へ歩く。スタンプ" title="スタンプ郵便局（スタンプ）" data-walk="2"><i></i></button><button aria-label="港の本屋さんへ歩く。note記事" title="港の本屋さん（note記事）" data-walk="3"><i></i></button><button id="map-fish" aria-label="釣り桟橋へ" title="釣り桟橋"><canvas width="32" height="22"></canvas></button></div>
+ <div class="town-map" role="group" aria-label="移動先"><button aria-label="アプリ工房へ歩く。アプリ" title="アプリ工房（アプリ）" data-walk="0"><i></i></button><button aria-label="ゲーム屋へ歩く。ゲーム" title="ゲーム屋（ゲーム）" data-walk="1"><i></i></button><button aria-label="スタンプ郵便局へ歩く。スタンプ" title="スタンプ郵便局（スタンプ）" data-walk="2"><i></i></button><button aria-label="港の本屋さんへ歩く。note記事" title="港の本屋さん（note記事）" data-walk="3"><i></i></button><button aria-label="U.R.A.調査室へ歩く。怪談の報告" title="U.R.A.調査室（怪談の報告）" data-walk="4"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path fill-rule="evenodd" d="M3 1h6v1h2v2h1v5h-1v1h1v1h2v2h1v2h-3v-1h-1v-2H9v-1H3v-1H1V3h2zm1 2v1H3v4h1v1h5V8h1V4H9V3z"/></svg></button><button id="map-fish" aria-label="釣り桟橋へ" title="釣り桟橋"><canvas width="32" height="22"></canvas></button></div>
 </div>
 <button class="cat" title="ぴのくん" aria-label="ぴのくんをジャンプさせる"><canvas width="26" height="30" id="pino"></canvas></button>
 </div>
@@ -62,8 +62,8 @@
  <button id="walk" class="flex"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill="#489692" d="M0 14h20v2H0zm2-2h16v2H2"/><path fill="#223e48" d="M5 14v-3h1V8H5V7h1V4H5V3h2V2h2V1h2v1h2v1h2v1h-1v3h1v1h-1v3h1v3z"/><path fill="#f5634e" d="M6 3h8v1H6zm1 5h6v2H7zm-1 4h8v2H6z"/><path fill="#fff9dc" d="M7 10h6v2H7z"/><path fill="#ffbd38" d="M8 5h4v2H8zM2 5h3v1H2zm13 0h3v1h-3z"/></svg><span>港町を歩く</span></button>
  <button id="fish" class="flex"><canvas width="32" height="22" aria-hidden="true"></canvas><span>釣りに行く</span></button>
 
-<span id="how-to">4軒を巡ると、絵はがきが届きます。</span>
- <button id="passport" class="flex" aria-haspopup="dialog"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg><span>旅の手帳</span><b>0/4</b></button>
+<span id="how-to">5つ集めると、絵はがきが届きます。</span>
+ <button id="passport" class="flex" aria-haspopup="dialog"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg><span>旅の手帳</span><b>0/5</b></button>
 </div>
 <section id="works" class="works layout">
 <div class="pages">
@@ -108,13 +108,40 @@
 <div id="saved-notes" hidden><span><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/></svg>しおり</span><div></div></div>
 <details id="note-all"><summary><span class="flex"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg>note記事一覧<span id="total-notes"></span></span><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary><div class="all-list"></div></details>
 <section id="ura" aria-labelledby="ura-title">
+<div class="trip-links">
+ <button class="flex" id="ura-return"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>港町へ戻る</button>
+ <button class="trip-status flex" id="ura-status" aria-haspopup="dialog"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2zm0 0v14"/></svg><span></span></button>
+</div>
  <div class="book-heading">
-  <canvas id="investigator" width="42" height="36" role="img" aria-label="黄色い帽子と調査員コートを着て、虫眼鏡を持つぴのくん"></canvas>
-  <h2 class="label" id="ura-title">U.R.A.への報告</h2>
+  <h2 class="label" id="ura-title"><svg aria-hidden="true" viewBox="0 0 18 16" shape-rendering="crispEdges"><path fill="#b26144" d="M0 1h7v2h11v12H0z"/><path fill="#fff6d6" d="M2 4h14v9H2z"/><path fill="#efaa55" d="M0 6h18v8H0z"/><path fill="#b14d3d" d="M11 8h5v2h-5z"/></svg>U.R.A.調査室</h2>
   <a class="notelink flex" href="https://ura-archive.jp/user/1224" target="_blank" rel="noopener">PINOの調査員ページ <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
+ <div class="shopfront">
+  <div class="shelf-side">
+   <canvas id="archive-scene" width="180" height="78" role="img" aria-label="月明かりの調査室でぴのくんが虫眼鏡を構えている。壁には赤い糸で結んだ写真、机には赤い電話"></canvas>
+   <div class="folders" role="group" aria-label="調査ファイルを選ぶ"></div>
+   <div class="shelf-base">
+    <button id="file-prev" aria-label="前の報告"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <b id="archive-counter"></b>
+    <button id="file-next" aria-label="次の報告"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+   </div>
+  </div>
+  <div class="paper file-sheet">
+   <div aria-live="polite" aria-atomic="true">
+    <div class="file-meta"><span id="file-no"></span>調査報告書<strong>収蔵済</strong></div>
+    <h3 id="file-title"></h3>
+    <dl class="file-fields">
+     <div><dt>調査員</dt><dd>PINO</dd></div>
+     <div><dt>手がかり</dt><dd id="file-clue"></dd></div>
+    </dl>
+   </div>
+   <a id="read-file" class="cta" target="_blank" rel="noopener">U.R.A.で読む <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+ </div>
+ <details id="report-all">
+  <summary><span>報告一覧<span id="report-count"></span></span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
  <div class="reports">
-  <a href="https://ura-archive.jp/story/1631" target="_blank" rel="noopener">
+  <a data-subject="tv" data-clue="閉局後に残ったテープ" href="https://ura-archive.jp/story/1631" target="_blank" rel="noopener">
    <svg aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges">
     <path fill="#393347" d="M6 1h2v2H6zm2 2h2v2H8zm8-2h2v2h-2zm-2 2h2v2h-2zm-4 2h4v2h-4zM1 7h22v14h-3v2h-3v-2H7v2H4v-2H1z"/>
     <path fill="#bb6542" d="M2 8h20v11H2z"/><path fill="#29273d" d="M3 9h14v9H3z"/><path fill="#90a7ad" d="M4 10h12v7H4z"/>
@@ -122,7 +149,7 @@
    </svg>
    三分間の砂嵐 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
   </a>
-  <a href="https://ura-archive.jp/story/1367" target="_blank" rel="noopener">
+  <a data-subject="phone" data-clue="十二月二十九日の居酒屋" href="https://ura-archive.jp/story/1367" target="_blank" rel="noopener">
    <svg aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges">
     <path fill="#482b3c" d="M5 5h14v1h2v2h2v5h-7v-3H8v3H1V8h2V6h2zm2 9v-3h3v2h4v-2h3v3h2v3h2v5H3v-5h2v-3z"/>
     <path fill="#ce5147" d="M5 6h14v1h2v2h1v3h-5V9H7v3H2V9h1V7h2zm3 7h1v1h6v-1h1v2h2v3h2v2H4v-2h2v-3h2z"/>
@@ -130,7 +157,7 @@
    </svg>
    着信音 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
   </a>
-  <a href="https://ura-archive.jp/story/1236" target="_blank" rel="noopener">
+  <a data-subject="sleep" data-clue="動かせる身体の一部" href="https://ura-archive.jp/story/1236" target="_blank" rel="noopener">
    <svg aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges">
     <path fill="#302f4b" d="M1 9h3v4h2v-2h5v2h8v2h1v-4h3v11h-3v-3H4v3H1z"/><path fill="#fbebcd" d="M5 13h5v2H5z"/>
     <path fill="#689aad" d="M10 14h8v1h2v2H4v-1h6z"/><path fill="#95d0cd" d="M11 14h3v3h-3z"/>
@@ -139,6 +166,7 @@
    金縛りの解き方 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
   </a>
  </div>
+ </details>
 </section>
 </section>
 <div class="layout below" id="harbor-end">
@@ -229,7 +257,8 @@
  <div id="stamps"><button data-place="0" class="seal seal-0"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 1h18v11H1zm2 2v7h14V3zM8 12h4v2h4v1H4v-1h4z"/><path d="M6 4h2v1H6v1H5v1h1v1h2v1H6V8H4V5h2zm6 0h2v1h2v3h-2v1h-2V8h2V7h1V6h-1V5h-2zm-2 0h1v3h-1v2H9V6h1z"/></svg></span><b>アプリ工房</b></button>
 <button data-place="1" class="seal seal-1"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M3 3h5v1h4V3h5v2h1v2h1v6h-1v1h-3v-1h-1v-1h-1v-1H7v1H6v1H5v1H2v-1H1V7h1V5h1zM5 5v2H3v2h2v2h2V9h2V7H7V5zm10 1v2h2V6zm-3 2v2h2V8z"/></svg></span><b>ゲーム屋</b></button>
 <button data-place="2" class="seal seal-2"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M1 2h18v13H1zm2 2v1h2v1h2v1h2v1h2V7h2V6h2V5h2V4zm0 3v6h14V7h-2v1h-2v1h-2v1H9V9H7V8H5V7z"/></svg></span><b>スタンプ郵便局</b></button>
-<button data-place="3" class="seal seal-3"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M0 4h2V2h6v1h4V2h6v2h2v10h-7v1H7v-1H0zm3 0v8h5v1h1V5H7V4zm14 0h-4v1h-2v8h1v-1h5z"/><path d="M4 6h3v1H4zm0 3h3v1H4zm9-3h3v1h-3zm0 3h3v1h-3z"/></svg></span><b>港の本屋さん</b></button></div>
+<button data-place="3" class="seal seal-3"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M0 4h2V2h6v1h4V2h6v2h2v10h-7v1H7v-1H0zm3 0v8h5v1h1V5H7V4zm14 0h-4v1h-2v8h1v-1h5z"/><path d="M4 6h3v1H4zm0 3h3v1H4zm9-3h3v1h-3zm0 3h3v1h-3z"/></svg></span><b>港の本屋さん</b></button>
+<button data-place="4" class="seal seal-4"><span class="seal-face"><svg aria-hidden="true" viewBox="0 0 20 18" shape-rendering="crispEdges" fill="currentColor"><path fill-rule="evenodd" d="M5 0h7v1h2v2h1v7h-1v1h1v1h2v2h2v3h-3v-1h-2v-2h-2v-1H5v-1H3v-2H2V3h1V1h2zm1 2v1H5v1H4v5h1v1h1v1h5v-1h1V9h1V4h-1V3h-1V2z"/><path d="M7 4h3v1H8v1H7v2H6V5h1z"/></svg></span><b>U.R.A.調査室</b></button></div>
  <section id="postcard" hidden>
   <div class="card-options"><h3>お礼の絵はがき</h3><button id="flip-time"></button></div>
   <canvas width="1200" height="1000" id="souvenir" role="img" aria-label="PINOからのお礼の絵はがき"></canvas>

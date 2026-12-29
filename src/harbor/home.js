@@ -1,3 +1,4 @@
+import { setupArchive } from "./archive.js";
 import works from "./works.json";
 import notes from "./notes.json";
 import data from "./details.json";
@@ -211,7 +212,7 @@ function windowpane(g,c,x,y,w,h){
  r(x,y+Math.floor(h*.4),w,1,c.glass);r(x+Math.floor(w/2),y,1,h,c.glass);
  r(x-2,y+h+1,w+4,2,c.wood3)
 }
-function waterfront(g,w,day,t,n){
+function waterfront(g,w,day,t,hasLetter){
  const c=colors(day),r=pen(g);
  skySea(g,w,c,day,84,t);
  paintMonthSky(g,w,day,t,eventToday(),"title");
@@ -237,14 +238,44 @@ function waterfront(g,w,day,t,n){
  for(const i of [w*.313,w*(w<200?.737:.69),w*.807]){
   const k=Math.round(i);r(k,100,5,8,c.wood);r(k,101,3,6,c.wood2);r(k-1,99,7,2,c.wood3);r(k-1,102,7,2,c.wall)
  }
- // a little gull on the bollard and a folded letter once the four seals are collected
+ // a little gull on the bollard and a folded letter once the postcard is unlocked
  tile(g,Math.round((w<200?.737:.69)*w)-3,92,['......ww..','.....wbwyy','.....www..','.wwwwww...','..ssww....','...www....','....y.....'],{w:egg,b:ink,y:peach,s:'#96b3b8'});
- if(n===4)tile(g,Math.round(.81*w)-3,92,['wwwwwwwwww','w.wwwwww.w','ww..ww..ww','wwww..wwww','wwwwwwwwww','wwwwwwwwww','wwwwwwwwww'],{w:egg,'.':red})
+ if(hasLetter)tile(g,Math.round(.81*w)-3,92,['wwwwwwwwww','w.wwwwww.w','ww..ww..ww','wwww..wwww','wwwwwwwwww','wwwwwwwwww','wwwwwwwwww'],{w:egg,'.':red})
 }
 
 
+// The records office looks out over the water through a brass observatory dome.
+function archiveOffice(g,c,day,t){
+ const r=pen(g),wall=day?'#526387':'#383c61',roof=day?'#287682':'#284763';
+ const copper=day?'#eb9b5d':'#cd7e59',gold='#ffda85',trim=day?'#82ccc0':'#50848d';
+ // Dome, ribs, lantern and weather vane.
+ r(49,23,2,13,c.dark);r(49,24,10,4,c.reds[1]);r(49,24,7,1,c.reds[2]);
+ r(45,29,10,6,c.dark);r(46,30,8,4,gold);r(49,30,2,4,c.dark);
+ for(let j=0;j<12;j++){
+  const half=Math.round(Math.sqrt(1-((11-j)/12)**2)*35);
+  const y=34+2*j;
+  r(50-half,y,2*half,2,c.dark);r(52-half,y,2*half-4,2,roof);
+  for(const k of [-.91,-.53,0,.53,.91])r(49+Math.round(half*k),y,2,2,k<0?trim:c.blues[1]);
+ }
+ r(10,57,80,6,c.dark);r(10,57,80,2,copper);r(12,59,76,1,gold);
+ r(14,63,72,38,wall);r(14,64,72,3,c.dark);
+ for(const x of [15,81]){r(x,65,4,34,c.blues[0]);r(x,65,1,33,copper)}
+ // Arched transom, gilded windows and a map with red pins.
+ r(56,69,21,3,c.dark);r(59,67,15,3,copper);r(62,68,9,2,gold);
+ r(21,71,31,23,c.dark);r(22,72,29,21,copper);r(23,73,27,19,day?c.light:gold);
+ r(25,75,23,15,day?'#fff0c1':'#efa567');
+ for(const [x,y] of [[26,76],[39,77],[32,82]]){
+  r(x,y,7,7,egg);r(x+1,y+2,5,1,c.wood2);r(x+1,y+4,3,1,c.wood2);r(x+2,y-1,2,2,red);
+ }
+ r(20,93,33,2,c.dark);r(20,93,33,1,copper);
+ for(const x of [24,76]){
+  r(x-3,43,7,9,c.dark);r(x-2,44,5,7,gold);r(x,44,1,7,c.wood);
+  r(x-2,47,5,1,c.wood);
+ }
+ if(t%24<6)tile(g,32,36,['..w..','..w..','wwgww','..w..','..w..'],{w:egg,g:gold})
+}
 function mainStreet(g,day,t,seen){
- const c=colors(day),r=pen(g),w=400;
+ const c=colors(day),r=pen(g),w=streetWidth;
  skySea(g,w,c,day,77,t,true);
  paintMonthSky(g,w,day,t,eventToday(),"town");
  r(0,94,w,3,c.wood3);r(0,97,w,7,c.wood);
@@ -259,12 +290,12 @@ function mainStreet(g,day,t,seen){
  // 02. Cabinet arcade with a checkerboard parapet
  // 03. Harbour post with a tiled gable and letterbox
  // 04. Bookshop with second-floor flat and striped canopy
- for(let i=0;i<4;i++){
+ for(let i=0;i<stores.length;i++){
   g.save();g.translate(i*100,0);
-  const pal=[c.greens,c.blues,c.reds,c.greens][i];
+  const pal=[c.greens,c.blues,c.reds,c.greens,c.blues][i];
   r(11,102,79,3,c.wood2);r(14,53,72,50,c.wall);r(14,53,6,50,c.wood2);r(82,55,4,48,c.wood2);
   r(14,99,72,4,c.wood);r(14,97,72,2,c.wood3);
-  if(i===0||i===2){
+  if(i===archiveIndex){archiveOffice(g,c,day,t)}else if(i===0||i===2){
    r(23,32,9,18,c.wood);r(24,33,6,16,c.wood2);r(22,30,11,4,c.wood);r(22,30,11,1,c.wood3);
    if(!i)for(let f=0;f<3;f++){
     const a=(t+f*10)%30;r(25+Math.floor(a/5),28-a,4,2,c.cloud)
@@ -290,7 +321,7 @@ function mainStreet(g,day,t,seen){
    sailAwning(g,c,10,60,16,pal)
   }
   // Entry and the shared, interchangeable shop signs
-  sign(g,c,i,50,i===1?49:46);
+  if(i!==archiveIndex)sign(g,c,i,50,i===1?49:46);
   r(56,71,21,32,c.wood);r(58,72,17,30,c.dark);r(59,73,15,27,pal[1]);
   r(60,75,13,14,c.glass);r(61,76,11,12,c.light);r(66,76,1,12,c.glass);r(61,82,11,1,c.glass);
   r(60,91,3,2,c.sun);r(56,101,21,2,c.wood3);r(55,103,23,1,c.wood);
@@ -301,7 +332,7 @@ function mainStreet(g,day,t,seen){
     tile(g,x+4,82,['.w..w.','wwwwww','w.ww.w','.wwww.','w....w'],{w:j?c.reds[2]:c.greens[2]});
     r(x,90,14,2,k[2]);r(x+4,89,2,2,c.sun);r(x+9,90,2,1,c.white);r(x+5,94,4,2,c.dark)
    }
-  }else{
+  }else if(i!==archiveIndex){
    windowpane(g,c,23,74,26,17);
    if(i===0){
     r(26,79,12,10,c.dark);r(27,80,10,7,pal[1]);r(29,82,5,1,c.white);r(29,84,2,1,c.white);
@@ -330,7 +361,7 @@ function strideAt(x){return Math.floor(x/12)%2}
 function paintTown(g,w,day,t,x,offset,walking,flip,seen){
  g.save();g.translate(-offset,0);
  mainStreet(g,day,t,seen);
- portDecor(g,400,day,t,true);
+ portDecor(g,streetWidth,day,t,true);
  const r=pen(g);r(x-10,110,20,2,colors(day).wood2);
  const step=strideAt(x);
  littlePino(g,x-13,81-(walking?step:0),walking?step+2:t%36===32?1:0,flip);
@@ -577,8 +608,10 @@ const items=works.map(a=>{
  $('.gallery').append(el);
  return {el,a};
 });
-const districts=[{"name":"港の商店街","nav":"作品一覧","hash":"#works"},{"name":"アプリ工房","nav":"アプリ","ask":"アプリをのぞいていく？","hash":"#apps"},{"name":"ゲーム屋","nav":"ゲーム","ask":"どのゲームで遊ぶ？","hash":"#games"},{"name":"スタンプ郵便局","nav":"スタンプ","ask":"LINEスタンプを見ていく？","hash":"#stickers"},{"name":"港の本屋さん","nav":"note記事","ask":"noteの記事を読んでいく？","hash":"#writings"}];
+const districts=[{"name":"港の商店街","nav":"作品一覧","hash":"#works"},{"name":"アプリ工房","nav":"アプリ","ask":"アプリをのぞいていく？","hash":"#apps"},{"name":"ゲーム屋","nav":"ゲーム","ask":"どのゲームで遊ぶ？","hash":"#games"},{"name":"スタンプ郵便局","nav":"スタンプ","ask":"LINEスタンプを見ていく？","hash":"#stickers"},{"name":"港の本屋さん","nav":"note記事","ask":"noteの記事を読んでいく？","hash":"#writings"},
+ {name:"U.R.A.調査室",nav:"怪談の報告",ask:"怪談の報告を読んでいく？",hash:"#ura"}];
 const stores=districts.slice(1);
+const bookshopIndex=3,archiveIndex=4,lastShop=stores.length-1,streetWidth=stores.length*100;
 const shops=stores.map(s=>s.name);
 const categoryByHash=hash=>districts.slice(0,4).findIndex(d=>d.hash===hash);
 const buttons=Array.from(document.querySelectorAll('[data-filter]'));
@@ -697,30 +730,44 @@ const dlg=$('#manual'),cat=$('.cat'),picker=$('#selection');
 let index=0;
 const labels=['','アプリ','ゲーム','スタンプ'];
 
-const town=$('#town'),pass=$('#logbook'),saveKey='ym-port-stamps-v3',motion=matchMedia('(prefers-reduced-motion: reduce)');
-let place=0,seen=new Set(),tick=0,px=66,facing=true,shift=0,cardDay=true,paperLast=null;
+const town=$('#town'),pass=$('#logbook'),saveKey='ym-port-stamps-v4',motion=matchMedia('(prefers-reduced-motion: reduce)');
+let place=0,tick=0,px=66,facing=true,shift=0,cardDay=true,paperLast=null;
 const doors=[...document.querySelectorAll('[data-shop]')], seals=[...document.querySelectorAll('[data-place]')],mapKeys=[...document.querySelectorAll('[data-walk]')];
 const dayNow=()=>document.documentElement.hasAttribute('data-paper');
-try{const saved=JSON.parse(localStorage.getItem(saveKey)||'[]');if(Array.isArray(saved))seen=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<4))}catch{$('#memory').hidden=false}
+// Keep the old book intact. Four stamps earned *after* the upgrade never unlock a card early.
+function readStamps(key,limit){
+ try{
+  const ids=JSON.parse(localStorage.getItem(key)||'[]');
+  if(Array.isArray(ids))return ids.filter(i=>Number.isInteger(i)&&i>=0&&i<limit)
+ }catch{$('#memory').hidden=false}
+ return []
+}
+const oldStamps=new Set(readStamps('ym-port-stamps-v3',4));
+const previousReward=oldStamps.size===4;
+const seen=new Set([...oldStamps,...readStamps(saveKey,seals.length)]);
+const hasPostcard=()=>previousReward||seen.size===seals.length;
 function badges(){
- const done=seen.size===4;
- $('#passport b').textContent=seen.size+'/4';
+ const done=seen.size===seals.length,unlocked=hasPostcard();
+ const progress=seen.size+'/'+seals.length;
+ $('#passport b').textContent=progress;
  $('#passport span').textContent=done?'絵はがき':'旅の手帳';
  $('#passport').classList.toggle('complete',done);
- $('#letter').hidden=!done||$('.title').hidden;
+ $('#letter').hidden=!unlocked||$('.title').hidden;
  $('#instructions').hidden=done;
- if(!done)$('#instructions').textContent='工房、ゲーム屋、郵便局で作品をひとつずつ開いて、港の本屋さんでnote記事をのぞいてね。4つ集めると、お礼の絵はがきが届きます。';
- $('#postcard').hidden=!done;
+ if(!done)$('#instructions').textContent=previousReward
+  ?'これまでの絵はがきはそのまま。U.R.A.調査室で報告を開くと、最後のスタンプが押されます。'
+  :'工房、ゲーム屋、郵便局で作品をひとつずつ開き、本屋さんでnote、U.R.A.調査室で報告一覧を開いてね。5つ集めると絵はがきが届きます。';
+ $('#postcard').hidden=!unlocked;
  seals.forEach((b,i)=>{
   b.dataset.earned=seen.has(i);
   b.setAttribute('aria-label',shops[i]+'（'+stores[i].nav+'）'+(seen.has(i)?' 訪問済み':' 未訪問')+'。お店へ行く')
  });
  for(const b of document.querySelectorAll('.trip-status')){
   b.classList.toggle('complete',done);
-  b.querySelector('span').textContent=done?'絵はがきを見る':(b.id==='book-status'&&!seen.has(3)?'旅の手帳':'スタンプ')+' '+seen.size+'/4';
-  b.setAttribute('aria-label',done?'絵はがきを見る':'スタンプ '+seen.size+'/4。旅の手帳を見る')
+  b.querySelector('span').textContent=done?'絵はがきを見る':(b.id==='book-status'&&!seen.has(bookshopIndex)?'旅の手帳':'スタンプ')+' '+progress;
+  b.setAttribute('aria-label',done?'絵はがきを見る':'スタンプ '+progress+'。旅の手帳を見る')
  }
- $('#how-to').textContent=town.hidden?(picker.hidden?(done?'4軒を巡った記念に、絵はがきが届きました。':'4軒を巡ると、絵はがきが届きます。'):(place===2?'A で開く　B で町へ':'左右で選ぶ　A で開く　B で町へ')):'左右で歩く　A で入る　B で戻る';
+ $('#how-to').textContent=town.hidden?(picker.hidden?(done?'5つ集めた記念に、絵はがきが届きました。':previousReward?'U.R.A.調査室に新しいスタンプがあります。':'5つ集めると、絵はがきが届きます。'):(place===2?'A で開く　B で町へ':'左右で選ぶ　A で開く　B で町へ')):'左右で歩く　A で入る　B で戻る';
  $('#walk span').textContent=town.hidden?(picker.hidden?'港町を歩く':'港町へ戻る'):'タイトルへ';
  if(!pier.hidden)pierLabels()
 }
@@ -728,8 +775,8 @@ function award(i){
  if(seen.has(i))return;
  seen.add(i);try{localStorage.setItem(saveKey,JSON.stringify([...seen]))}catch{$('#memory').hidden=false}
  badges();
- if(seen.size===4)playFX('reward');else playFX('stamp',1+i*.03);
- const el=i===3?$('#book-status'):$('.serial');
+ if(seen.size===seals.length)playFX('reward');else playFX('stamp',1+i*.03);
+ const el=i===archiveIndex?$('#ura-status'):i===bookshopIndex?$('#book-status'):$('.serial');
  if(!motion.matches)el.animate([{transform:'scale(1)'},{transform:'scale(1.12) rotate(-4deg)'},{transform:'scale(1)'}],{duration:500,delay:150});
 }
 let lastWalkTime=0,walkFrame=0,lastTap=-Infinity,alternatePaw=false;
@@ -745,7 +792,7 @@ function paint(){
  const frame=still?0:tick;
  if(!pier.hidden){paintPier(w,day,frame);return}
  if(town.hidden){
-  const main=face.getContext('2d');waterfront(main,w,day,frame,seen.size);portDecor(main,w,day,frame,false);
+  const main=face.getContext('2d');waterfront(main,w,day,frame,hasPostcard());portDecor(main,w,day,frame,false);
  }else{
   const target=66+100*place;
   const dir=Math.sign(target-px);
@@ -771,7 +818,7 @@ function paint(){
   if(walking&&!walkFrame)walkFrame=requestAnimationFrame(walkAgain);
   if(!walking)lastWalkTime=0;
 
-  shift=Math.max(0,Math.min(400-w,px-w/2));
+  shift=Math.max(0,Math.min(streetWidth-w,px-w/2));
   paintTown(scene.getContext('2d'),w,day,frame,px,shift,walking,facing,seen);
   doors.forEach((b,i)=>{
    b.style.width=(95/w*100)+'%';b.style.left=((i*100-shift+5)/w*100)+'%';
@@ -797,7 +844,7 @@ function setKeys(){
 }
 function showTown(i=0,instant=false){
  if(!pier.hidden)leavePier(false);
- const go=(i+4)%4;
+ const go=(i+stores.length)%stores.length;
  const wrap=i<0||i>=stores.length;
  if(town.hidden||instant||wrap){
   px=66+go*100;
@@ -820,10 +867,13 @@ function teleport(i){
 }
 function goInside(i){
  place=i;
- if(i===3){
-  showTown(3,true);
-  if(location.hash!=='#writings')location.hash='writings';
-  $('#writings').scrollIntoView({behavior:'instant'});$('#return-town').focus({preventScroll:true});award(3);return
+ if(i===bookshopIndex||i===archiveIndex){
+  showTown(i,true);
+  const {hash}=stores[i];
+  if(location.hash!==hash)location.hash=hash;
+  $(hash).scrollIntoView({behavior:'instant'});
+  $(i===archiveIndex?'#ura-return':'#return-town').focus({preventScroll:true});
+  award(i);return
  }
  pick(works.findIndex(a=>a.cat===i+1))
 }
@@ -842,8 +892,8 @@ function pick(n){
 }
 function step(delta){
  if(!pier.hidden){goFromPier(delta);return}
- if(!town.hidden&&((place===3&&delta>0)||(place===0&&delta<0))){enterPier();return}
- if(picker.hidden){showTown(town.hidden?(delta>0?0:3):place+delta);return}
+ if(!town.hidden&&((place===lastShop&&delta>0)||(place===0&&delta<0))){enterPier();return}
+ if(picker.hidden){showTown(town.hidden?(delta>0?0:lastShop):place+delta);return}
  const group=lineup();if(group.length>1)pick(group[(group.indexOf(index)+delta+group.length)%group.length])
 }
 function genre(delta){
@@ -872,7 +922,7 @@ const postcards = [
  {
   id:'seaside', name:'海辺',
   draw(g,day){
-   waterfront(g,224,day,2,4);
+   waterfront(g,224,day,2,true);
    portDecor(g,224,day,2,false);
    littlePino(g,47,80);
   },
@@ -945,7 +995,7 @@ function souvenir(){
 }
 function openPass(){
  playFX('paper');stopLine();refreshRecord();badges();pass.showModal();pass.scrollTop=0;
- if(seen.size===4){
+ if(hasPostcard()){
   cardDay=dayNow();
   souvenir();
   document.fonts.ready.then(()=>{if(pass.open)souvenir()});
@@ -980,19 +1030,22 @@ $('#save-card').onclick=()=>{
 };
 
 $('#walk').onclick=()=>{if(!pier.hidden){leavePier();return}if(town.hidden)teleport(place);else toTitle()};
-$('#passport').onclick=$('.serial').onclick=$('#book-status').onclick=$('#letter').onclick=openPass;
+$('#passport').onclick=$('.serial').onclick=$('#book-status').onclick=$('#ura-status').onclick=$('#letter').onclick=openPass;
 $('#shut').onclick=()=>pass.close();
 pass.addEventListener('keydown',e=>{if(e.key==='b'||e.key==='B'){e.stopPropagation();pass.close()}});
 pass.onclick=e=>{if(e.target!==pass)return;const r=pass.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pass.close()};
 $('#to-town').onclick=()=>{const i=shops.findIndex((s,i)=>!seen.has(i));teleport(i===-1?place:i)};
-$('#return-town').onclick=()=>teleport(3);
+$('#return-town').onclick=()=>teleport(bookshopIndex);
+$('#ura-return').onclick=()=>teleport(archiveIndex);
 $('#enter-shop').onclick=()=>goInside(place);$('#go-left').onclick=()=>step(-1);$('#go-right').onclick=()=>step(1);
 $('#pick-back').onclick=back;
 doors.forEach((b,i)=>b.onclick=()=>goInside(i));
 seals.forEach((b,i)=>b.onclick=()=>teleport(i));
 mapKeys.forEach((b,i)=>b.onclick=()=>showTown(i));
-$('#writings').addEventListener('click',e=>{if(e.target.closest('#read-note,#note-pin,.note-row'))award(3)});
-for(const a of document.querySelectorAll('a[href="#writings"]'))a.addEventListener('click',()=>award(3));
+$('#writings').addEventListener('click',e=>{if(e.target.closest('#read-note,#note-pin,.note-row'))award(bookshopIndex)});
+$('#ura').addEventListener('click',e=>{if(e.target.closest('a'))award(archiveIndex)});
+for(const a of document.querySelectorAll('a[href="#writings"]'))a.addEventListener('click',()=>award(bookshopIndex));
+for(const a of document.querySelectorAll('a[href="#ura"]'))a.addEventListener('click',()=>award(archiveIndex));
 // 港町の季節のおまもり。月は 1〜12、左上から 24 × 24 ドット。
 function drawCharm(g,month,x=0,y=0) {
   if (!Number.isInteger(month) || month<1 || month>12) return;
@@ -2071,7 +2124,7 @@ function portDecor(g,w,day,t,townView){
     }
     caps(x+43,29,14);caps(x+22,30,11);caps(x+10,53,80)
    }
-   caps(112,35,76);caps(312,32,76);
+   caps(112,35,76);caps(312,32,76);caps(archiveIndex*100+10,57,80);
    for(let x=8;x<w;x+=49)caps(x,110+x%5,12)
   }else{
    for(const x of [0,w-23])caps(x,54,23);
@@ -2083,7 +2136,7 @@ function portDecor(g,w,day,t,townView){
   }
  }
  if(townView){
-  for(let i=0;i<4;i++){
+  for(let i=0;i<stores.length;i++){
    const x=100*i+6;
    drawCharm(g,m,x-3,80)
   }
@@ -2184,7 +2237,7 @@ function leavePier(reset=true){
  }
 }
 function goFromPier(delta){
- leavePier(false);showTown(delta>0?0:3,true);$('#enter-shop').focus({preventScroll:true})
+ leavePier(false);showTown(delta>0?0:lastShop,true);$('#enter-shop').focus({preventScroll:true})
 }
 function chooseCatch(){
  const season=Math.floor(currentMonth()%12/3),light=dayNow()?'day':'night';
@@ -2832,92 +2885,7 @@ setupLetter();
 setupFishing();
 logotype('#word','Y.M Apps',true);logotype('#start canvas','START');
 littlePino($('#head').getContext('2d'),0,0,0,false,true);
-// The archive has its own uniform. Keep the bookshop and town sprites unchanged.
-function drawInvestigator(){
- const g=$('#investigator').getContext('2d');
- const colors={
-  w:'#fffdf5',s:'#f3e0d3',d:'#d6b9bb',k:'#58383a',
-  c:'#d99656',h:'#ffcf88',b:'#935538',l:'#ffe0a3',
-  t:'#195365',v:'#102f46',r:'#d6483d',y:'#ffd660',a:'#8dd9da'
- };
- // Tail, feet and double-breasted field coat.
- tile(g,14,20,[
-  '......................wws.',
-  '......................swws',
-  '......................swws',
-  '.....................swws.',
-  '.....................swws.',
-  '....................swws..',
-  '...................swws...',
-  '..................swws....',
-  '.................swws.....',
-  '................wwss......',
-  '.................d........',
-  '.......wwww...wwww........',
-  '......wwwww...wwwww.......',
-  '......swwww...wwwws.......',
-  '.......sssd...dsss........'
- ],colors);
- tile(g,14,18,[
-  '....bb............bb....',
-  '....chh..........hhc....',
-  '....chhhhw....whhhhc....',
-  '..bchhlhhwwrrwwhhlhhcb..',
-  'bbchhhblhhwrrwhhlbhhhcb.',
-  'chhhchhbblhrrhlbbhhhchb.',
-  'hhhcchhhbltrrtlbchhhchc.',
-  'ccbbchhblhtrrthlbhhhchc.',
-  'bb.bchhhblhtthhlbchhcsw.',
-  '...bchhhhblllhhbhchhcsw.',
-  '...bchhkhhblhbhhchhcwww.',
-  '...bchhhhhhbchhhchhcssw.',
-  '...bchhkhhhbchhkhhhcbs..',
-  '..bchhhhhhhbchhhhhhhcb..',
-  '..bbbbbbbbbbbbbbbbbbbb..'
- ],colors);
- // Clip, teal band, portrait and print on the ID.
- tile(g,29,23,[
-  '...k...',
-  'tttyttt',
-  'waawwvw',
-  'wttwaaw',
-  'waawwww',
-  'bbbbbbb'
- ],colors);
- littlePino(g,14,2,0,false,true);
- // A brass loupe, held by the raised paw.
- tile(g,0,6,[
-  '.....kkkkkk......',
-  '...kkyyyyyykk....',
-  '..kyylttttlyyk...',
-  '.kyytaaaaaatyyk..',
-  '.kytawwaaaaatyk..',
-  'kytawwaaaaaaatyk.',
-  'kltawaaaaaaaatlk.',
-  'kltaaaaaaaaaatlk.',
-  'kytaaaaaaaaaatyk.',
-  'kytaaaaaaaawatyk.',
-  '.kytaaaaaawatyk..',
-  '.kcytaaaaaatyck..',
-  '..kcyyttttyyckk..',
-  '...kkcccccckkyyk.',
-  '.....kkkkkk.kcyyk',
-  '.............kbbk'
- ],colors);
- tile(g,12,20,[
-  '.kbbk....',
-  '..kbbk...',
-  '..swwws..',
-  '.swwwww..',
-  '..swwww..',
-  '...dssbk.',
-  '.....kbbk',
-  '......kk.'
- ],colors);
- tile(g,1,3,['..y..','..y..','yywyy','..y..','..y..'],colors);
- tile(g,39,12,['.y.','ywy','.y.'],colors);
-}
-drawInvestigator();
+setupArchive({pen,tile,disc,littlePino},motion,()=>award(archiveIndex));
 setKeys();
 window.addEventListener('resize',paint);
 document.addEventListener('porttime',paint);
@@ -2980,7 +2948,7 @@ function showNote(i,quiet=false){
  $('#note-date').dateTime=n.date;$('#note-date').textContent=n.date.replaceAll('-','.');
  $('#read-note').href=n.url;
  updateSaved();
- if(!quiet){award(3);
+ if(!quiet){award(bookshopIndex);
   playFX('paper',.94+(noteIndex%5)*.04);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    $('.note-info').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190});
@@ -3387,7 +3355,8 @@ function enterWork(n){
 function readRoute(){
  const aisle=categoryByHash(location.hash);
  if(aisle>=0){choose(aisle);if(aisle>0)$('#works').scrollIntoView({behavior:'instant'})}
- if(location.hash==='#writings')award(3);
+ if(location.hash==='#writings')award(bookshopIndex);
+ if(location.hash==='#ura')award(archiveIndex);
  const n=works.findIndex(a=>hashFor(a)===location.hash);
  if(lb.open)lb.close();
  if(n>=0&&works[n].page){leaveFor(works[n],true);return}
