@@ -2832,6 +2832,92 @@ setupLetter();
 setupFishing();
 logotype('#word','Y.M Apps',true);logotype('#start canvas','START');
 littlePino($('#head').getContext('2d'),0,0,0,false,true);
+// The archive has its own uniform. Keep the bookshop and town sprites unchanged.
+function drawInvestigator(){
+ const g=$('#investigator').getContext('2d');
+ const colors={
+  w:'#fffdf5',s:'#f3e0d3',d:'#d6b9bb',k:'#58383a',
+  c:'#d99656',h:'#ffcf88',b:'#935538',l:'#ffe0a3',
+  t:'#195365',v:'#102f46',r:'#d6483d',y:'#ffd660',a:'#8dd9da'
+ };
+ // Tail, feet and double-breasted field coat.
+ tile(g,14,20,[
+  '......................wws.',
+  '......................swws',
+  '......................swws',
+  '.....................swws.',
+  '.....................swws.',
+  '....................swws..',
+  '...................swws...',
+  '..................swws....',
+  '.................swws.....',
+  '................wwss......',
+  '.................d........',
+  '.......wwww...wwww........',
+  '......wwwww...wwwww.......',
+  '......swwww...wwwws.......',
+  '.......sssd...dsss........'
+ ],colors);
+ tile(g,14,18,[
+  '....bb............bb....',
+  '....chh..........hhc....',
+  '....chhhhw....whhhhc....',
+  '..bchhlhhwwrrwwhhlhhcb..',
+  'bbchhhblhhwrrwhhlbhhhcb.',
+  'chhhchhbblhrrhlbbhhhchb.',
+  'hhhcchhhbltrrtlbchhhchc.',
+  'ccbbchhblhtrrthlbhhhchc.',
+  'bb.bchhhblhtthhlbchhcsw.',
+  '...bchhhhblllhhbhchhcsw.',
+  '...bchhkhhblhbhhchhcwww.',
+  '...bchhhhhhbchhhchhcssw.',
+  '...bchhkhhhbchhkhhhcbs..',
+  '..bchhhhhhhbchhhhhhhcb..',
+  '..bbbbbbbbbbbbbbbbbbbb..'
+ ],colors);
+ // Clip, teal band, portrait and print on the ID.
+ tile(g,29,23,[
+  '...k...',
+  'tttyttt',
+  'waawwvw',
+  'wttwaaw',
+  'waawwww',
+  'bbbbbbb'
+ ],colors);
+ littlePino(g,14,2,0,false,true);
+ // A brass loupe, held by the raised paw.
+ tile(g,0,6,[
+  '.....kkkkkk......',
+  '...kkyyyyyykk....',
+  '..kyylttttlyyk...',
+  '.kyytaaaaaatyyk..',
+  '.kytawwaaaaatyk..',
+  'kytawwaaaaaaatyk.',
+  'kltawaaaaaaaatlk.',
+  'kltaaaaaaaaaatlk.',
+  'kytaaaaaaaaaatyk.',
+  'kytaaaaaaaawatyk.',
+  '.kytaaaaaawatyk..',
+  '.kcytaaaaaatyck..',
+  '..kcyyttttyyckk..',
+  '...kkcccccckkyyk.',
+  '.....kkkkkk.kcyyk',
+  '.............kbbk'
+ ],colors);
+ tile(g,12,20,[
+  '.kbbk....',
+  '..kbbk...',
+  '..swwws..',
+  '.swwwww..',
+  '..swwww..',
+  '...dssbk.',
+  '.....kbbk',
+  '......kk.'
+ ],colors);
+ tile(g,1,3,['..y..','..y..','yywyy','..y..','..y..'],colors);
+ tile(g,39,12,['.y.','ywy','.y.'],colors);
+}
+drawInvestigator();
 setKeys();
 window.addEventListener('resize',paint);
 document.addEventListener('porttime',paint);
