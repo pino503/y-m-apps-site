@@ -551,6 +551,11 @@ nav .under button{letter-spacing:.1em}
 #hud #actions.beneath #hands{display:none}
 #hud #actions.beneath #release{padding:.42em 1em;border-radius:2em;background:#05080cb8}
 #hud #actions.beneath #release:empty{display:none}
+/* Under a finger the screen is divided down the middle: her eyes on the left, the phone on the right. Each name stands at the
+   foot of its own side, below the picture, so that no finger has to lie on what she is looking at. */
+#hud.sides #release{order:1}
+#hud.sides #hands{order:2;width:100%;display:grid;grid-template-columns:1fr 1px 1fr;justify-items:center}
+#hud.sides #hands i{height:2.3em}
 /* Beneath the quilt the phone is in the middle. Words stand beside it, or on a narrow screen on a dark strip above it. */
 #hud:has(#actions.beneath) :is(#warning,#spoken){top:max(5.2%,calc(var(--insetT) + 40px));width:fit-content;max-width:88%;padding:.24em 1.1em;border-radius:2em;background:#05080cc9}
 #hud:has(#actions.beneath) :is(#warning,#spoken):empty{display:none}
@@ -5500,7 +5505,7 @@ const inEnglish={
 '音量':'Volume','心臓の音':'Heartbeat','明るさ':'Brightness','ヘッドホン用の立体音響':'3D sound for headphones','音がした方向を白い線で示す':'Show sound direction with white lines','物音も文字で表示する':'Captions for sounds','文字を大きくする':'Larger text','びっくりする演出を弱くする':'Softer jump scares','気づかれにくくする':'Less likely to be noticed','危ないときは自動で目を閉じる':'Shut eyes automatically when in danger',
 '戻る':'Back','タイトルへ':'Title screen','もう一度':'Try again','寝たふりを続ける':'Keep pretending','左':'Left','右':'Right','もう一度確かめる':'Test again','音を再生できません':'Sound is unavailable','目を閉じて……':'Close your eyes...',
 '画面をタップすると、音が出ます。':'Tap to turn on the sound.','画面をクリックすると、音が出ます。':'Click to turn on the sound.','ゲームを表示できません。WebGL 2 に対応したブラウザでお試しください。':"This game can't run here. Please try a browser that supports WebGL 2.",
-'画面の上半分を長押し':'Hold the top half of the screen','スペースキー、または画面の上半分を長押し':'Hold Space, or the top half of the screen','画面の下半分を長押し':'Hold the bottom half of the screen','F または画面の下半分を長押し':'Hold F, or the bottom half of the screen','まぶたが開きかけたら、上半分を長押し':'If your eyelids start to open, hold the top half','まぶたが開きかけたら、スペースキーを長押し':'If your eyelids start to open, hold Space',
+'画面の左側を長押し':'Hold the left side of the screen','スペースキー、または画面の上半分を長押し':'Hold Space, or the top half of the screen','画面の右側を長押し':'Hold the right side of the screen','F または画面の下半分を長押し':'Hold F, or the bottom half of the screen','まぶたが開きかけたら、左側を長押し':'If your eyelids start to open, hold the left side','まぶたが開きかけたら、スペースキーを長押し':'If your eyelids start to open, hold Space',
 '朝になるまで、寝たふりを続ける。':'Keep pretending to sleep until morning.','お姉ちゃんが来るまで、寝たふりを続ける。':'Keep pretending to sleep until your sister gets here.','落ち着いたら、すぐに離す。':'Let go as soon as they settle.','気づかれそうになったら離す。打った文字は消えない。':"Let go if you're about to be noticed. What you've typed stays.",'返事がきたら、同じところで読める。':'Her replies show up in the same place.','目を閉じて、物音を聞く。':'Keep your eyes shut and listen.',
 '試作版：薄目のまま、左右を見る（男の夜だけ）':'Trial: look left and right while you peek',
 // The end, and the names.
@@ -5509,7 +5514,7 @@ const inEnglish={
 // Below the picture: what she can do, what is happening to her.
 '上':'Top','下':'Bottom','目を閉じる':'Shut eyes','指を離す':'Let go','Space を離す':'Let go of Space','スマホから指を離す':'Let go of the phone','F を離す':'Let go of F',
 '薄目で部屋を見る':'peek at the room','ぎゅっと閉じる':'squeeze your eyes shut','お姉ちゃんのLINEを読む':"read your sister's messages",'返事を読む':'read her reply','返事を打つ':'type a reply','続きを打つ':'keep typing','お姉ちゃんに返事をする':'text your sister back','スマホを使う':'use your phone','お姉ちゃんにLINEする':'text your sister','お姉ちゃんに助けを求める':'text your sister for help',
-'自動で目を閉じている':'Your eyes shut automatically','そのまま、まだ離さない':"Keep holding. Don't let go yet",'スマホから指を離す。上を長押しして、目を閉じる':'Let go of the phone. Hold the top to shut your eyes','F を離す。Space を長押しして、目を閉じる':'Let go of F. Hold Space to shut your eyes','いったん離して、もう一度長押し':'Let go, then hold again','Space をいったん離して、もう一度長押し':'Let go of Space, then hold it again',
+'自動で目を閉じている':'Your eyes shut automatically','そのまま、まだ離さない':"Keep holding. Don't let go yet",'スマホから指を離す。左側を長押しして、目を閉じる':'Let go of the phone. Hold the left side to shut your eyes','F を離す。Space を長押しして、目を閉じる':'Let go of F. Hold Space to shut your eyes','いったん離して、もう一度長押し':'Let go, then hold again','Space をいったん離して、もう一度長押し':'Let go of Space, then hold it again',
 'まだ、動かないほうがいい':'Better not move yet','長押しのまま入力。離しても消えない':'Keep holding to type. It stays when you let go','返事を待つ':'Wait for her reply','朝になるまで、寝たふりをする':'Pretend to sleep until morning','お姉ちゃんが来るまで、目を閉じて待つ':'Keep your eyes shut until your sister gets here','送れた。':'Sent.','気づかれなかった。':"You weren't noticed.",
 'こわくて、息が荒くなる。':"You're breathing hard from fear.",'まぶたを、こじ開けられる。':'Your eyelids are being pried open.','まぶたが勝手に開く。':'Your eyelids are opening by themselves.','もう離していい。':'You can let go now.','体が、動かない。':"You can't move.",
 '見ているほど、こわくなる':'The longer you look, the more scared you get','お姉ちゃんの返事を読むと、落ち着く':"Reading your sister's reply calms you down",'返事を読み返すか、目を閉じていると落ち着く':'Reading her replies or shutting your eyes calms you down','目を閉じていると、少しずつ落ち着く':'Keeping your eyes shut slowly calms you down',
@@ -5567,10 +5572,10 @@ const inEnglish={
 'すぐ横で息の音':'Breathing right beside you','ピピッという音':'A beep','シャッターの音':'A camera shutter','電気をつける音':'A light switch clicks','自分の息が荒くなる音':'Your own breathing gets ragged','廊下を歩いてくる足音':'Footsteps come down the hallway','寝室の前で足音が止まった':'The footsteps stop outside the bedroom','寝室のドアノブが回る音':'The bedroom doorknob turns','寝室のドアが開く音':'The bedroom door opens','引き出しを開ける音':'A drawer opens','押入れを開ける音':'The closet opens','かばんを探る音':'Someone goes through your bag','枕元の机で、物を動かす音':'Things are moved on the nightstand','ベッドの端が軽くなった':'The edge of the bed rises again','音が止まった':'The noises stop','また、物をあさる音':'The rummaging starts again','足音が離れていく':'Footsteps move away','ドアが閉まって、足音が遠ざかる':'The door shuts and footsteps fade','ドアが閉まったのに、足音がしない':'The door shut, but no footsteps','部屋の中で、床がきしむ音':'The floor creaks inside the room','廊下の足音が、途中で止まった':'The footsteps stop partway down the hallway','ベッドのすぐ横で、床がきしむ音':'The floor creaks right beside the bed','ベッドの横にしゃがむ音':'Someone crouches beside the bed','ベッドの下を、手で探る音':'A hand feels around under the bed','ベッドの横で立ち上がる音':'Someone stands up beside the bed','カチッという音':'A click','何かを持ち上げる音':'Something is picked up','物が床に落ちた音':'Something falls to the floor','ハンガーの揺れる音':'Hangers sway','押入れの戸が、少しだけ動く音':'The closet door shifts slightly','指を、パキパキと鳴らす音':'Knuckles crack, one by one',
 '震えるような息の音':'Shivering breaths','遠くでパトカーのサイレン':'A police siren in the distance','外の階段を駆け下りる足音':'Footsteps race down the stairs outside','廊下を走ってくる足音':'Footsteps run down the hallway','押入れの中から、たたく音が二回':'Two knocks from inside the closet','押入れの戸が開く音':'The closet door slides open','小さな足音が離れていく':'Small footsteps move away','小さな足音が近づいてくる':'Small footsteps come closer','押入れの戸が閉まる音':'The closet door slides shut','水が落ちる音':'Water drips','足元で布団がめくれる音':'The covers lift at your feet','布団の中を這う音':'Something crawls under the covers','冷たい手が、足首に触れた':'A cold hand touches your ankle','冷たい手が、首に触れた':'A cold hand touches your neck','廊下から、濡れた足音':'Wet footsteps in the hallway','足音が、寝室の前で止まった':'The footsteps stop outside the bedroom','廊下からスリッパの足音':'Slippers in the hallway','スリッパの足音が離れていく':'The slippers move away','スリッパの足音が近づいてくる':'The slippers come closer','鼻歌まじりの足音が離れていく':'Footsteps and humming move away','鼻歌まじりの足音が近づいてくる':'Footsteps and humming come closer','寝室のドアをノックする音':'A knock on the bedroom door','鼻歌':'Humming','鼻歌が止まった':'The humming stops','寝室のドアが閉まる音':'The bedroom door shuts','濡れた足音が、ドアの向こうへ遠ざかっていく':'Wet footsteps fade away beyond the door','まだ、部屋の中で水の落ちる音がする':'Water is still dripping in the room','布団の横がめくれる音':'The side of the covers lifts','足元で布団が落ちる音':'The covers drop at your feet','すぐ横で、小さな息の音':'A small breath right beside you'
 };
-const key_={'上':'the top','下':'the bottom','上半分':'the top half','画面の上半分':'the top half of the screen','画面の下半分':'the bottom half of the screen','スペースキー':'Space','F キー':'F'},keyOf=k=>key_[k]||k,capital=s=>s[0].toUpperCase()+s.slice(1);
+const key_={'左側':'the left side','右側':'the right side','画面の左側':'the left side of the screen','画面の右側':'the right side of the screen','スペースキー':'Space','F キー':'F'},keyOf=k=>key_[k]||k,capital=s=>s[0].toUpperCase()+s.slice(1);
 const englishForms=[
     [/^午前 六時$/,'6:00 AM'],[/^午前 (\S+)$/,'$1 AM'],[/^助かった夜　(\d)／(\d)$/,(a,b)=>'Nights survived  '+a+' / '+b],
-    [/^(上|下)　(.+)$/,'$1: $2'],[/^(.+)　(Space|F)$/,'$2: $1'],
+    [/^(.+)　(Space|F)$/,'$2: $1'],
     [/^未読あり。(.+)$/,l=>'Unread message. '+say_(l)],
     [/^気づかれないように、(.+)$/,l=>capital(say_(l))+" without being noticed"],
     [/^まぶたが開きかけたら、《?(.+?)》?を長押しして閉じる。$/,k=>'If your eyelids start to open, hold '+keyOf(k)+' to shut them.'],
@@ -5580,7 +5585,7 @@ const englishForms=[
     [/^(.+)を長押しすると、お姉ちゃんのLINEを読める。$/,k=>'Hold '+keyOf(k)+" to read your sister's messages."],
     [/^(.+)を長押しして、お姉ちゃんにLINEする。$/,k=>'Hold '+keyOf(k)+' to text your sister.'],
     [/^(.+)を長押しすると、薄目で部屋を見られる。$/,k=>'Hold '+keyOf(k)+' to peek at the room.'],
-    [/^(上|下|Space|F) ?を長押しで、(.+)$/,(k,l)=>'Hold '+keyOf(k)+' to '+say_(l)]
+    [/^(左側|右側|Space|F) ?を長押しで、(.+)$/,(k,l)=>'Hold '+keyOf(k)+' to '+say_(l)]
 ];
 // What her thumb types, and what the phone makes of it. As many keys as there are strokes in the Japanese: the nights are the same.
 const typedEnglish=[['help','someones','no'],['help','there','no.'],['help','theres','clos'],['help','there','in my '],['are ','i can','its you'],['ye'],['help','ca','too cute t']];
@@ -5645,7 +5650,7 @@ const inKorean={
 '音量':'음량','心臓の音':'심장 소리','明るさ':'밝기','ヘッドホン用の立体音響':'헤드폰용 입체 음향','音がした方向を白い線で示す':'소리가 난 방향을 흰 선으로 표시','物音も文字で表示する':'주변 소리도 자막으로 표시','文字を大きくする':'글자 크게','びっくりする演出を弱くする':'깜짝 놀라는 연출 줄이기','気づかれにくくする':'덜 들키게 하기','危ないときは自動で目を閉じる':'위험할 때 자동으로 눈 감기',
 '戻る':'돌아가기','タイトルへ':'타이틀로','もう一度':'다시 하기','寝たふりを続ける':'계속 자는 척하기','左':'왼쪽','右':'오른쪽','もう一度確かめる':'다시 확인','音を再生できません':'소리를 재생할 수 없습니다','目を閉じて……':'눈을 감고……',
 '画面をタップすると、音が出ます。':'화면을 터치하면 소리가 나옵니다.','画面をクリックすると、音が出ます。':'화면을 클릭하면 소리가 나옵니다.','ゲームを表示できません。WebGL 2 に対応したブラウザでお試しください。':'게임을 표시할 수 없습니다. WebGL 2를 지원하는 브라우저에서 다시 시도해 주세요.',
-'画面の上半分を長押し':'화면 위쪽 절반을 길게 누르기','スペースキー、または画面の上半分を長押し':'스페이스 키 또는 화면 위쪽 절반을 길게 누르기','画面の下半分を長押し':'화면 아래쪽 절반을 길게 누르기','F または画面の下半分を長押し':'F 키 또는 화면 아래쪽 절반을 길게 누르기','まぶたが開きかけたら、上半分を長押し':'눈꺼풀이 열리려 하면 위쪽 절반을 길게 누르기','まぶたが開きかけたら、スペースキーを長押し':'눈꺼풀이 열리려 하면 스페이스 키를 길게 누르기',
+'画面の左側を長押し':'화면 왼쪽을 길게 누르기','スペースキー、または画面の上半分を長押し':'스페이스 키 또는 화면 위쪽 절반을 길게 누르기','画面の右側を長押し':'화면 오른쪽을 길게 누르기','F または画面の下半分を長押し':'F 키 또는 화면 아래쪽 절반을 길게 누르기','まぶたが開きかけたら、左側を長押し':'눈꺼풀이 열리려 하면 왼쪽을 길게 누르기','まぶたが開きかけたら、スペースキーを長押し':'눈꺼풀이 열리려 하면 스페이스 키를 길게 누르기',
 '朝になるまで、寝たふりを続ける。':'아침이 올 때까지 계속 자는 척한다.','お姉ちゃんが来るまで、寝たふりを続ける。':'언니가 올 때까지 계속 자는 척한다.','落ち着いたら、すぐに離す。':'진정되면 바로 손을 뗀다.','気づかれそうになったら離す。打った文字は消えない。':'들킬 것 같으면 손을 뗀다. 입력한 글자는 사라지지 않는다.','返事がきたら、同じところで読める。':'답장이 오면 같은 곳에서 읽을 수 있다.','目を閉じて、物音を聞く。':'눈을 감고 소리를 듣는다.',
 '試作版：薄目のまま、左右を見る（男の夜だけ）':'시험판: 실눈을 뜬 채 좌우 보기 (남자의 밤만)',
 // The end, and the names.
@@ -5654,7 +5659,7 @@ const inKorean={
 // Below the picture: what she can do, what is happening to her.
 '上':'위쪽','下':'아래쪽','目を閉じる':'눈 감기','指を離す':'손 떼기','Space を離す':'Space에서 손 떼기','スマホから指を離す':'핸드폰에서 손 떼기','F を離す':'F에서 손 떼기',
 '薄目で部屋を見る':'실눈으로 방 보기','ぎゅっと閉じる':'눈 꼭 감기','お姉ちゃんのLINEを読む':'언니 메시지 읽기','返事を読む':'답장 읽기','返事を打つ':'답장 쓰기','続きを打つ':'이어서 쓰기','お姉ちゃんに返事をする':'언니에게 답장하기','スマホを使う':'핸드폰 쓰기','お姉ちゃんにLINEする':'언니에게 메시지 보내기','お姉ちゃんに助けを求める':'언니에게 도움 요청하기',
-'自動で目を閉じている':'자동으로 눈을 감고 있다','そのまま、まだ離さない':'아직 떼지 말고 그대로 있기','スマホから指を離す。上を長押しして、目を閉じる':'핸드폰에서 손 떼기. 위쪽을 길게 눌러 눈 감기','F を離す。Space を長押しして、目を閉じる':'F에서 손 떼기. Space를 길게 눌러 눈 감기','いったん離して、もう一度長押し':'일단 뗐다가 다시 길게 누르기','Space をいったん離して、もう一度長押し':'Space를 일단 뗐다가 다시 길게 누르기',
+'自動で目を閉じている':'자동으로 눈을 감고 있다','そのまま、まだ離さない':'아직 떼지 말고 그대로 있기','スマホから指を離す。左側を長押しして、目を閉じる':'핸드폰에서 손 떼기. 왼쪽을 길게 눌러 눈 감기','F を離す。Space を長押しして、目を閉じる':'F에서 손 떼기. Space를 길게 눌러 눈 감기','いったん離して、もう一度長押し':'일단 뗐다가 다시 길게 누르기','Space をいったん離して、もう一度長押し':'Space를 일단 뗐다가 다시 길게 누르기',
 'まだ、動かないほうがいい':'아직 움직이지 않는 게 좋다','長押しのまま入力。離しても消えない':'누른 채로 입력. 떼도 사라지지 않는다','返事を待つ':'답장 기다리기','朝になるまで、寝たふりをする':'아침까지 자는 척하기','お姉ちゃんが来るまで、目を閉じて待つ':'언니가 올 때까지 눈 감고 기다리기','送れた。':'보냈다.','気づかれなかった。':'들키지 않았다.',
 'こわくて、息が荒くなる。':'무서워서 숨이 거칠어진다.','まぶたを、こじ開けられる。':'누가 눈꺼풀을 억지로 벌린다.','まぶたが勝手に開く。':'눈꺼풀이 저절로 열린다.','もう離していい。':'이제 떼도 된다.','体が、動かない。':'몸이 움직이지 않는다.',
 '見ているほど、こわくなる':'볼수록 무서워진다','お姉ちゃんの返事を読むと、落ち着く':'언니의 답장을 읽으면 진정된다','返事を読み返すか、目を閉じていると落ち着く':'답장을 다시 읽거나 눈을 감고 있으면 진정된다','目を閉じていると、少しずつ落ち着く':'눈을 감고 있으면 조금씩 진정된다',
@@ -5713,10 +5718,10 @@ const inKorean={
 '震えるような息の音':'떨리는 숨소리','遠くでパトカーのサイレン':'멀리서 경찰차 사이렌 소리','外の階段を駆け下りる足音':'바깥 계단을 뛰어 내려가는 발소리','廊下を走ってくる足音':'복도를 뛰어오는 발소리','押入れの中から、たたく音が二回':'벽장 안에서 두 번 두드리는 소리','押入れの戸が開く音':'벽장 문이 열리는 소리','小さな足音が離れていく':'작은 발소리가 멀어진다','小さな足音が近づいてくる':'작은 발소리가 다가온다','押入れの戸が閉まる音':'벽장 문이 닫히는 소리','水が落ちる音':'물 떨어지는 소리','足元で布団がめくれる音':'발치에서 이불이 들춰지는 소리','布団の中を這う音':'이불 속을 기는 소리','冷たい手が、足首に触れた':'차가운 손이 발목에 닿았다','冷たい手が、首に触れた':'차가운 손이 목에 닿았다','廊下から、濡れた足音':'복도에서 젖은 발소리','足音が、寝室の前で止まった':'발소리가 침실 앞에서 멈췄다','廊下からスリッパの足音':'복도에서 슬리퍼 소리','スリッパの足音が離れていく':'슬리퍼 소리가 멀어진다','スリッパの足音が近づいてくる':'슬리퍼 소리가 다가온다','鼻歌まじりの足音が離れていく':'콧노래 섞인 발소리가 멀어진다','鼻歌まじりの足音が近づいてくる':'콧노래 섞인 발소리가 다가온다','寝室のドアをノックする音':'침실 문을 두드리는 소리','鼻歌':'콧노래','鼻歌が止まった':'콧노래가 멈췄다','寝室のドアが閉まる音':'침실 문이 닫히는 소리','濡れた足音が、ドアの向こうへ遠ざかっていく':'젖은 발소리가 문 너머로 멀어져 간다','まだ、部屋の中で水の落ちる音がする':'아직 방 안에서 물 떨어지는 소리가 난다','布団の横がめくれる音':'이불 옆자락이 들춰지는 소리','足元で布団が落ちる音':'발치에서 이불이 떨어지는 소리','すぐ横で、小さな息の音':'바로 옆에서 작은 숨소리'
 };
 // What is held down, with the particle that goes with it.
-const held_={'上':'위쪽을','下':'아래쪽을','上半分':'위쪽 절반을','画面の上半分':'화면 위쪽 절반을','画面の下半分':'화면 아래쪽 절반을','スペースキー':'스페이스 키를','F キー':'F 키를','Space':'Space를','F':'F를'},heldKey=k=>held_[k]||k;
+const held_={'左側':'왼쪽을','右側':'오른쪽을','画面の左側':'화면 왼쪽을','画面の右側':'화면 오른쪽을','スペースキー':'스페이스 키를','F キー':'F 키를','Space':'Space를','F':'F를'},heldKey=k=>held_[k]||k;
 const koreanForms=[
     [/^午前 六時$/,'오전 6시'],[/^午前 (\S+)$/,'오전 $1'],[/^助かった夜　(\d)／(\d)$/,(a,b)=>'살아남은 밤  '+a+' / '+b],
-    [/^(上|下)　(.+)$/,'$1: $2'],[/^(.+)　(Space|F)$/,'$2: $1'],
+    [/^(.+)　(Space|F)$/,'$2: $1'],
     [/^未読あり。(.+)$/,l=>'읽지 않은 메시지 있음. '+say_(l)],
     [/^気づかれないように、(.+)$/,l=>'들키지 않게 '+say_(l)],
     [/^まぶたが開きかけたら、《?(.+?)》?を長押しして閉じる。$/,k=>'눈꺼풀이 열리려 하면 '+heldKey(k)+' 길게 눌러 감는다.'],
@@ -5726,7 +5731,7 @@ const koreanForms=[
     [/^(.+)を長押しすると、お姉ちゃんのLINEを読める。$/,k=>heldKey(k)+' 길게 누르면 언니의 메시지를 읽을 수 있다.'],
     [/^(.+)を長押しして、お姉ちゃんにLINEする。$/,k=>heldKey(k)+' 길게 눌러 언니에게 메시지를 보낸다.'],
     [/^(.+)を長押しすると、薄目で部屋を見られる。$/,k=>heldKey(k)+' 길게 누르면 실눈으로 방을 볼 수 있다.'],
-    [/^(上|下|Space|F) ?を長押しで、(.+)$/,(k,l)=>heldKey(k)+' 길게 눌러 '+say_(l)]
+    [/^(左側|右側|Space|F) ?を長押しで、(.+)$/,(k,l)=>heldKey(k)+' 길게 눌러 '+say_(l)]
 ];
 // What her thumb types. Every syllable is put together from two to four keys, so one stroke of the Japanese stands for one key
 // or two, and the nights are the same. What is missing at the end the phone adds by itself.
@@ -5870,11 +5875,11 @@ const chineseLines={
     "画面をタップすると、音が出ます。":["轻触屏幕，开启声音。","輕觸螢幕，開啟聲音。"],
     "画面をクリックすると、音が出ます。":["点击画面，开启声音。","點一下畫面，開啟聲音。"],
     "ゲームを表示できません。WebGL 2 に対応したブラウザでお試しください。":["游戏无法显示。请使用支持 WebGL 2 的浏览器。","遊戲無法顯示。請使用支援 WebGL 2 的瀏覽器。"],
-    "画面の上半分を長押し":["长按屏幕上半部","長按螢幕上半部"],
+    "画面の左側を長押し":["长按屏幕左侧","長按螢幕左側"],
     "スペースキー、または画面の上半分を長押し":["按住空格键，或长按画面上半部","按住空白鍵，或長按畫面上半部"],
-    "画面の下半分を長押し":["长按屏幕下半部","長按螢幕下半部"],
+    "画面の右側を長押し":["长按屏幕右侧","長按螢幕右側"],
     "F または画面の下半分を長押し":["按住 F，或长按画面下半部","按住 F，或長按畫面下半部"],
-    "まぶたが開きかけたら、上半分を長押し":["眼皮快要睁开时，长按上半部","眼皮快要睜開時，長按上半部"],
+    "まぶたが開きかけたら、左側を長押し":["眼皮快要睁开时，长按左侧","眼皮快要睜開時，長按左側"],
     "まぶたが開きかけたら、スペースキーを長押し":["眼皮快要睁开时，按住空格键","眼皮快要睜開時，按住空白鍵"],
     "朝になるまで、寝たふりを続ける。":["继续装睡，直到天亮。","繼續裝睡，直到天亮。"],
     "お姉ちゃんが来るまで、寝たふりを続ける。":["继续装睡，等姐姐赶来。","繼續裝睡，等姊姊趕來。"],
@@ -5927,7 +5932,7 @@ const chineseLines={
     "お姉ちゃんに助けを求める":["向姐姐求救","向姊姊求救"],
     "自動で目を閉じている":["已自动闭眼","已自動閉眼"],
     "そのまま、まだ離さない":["保持住，先别松手","撐住，先別放開"],
-    "スマホから指を離す。上を長押しして、目を閉じる":["松开手机键，长按上半部闭眼","放開手機鍵，長按上半部閉眼"],
+    "スマホから指を離す。左側を長押しして、目を閉じる":["松开手机，长按左侧闭眼","放開手機，長按左側閉眼"],
     "F を離す。Space を長押しして、目を閉じる":["松开 F，按住空格键闭眼","放開 F，按住空白鍵閉眼"],
     "いったん離して、もう一度長押し":["先松手，再长按一次","先放開，再長按一次"],
     "Space をいったん離して、もう一度長押し":["先松开空格键，再按住","先放開空白鍵，再按住"],
@@ -6454,14 +6459,14 @@ const traditional=()=>tongue==='zh-TW';
 const chinese=()=>tongue==='zh-CN'||traditional();
 const zh=(cn,tw=cn)=>traditional()?tw:cn;
 const chineseKey=k=>({
-    '上':'上方','下':'下方','上半分':'上半部','画面の上半分':zh('屏幕上半部','螢幕上半部'),
-    '画面の下半分':zh('屏幕下半部','螢幕下半部'),'スペースキー':zh('空格键','空白鍵'),'F キー':'F'
+    '左側':zh('左侧','左側'),'右側':zh('右侧','右側'),'画面の左側':zh('屏幕左侧','螢幕左側'),
+    '画面の右側':zh('屏幕右侧','螢幕右側'),'スペースキー':zh('空格键','空白鍵'),'F キー':'F'
 })[k]||k;
 const pressChinese=k=>'按住'+chineseKey(k);
 const chineseForms=[
     [/^午前 六時$/,()=>zh('早上六点','早上六點')],[/^午前 (\S+)$/,'凌晨 $1'],
     [/^助かった夜　(\d)／(\d)$/,(a,b)=>zh('熬过的夜晚','熬過的夜晚')+'  '+a+' / '+b],
-    [/^(上|下)　(.+)$/,'$1　$2'],[/^(.+)　(Space|F)$/,'$2　$1'],
+    [/^(.+)　(Space|F)$/,'$2　$1'],
     [/^未読あり。(.+)$/,l=>zh('有未读消息。','有未讀訊息。')+say_(l)],
     [/^気づかれないように、(.+)$/,l=>say_(l)+zh('，别被发现','，別被發現')],
     [/^まぶたが開きかけたら、《?(.+?)》?を長押しして閉じる。$/,k=>zh('眼皮快睁开时，','眼皮快睜開時，')+pressChinese(k)+zh('闭眼。','閉眼。')],
@@ -6471,7 +6476,7 @@ const chineseForms=[
     [/^(.+)を長押しすると、お姉ちゃんのLINEを読める。$/,k=>pressChinese(k)+zh('，看姐姐的 LINE 消息。','，看姊姊的 LINE 訊息。')],
     [/^(.+)を長押しして、お姉ちゃんにLINEする。$/,k=>pressChinese(k)+zh('，用 LINE 给姐姐发消息。','，用 LINE 傳訊息給姊姊。')],
     [/^(.+)を長押しすると、薄目で部屋を見られる。$/,k=>pressChinese(k)+zh('，眯起眼睛看房间。','，瞇起眼睛看房間。')],
-    [/^(上|下|Space|F) ?を長押しで、(.+)$/,(k,l)=>pressChinese(k)+'，'+say_(l)]
+    [/^(左側|右側|Space|F) ?を長押しで、(.+)$/,(k,l)=>pressChinese(k)+'，'+say_(l)]
 ];
 // Pinyin, including the initials accepted by a phone keyboard. Each syllable
 // commits one character. The simulation keeps the original number of beats.
@@ -7862,9 +7867,9 @@ function coach(night){
     coached=beaten(night)>2&&!done.includes(night);astray=!done.length&&!coached;
 }
 const lostAnywhere={
-    8:['目が開いた。','まぶたが開きかけたら、《上》を長押しして閉じる。\n落ち着くまで離さない。'],
+    8:['目が開いた。','まぶたが開きかけたら、《目》を長押しして閉じる。\n落ち着くまで離さない。'],
     9:['寝たふりがばれた。','まぶたが落ち着いたら、すぐに離す。\nぎゅっと閉じたままだと、起きていると気づかれる。'],
-    12:['息でばれた。','息が荒くなったら、《上》を長押ししてこらえる。\n長く見つめるほど、こわさがたまる。']
+    12:['息でばれた。','息が荒くなったら、《目》を長押ししてこらえる。\n長く見つめるほど、こわさがたまる。']
 };
 // Kept out of the shuffled bag and every completion counter.
 const firstNightHere={
@@ -8726,7 +8731,7 @@ function controls(){
         v.beat<4?!!(m.available||m.turn):v.beat===5&&!v.noticed&&v.shown<13.15&&!!(m.available||m.turn>=2):
         !(both&&v.here&&v.beat===2)&&!!(m.available||m.turn>0||both&&m.answer>0),open=eye||under,unread=m.answer>m.read;
     const pressing=!!g.squeezing,blink=g.struggle>0,release=pressing&&!blink&&(g.rest||g.strain>.23);
-    const upper=hand?'上を長押しで、':'Space を長押しで、',lower=hand?'下を長押しで、':'F を長押しで、';
+    const toEyes=hand?'左側を長押しで、':'Space を長押しで、',toPhone=hand?'右側を長押しで、':'F を長押しで、';
     const offEye=hand?'指を離す':'Space を離す',offPhone=hand?'スマホから指を離す':'F を離す';
     const alarm=blink?'':warningNow(under,peek),danger=!!(alarm||blink||release);
     const want=unread?'read':m.turn||m.progress>0?'more':'';
@@ -8739,7 +8744,7 @@ function controls(){
     if(alarm&&under){if(now-pace.scare>1.5)pace.scares++;pace.scare=now}
     let invited=false,aim='';
     const ac=$('actions');
-    $('hud').classList.toggle('atHome',now<1.1&&!open);$('hud').classList.toggle('turning',roams()&&eye);
+    $('hud').classList.toggle('sides',hand);$('hud').classList.toggle('atHome',now<1.1&&!open);$('hud').classList.toggle('turning',roams()&&eye);
     ac.classList.toggle('beneath',under);
     ac.classList.toggle('danger',danger);
     ac.classList.toggle('faint',!!(open&&!danger));
@@ -8754,15 +8759,15 @@ function controls(){
     $('hands').classList.toggle('single',!phoneOK);
     $('lid').setAttribute('href',(peek||blink&&!pressing)?'#eye':'#closed');
     const eyeRole=blink||pressing?'目を閉じる':'薄目';
-    word('hold',hand?'上　'+eyeRole:eyeRole+'　Space');
-    word('handLabel',hand?'下　スマホ':'スマホ　F');
+    word('hold',hand?eyeRole:eyeRole+'　Space');
+    word('handLabel',hand?'スマホ':'スマホ　F');
     word('hour','午前 '+clockText(gameState.minutes));
     let cue=alarm,hint='',info='';
     if(blink){
         cue=pressing?'':here&&v.beat===6?'目を開けたくなる。':g.panic?'こわくて、息が荒くなる。':g.night===3&&v.beat===17?'まぶたを、こじ開けられる。':'まぶたが勝手に開く。';
         hint=options.auto?'自動で目を閉じている':pressing?'そのまま、まだ離さない':
-            under?offPhone+(hand?'。上を長押しして、目を閉じる':'。Space を長押しして、目を閉じる'):
-            m.grace===1?(hand?'いったん離して、もう一度長押し':'Space をいったん離して、もう一度長押し'):upper+'ぎゅっと閉じる';
+            under?offPhone+(hand?'。左側を長押しして、目を閉じる':'。Space を長押しして、目を閉じる'):
+            m.grace===1?(hand?'いったん離して、もう一度長押し':'Space をいったん離して、もう一度長押し'):toEyes+'ぎゅっと閉じる';
     }else if(release){
         cue='もう離していい。';hint=offEye;
     }else if(v.still>0){
@@ -8772,14 +8777,14 @@ function controls(){
         hint=under?offPhone:peek?offEye:'動きだすまで待つ';
     }else if(here&&v.beat>=4){
         if(!v.noticed){
-            if(v.beat===4)hint=now-v.since>1.12?upper+'薄目で足元を見る':'';
+            if(v.beat===4)hint=now-v.since>1.12?toEyes+'薄目で足元を見る':'';
             else if(phoneOK&&m.read<3){
                 if(under)hint=m.available?'':unread?'':m.sentAge<1.32?'送れた。':'返事を待つ';
-                else if(m.available||unread){invited=true;hint=lower+(unread?'返事を読む':'こっそり返事する')}
+                else if(m.available||unread){invited=true;hint=toPhone+(unread?'返事を読む':'こっそり返事する')}
                 else hint='返事を待つ';
             }else if(under)hint=offPhone;
             else if(v.watch)hint='じっと、こっちを見ている。';
-            else if(!peek&&!eye&&!g.rest)hint=upper+(v.shown<1.29?'薄目で足元を見る':'薄目で、そっと見る');
+            else if(!peek&&!eye&&!g.rest)hint=toEyes+(v.shown<1.29?'薄目で足元を見る':'薄目で、そっと見る');
         }
     }else if(here&&v.beat===3){
         hint=under?offPhone:peek?offEye:'動かずに、物音を聞く';
@@ -8790,7 +8795,7 @@ function controls(){
         hint=lesson()||(m.available?(m.turn?'':'長押しのまま入力。離しても消えない'):m.answer<m.turn?'返事を待つ':
             m.sent&&!unread&&(!both||m.answer>2)?both?'朝になるまで、寝たふりをする':'お姉ちゃんが来るまで、目を閉じて待つ':'');
     }else if(unread&&!peek){
-        if(invited=offer('read'))hint=lower+(both&&!m.turn?'お姉ちゃんのLINEを読む':'返事を読む');
+        if(invited=offer('read'))hint=toPhone+(both&&!m.turn?'お姉ちゃんのLINEを読む':'返事を読む');
     }else if(m.turn&&m.sentAge<1.9&&!peek){
         hint='送れた。';
     }else if(m.available&&!peek){
@@ -8798,14 +8803,14 @@ function controls(){
         if(invited=offer(want)){
             // What all of this is for, once a night, until a night has been survived.
             if(astray&&!both&&!m.turn&&!m.progress&&!eye&&pace.goal<7){pace.goal+=dt;aim='気づかれないように、'+call}
-            hint=lower+(both?'返事を打つ':m.progress>0?'続きを打つ':m.turn?'お姉ちゃんに返事をする':aim?'スマホを使う':call);
+            hint=toPhone+(both?'返事を打つ':m.progress>0?'続きを打つ':m.turn?'お姉ちゃんに返事をする':aim?'スマホを使う':call);
         }
     }else if(m.sent&&!peek){
         if(both&&v.here&&v.visits>=4)hint='';
         else if(g.passes&&now-g.easeAt<1.9)hint='気づかれなかった。';
         else if(m.read>=3&&!g.holds)hint=both?v.visits||now-v.since>14?'朝になるまで、寝たふりをする':'':'お姉ちゃんが来るまで、目を閉じて待つ';
     }else if(!m.turn&&!peek&&!eye&&!mind.openTime&&now>1.6&&now<16){
-        hint=upper+'薄目で部屋を見る';
+        hint=toEyes+'薄目で部屋を見る';
     }
     pace.asked=invited;pace.level=g.alert;
     ac.classList.toggle('call',invited);
@@ -11720,13 +11725,13 @@ class CatNight {
             kittenPose(t,caught,options.reduced,peeked,wait,heard);
     }
     restHelp(){
-        const upper=coarse.matches?'上を長押しで、':'Space を長押しで、';
-        const lower=coarse.matches?'下を長押しで、':'F を長押しで、';
+        const eyes=coarse.matches?'左側を長押しで、':'Space を長押しで、';
+        const phone=coarse.matches?'右側を長押しで、':'F を長押しで、';
         if(visit.noticed)return this.time>=visiting.reveal?'今夜は、起きていても大丈夫。':'動かずに、物音を聞く';
-        if(message.answer>message.read)return lower+'返事を読む';
-        if(message.available)return lower+'こっそり返事する';
+        if(message.answer>message.read)return phone+'返事を読む';
+        if(message.available)return phone+'こっそり返事する';
         if(visit.beat===6||message.sent)return'それでも、寝たふりを続ける';
-        if(visit.beat>=4)return upper+(visit.shown<1.29?'薄目で足元を見る':'薄目で、そっと見る');
+        if(visit.beat>=4)return eyes+(visit.shown<1.29?'薄目で足元を見る':'薄目で、そっと見る');
         return '動かずに、物音を聞く';
     }
     noise(e){
@@ -12601,7 +12606,7 @@ function conclude(){
     }else{
         const [title,note]=learn(attention.night,s.failure);
         word('endWhen','午前 '+clockText(s.minutes));heading(title);
-        word('endNote',note.replace('《上》',coarse.matches?'上半分':'Space'));word('endStat','');
+        word('endNote',note.replace('《目》',coarse.matches?'画面の左側':'Space'));word('endStat','');
         word('again',lensState.chapter?'少し前から':'もう一度');
         since=0;stayBehind();
     }
@@ -12670,15 +12675,15 @@ function showDialog(name){
         }
     }
     if(name==='help'){
-        word('peekHelp',coarse.matches?'画面の上半分を長押し':'スペースキー、または画面の上半分を長押し');
-        word('phoneHelp',coarse.matches?'画面の下半分を長押し':'F または画面の下半分を長押し');
-        word('sleepHelp',coarse.matches?'まぶたが開きかけたら、上半分を長押し':'まぶたが開きかけたら、スペースキーを長押し');
+        word('peekHelp',coarse.matches?'画面の左側を長押し':'スペースキー、または画面の上半分を長押し');
+        word('phoneHelp',coarse.matches?'画面の右側を長押し':'F または画面の下半分を長押し');
+        word('sleepHelp',coarse.matches?'まぶたが開きかけたら、左側を長押し':'まぶたが開きかけたら、スペースキーを長押し');
     }
     if(name==='prefs')showPrefs();
     if(name==='break'&&mode==='cat'){
         word('restHelp','今夜は、起きていても大丈夫。');
     }else if(name==='break'){
-        const phone=coarse.matches?'画面の下半分':'F キー',lid=coarse.matches?'画面の上半分':'スペースキー';
+        const phone=coarse.matches?'画面の右側':'F キー',lid=coarse.matches?'画面の左側':'スペースキー';
         const tip=attention.night===newFlat&&(visit.beat>=4||message.sent)?catNight.restHelp():attention.night===stay?
             '朝になるまで、寝たふりを続ける。\n'+(visit.here?'まぶたが開きかけたら、'+lid+'を長押しして閉じる。\n落ち着いたら、すぐに離す。':phone+'を長押しすると、お姉ちゃんのLINEを読める。'):message.sent?'お姉ちゃんが来るまで、寝たふりを続ける。\nまぶたが開きかけたら、'+lid+'を長押しして閉じる。\n落ち着いたら、すぐに離す。':
             message.available||message.turn?phone+'を長押しして、お姉ちゃんにLINEする。\n気づかれそうになったら離す。打った文字は消えない。\n返事がきたら、同じところで読める。':
@@ -12816,8 +12821,10 @@ function hurry(){
 function pressLid(e){
     if(e.button!==0||!accessible()||!e.isPrimary)return;
     e.preventDefault();
-    const pane=e.currentTarget.id,y=e.clientY,room=y<$('hud').clientHeight*.5;
-    const mode=pane==='eyeKey'?1:pane==='phoneKey'?2:room?1:2;
+    // A finger opens the eyes on the left and takes the phone on the right. It can stay at the foot of the screen, off the
+    // picture. A mouse covers nothing: with it the upper half, the lower half and the two names are as they were.
+    const pane=coarse.matches?'finger':e.currentTarget.id,y=e.clientY,room=y<$('hud').clientHeight*.5;
+    const mode=pane==='finger'?e.clientX<$('hud').clientWidth*.5?1:2:pane==='eyeKey'?1:pane==='phoneKey'?2:room?1:2;
     try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}
     // Wherever a finger comes down, that is straight ahead.
     if(e.pointerType!=='mouse')gaze.aim=0;
@@ -12828,7 +12835,11 @@ function slideLid(e){
     if(!info||!accessible())return;
     const h=$('hud').clientHeight,mid=h*.5,y=e.clientY,dy=y-info.y,free=roams();
     if(free&&e.pointerType!=='mouse')turnBy(e.clientX-info.x,.26*Math.min(innerWidth,innerHeight));
-    if(info.pane==='touch'){
+    if(info.pane==='finger'){
+        // Where she can turn her eyes, sliding sideways does that instead.
+        const w=$('hud').clientWidth,x=e.clientX;
+        if(!free&&Math.abs(x-w*.5)>w*.04)info.mode=x<w*.5?1:2;
+    }else if(info.pane==='touch'){
         if(y<mid-h*.04)info.mode=1;
         if(y>mid+h*.04)info.mode=2;
     }else{

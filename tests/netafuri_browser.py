@@ -105,8 +105,12 @@ def play(p, selector, lang, calm, touch, out, name):
     assert p.is_visible('#hud') and p.is_visible('#pause')
     assert p.evaluate("matchMedia('(pointer:coarse)').matches") == touch
     hint=p.locator('#hold').inner_text().strip()
-    top={'ja':'上　薄目','en':'Top: Peek','ko':'위쪽: 실눈','zh-CN':'上　偷看','zh-TW':'上　偷看'}
-    assert (hint==top[lang] if touch else 'Space' in hint), (lang, touch, hint)
+    peek={'ja':'薄目','en':'Peek','ko':'실눈','zh-CN':'偷看','zh-TW':'偷看'}
+    assert (hint==peek[lang] if touch else 'Space' in hint), (lang, touch, hint)
+    if touch:
+        # Her eyes are on the left, at the foot of the screen, where a finger does not cover the picture.
+        name_=p.locator('#hold').bounding_box(); size_=p.viewport_size
+        assert name_['x']+name_['width']<size_['width']/2 and name_['y']>size_['height']*.75, (lang, name_)
     image(p,out,name+'-night')
     activate('#pause')
     activate('#pauseSettings')

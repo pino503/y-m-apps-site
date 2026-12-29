@@ -70,7 +70,7 @@ export const copy = {
       ["Length", ["2 to 3 minutes a night"]],
       ["Plays in", ["A browser, on a computer or a phone. There is nothing to install."]],
       ["On a computer", ["Hold Space to peek.", "Hold F to look at your phone."]],
-      ["On a phone", ["Hold the top half of the screen to peek.", "Hold the bottom half to look at your phone."]],
+      ["On a phone", ["Hold the left side of the screen to peek.", "Hold the right side to look at your phone."]],
       ["Text and subtitles", ["English, Japanese, Korean, Simplified Chinese and Traditional Chinese.", "Switch languages on the title screen or in Settings. Most dialogue is spoken in Japanese."]],
       ["Sound", ["Headphones are recommended.", "If you can't have the sound on, noises can be shown as captions."]],
       ["If it's too scary", ["You can soften the jump scares, or make yourself less likely to be noticed.", "Softening the jump scares also takes out the blood."]],
