@@ -2,7 +2,7 @@
    Y.M Apps — shared design system (from the Claude Design handoff)
    Warm cream + pinokun world. Loaded AFTER global.css in BaseLayout
    so its tokens / fonts / chrome win site-wide, while the secondary
-   pages (writings, press-kit, 404) keep their existing helper classes.
+   pages (writings, 404) keep their existing helper classes.
    ============================================================ */
 
 :root{

@@ -31,8 +31,7 @@ y-m-apps-site/
 ├── public/
 │   ├── assets/pinokun/        # ぴのくんアイコン・スタンプ24枚
 │   ├── assets/apps/           # 各アプリのスクショ
-│   ├── games/sidewalk-defender/  # 同梱HTML5ゲーム
-│   └── press-kit/             # プレスキットZIP
+│   └── games/sidewalk-defender/  # 同梱HTML5ゲーム
 ├── src/
 │   ├── content/
 │   │   ├── apps/              # 5プロダクトのMD定義
@@ -47,7 +46,6 @@ y-m-apps-site/
 │   │   ├── index.astro
 │   │   ├── works/[slug].astro
 │   │   ├── writings/index.astro
-│   │   ├── press-kit/index.astro
 │   │   └── 404.astro
 │   └── styles/
 │       ├── global.css          # Warm Paper デザインシステム
@@ -63,7 +61,6 @@ y-m-apps-site/
 | Works 章 | 7 | たのしみ！ |
 | Writings 章 | 24 | 何時にする？ |
 | About 章 | 5 | まってる！ |
-| Press Kit 章 | 12 | それなw |
 | Contact 章 | 10 | また連絡する |
 | Footer | 14 | むりw |
 | 404 | 21 | どこ？ |
