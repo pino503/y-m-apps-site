@@ -1667,6 +1667,8 @@ class Frame{
             plateOf:{value:new T.Matrix3()},span:{value:new T.Vector2(plate.x,plate.y)},eye:{value:vec(...plate.eye)},
             // Where the two views begin on the sheet, how tall one is, and how far up the quilt reaches.
             sheet:{value:new T.Vector4((HP+info.quilt)/HT,HP/HT,info.view/HT,info.quilt/info.view)},lod:{value:0},
+            // The right door of the closet: how far it has slid open, where the picture of the open closet lies, and how far what is in it steps back.
+            slid:{value:0},deep:{value:0},fromC:{value:new T.Vector4(...info.patch.v_closetL.slice(0,4))},toC:{value:new T.Vector4(...info.patch.v_closetL.slice(4))},
             fromP:{value:Array.from({length:4},()=>new T.Vector4(0,0,1,1))},toP:{value:Array.from({length:4},()=>new T.Vector4())},onP:{value:new Float32Array(4)},
             tSky:{value:tex('sky')},tHall:{value:tex('hall')},tLamp:{value:tex('lamp')},tGrey:{value:tex('grey')},tDawn:{value:tex('dawn')},
             tAlbedo:{value:tex('albedo')},tDepth:{value:this.depth},tGap:{value:tex('gap')},tShade:{value:this.shade.texture},
@@ -1688,7 +1690,7 @@ class Frame{
     }
     // Where the picture first shows what stands on this spot: straight up from it until nothing nearer is in the way.
     peek(x,y,z){
-        const c=cos(plate.pitch),s=sin(plate.pitch),h=y-plate.eye[1],d=Math.max(.05,-z*c-h*s),a=x/d;let b=(h*c-z*s)/d;
+        const c=cos(plate.pitch),s=sin(plate.pitch),h=y-plate.eye[1],d=Math.max(.05,h*s-z*c),a=x/d;let b=(h*c+z*s)/d;
         if(d>.4&&abs(a)<plate.x)for(b=Math.max(b,-plate.y);b<plate.y&&this.ahead(a,b)<d-.14;)b+=.006;
         return b;
     }
@@ -1696,9 +1698,9 @@ class Frame{
     meets(at,dir){
         const c=cos(plate.pitch),s=sin(plate.pitch),q=vec();
         for(let d=.3;d<4.8;d+=.05){
-            q.copy(dir).multiplyScalar(d).add(at);const h=q.y-plate.eye[1],D=-q.z*c-h*s;
+            q.copy(dir).multiplyScalar(d).add(at);const h=q.y-plate.eye[1],D=h*s-q.z*c;
             if(D<.12||q.y<.03||q.x>2.1||q.x<-2.1||q.z<-3.45||q.y>2.45)return q;
-            if(abs(q.x/D)<plate.x&&D>this.ahead(q.x/D,(h*c-q.z*s)/D)-.01)return q;
+            if(abs(q.x/D)<plate.x&&D>this.ahead(q.x/D,(h*c+q.z*s)/D)-.01)return q;
         }
         return q;
     }
@@ -1714,16 +1716,39 @@ class Frame{
         u.onP.value.fill(0);
         on.forEach((n,i)=>{const p=all[n];u.fromP.value[i].set(...p.slice(0,4));u.toP.value[i].set(...p.slice(4));u.onP.value[i]=1});
     }
+    // The closet door runs in front of the other one, to the left. deep: somebody is in there, and stands in front of the shelf.
+    slide(far,deep=0){this.u.slid.value=clamp(far,0,.45);this.u.deep.value=deep}
     build(){
         const u=this.u,see=`
             uniform mat3 plateOf;uniform vec2 span;uniform vec3 eye;
             uniform highp sampler2D tDepth;
             varying vec3 way;
-            uniform vec4 sheet,fromP[4],toP[4];uniform float onP[4],lod;
+            uniform vec4 sheet,fromP[4],toP[4],fromC,toC;uniform float onP[4],lod,slid,deep;
             vec2 onPlate(vec3 d){vec3 q=plateOf*d;return .5+.5*vec2(q.x,q.y)/(-q.z*span);}
             vec3 ofPlate(vec2 m,float z){return eye+(vec3((m*2.-1.)*span,-1.)*z)*plateOf;}
+            float farAt(vec2 s){ivec2 n=textureSize(tDepth,0);return texelFetch(tDepth,ivec2(clamp(s,0.,.99999)*vec2(n)),0).r;}
+            // The right door of the closet slides. Where it is now the picture of it is moved along, and only its light stays where it
+            // is (carried: where that is taken from). Where it was there is the open closet (inner).
+            bool carried;vec2 litAt;float inner;
+            vec2 sheetOf(vec2 m){return vec2(m.x,sheet.x+m.y*sheet.z);}
+            vec2 closet(vec2 m){
+                const float FACE=-3.452,EDGE=.653,SEAM=-.247;
+                vec3 d=ofPlate(m,1.)-eye;vec2 s=sheetOf(m);if(d.z>-.1)return s;
+                vec3 h=eye+d*((FACE-eye.z)/d.z);float x=h.x;
+                if(h.y<.0195||h.y>1.7485||x>EDGE||x<SEAM-slid-.03)return s;
+                // Something stands in front of it.
+                if(farAt(s)<(FACE-eye.z)/d.z-.05)return s;
+                if(x>EDGE-slid){vec2 q=(m-fromC.xy)/fromC.zw;inner=1.;return toC.xy+clamp(q,.002,.998)*toC.zw;}
+                vec2 to=sheetOf(clamp(onPlate(d+vec3(slid*d.z/(FACE-eye.z),0.,0.)),.0004,.9996));
+                if(x>SEAM-slid){
+                    // The line of shadow between the two doors belongs to the edge, and does not stay behind. Nor does the one in the hollow.
+                    float y=x>SEAM-.07&&x<SEAM+.03?(x<SEAM-.02?SEAM-.07:SEAM+.03):length(vec2(x-.570,h.y-.86))<.055?.505:x;
+                    carried=true;litAt=sheetOf(clamp(onPlate(d+vec3((y-x)*d.z/(FACE-eye.z),0.,0.)),.0004,.9996));
+                }
+                return to;
+            }
             // cloth: 1 with the quilt on the bed, 0 without.
-            vec2 spot(vec2 m,float cloth){
+            vec2 spot(vec2 m,float cloth){carried=false;inner=0.;
                 m=clamp(m,.0004,.9996);
                 if(cloth>.5&&m.y<sheet.w)return vec2(m.x,sheet.y+m.y*sheet.z);
                 for(int i=0;i<4;i++){
@@ -1731,9 +1756,8 @@ class Frame{
                     vec2 q=(m-fromP[i].xy)/fromP[i].zw;
                     if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.)return toP[i].xy+clamp(q,.002,.998)*toP[i].zw;
                 }
-                return vec2(m.x,sheet.x+m.y*sheet.z);
+                return slid>.0005?closet(m):sheetOf(m);
             }
-            float farAt(vec2 s){ivec2 n=textureSize(tDepth,0);return texelFetch(tDepth,ivec2(clamp(s,0.,.99999)*vec2(n)),0).r;}
         `;
         const wide=`uniform mat4 unproject;varying vec3 way;void main(){vec4 p=unproject*vec4(position.xy,1.,1.);way=p.xyz/p.w-cameraAt;gl_Position=vec4(position.xy,0.,1.);}`;
         const vert='uniform vec3 cameraAt;\n'+wide;
@@ -1744,7 +1768,7 @@ class Frame{
             uniform vec4 car;uniform sampler2D tGap;
             void main(){
                 // Where the quilt lies it is the quilt, everywhere else what has been changed since the picture was taken.
-                vec2 m=onPlate(way);float z=farAt(spot(m,0.));
+                vec2 m=onPlate(way);float z=farAt(spot(m,0.));z+=inner*deep;
                 if(m.y<sheet.w){float q=farAt(vec2(m.x,sheet.y+m.y*sheet.z));if(q<farAt(vec2(m.x,sheet.x+m.y*sheet.z))-.015)z=q;}
                 vec3 p=ofPlate(m,z);
                 vec3 sx=dFdx(p),sy=dFdy(p),n=normalize(cross(sx,sy));if(dot(n,p-eye)>0.)n=-n;
@@ -1802,9 +1826,10 @@ class Frame{
             // s: place on the sheet. k: window, corridor and touch that are left. turn: how the
             // surface has turned towards window, corridor and street since the picture was taken.
             vec3 lightOn(vec2 s,vec3 k,vec3 p,vec3 n,vec3 turn){
-                vec3 col=pow(textureLod(tAlbedo,s,lod).rgb,vec3(2.2)),grey=vec3(0.);
+                vec3 col=pow(textureLod(tAlbedo,s,lod).rgb,vec3(2.2)),grey=vec3(0.),wood=vec3(1.);
+                if(carried){s=litAt;wood=clamp(col/max(pow(textureLod(tAlbedo,s,lod).rgb,vec3(2.2)),vec3(.012)),0.,3.);}
                 float part=.24+.76*k.x*k.z;
-                vec3 c=lin(textureLod(tSky,s,lod).rgb,cSky)*power[0]*part*turn.x;
+                vec3 c=wood*lin(textureLod(tSky,s,lod).rgb,cSky)*power[0]*part*turn.x;
                 grey+=hues[0]*lin(textureLod(tLamp,s,lod).r,cLamp)*power[2]*mix(k.x,1.,.3)*k.z*turn.z;
                 grey+=hues[1]*tile(s,0)*power[3]*mix(1.,k.z,.7);
                 if(power[1]>.0005){
@@ -1812,9 +1837,9 @@ class Frame{
                     int i=int(min(2.,floor(a)));
                     grey+=hues[2]*mix(tile(s,1+i),tile(s,2+i),a-float(i))*power[1]*mix(1.,k.z,.6)*behindIt(p);
                     // Out there the walls are close and bright: nobody's shadow is black in the corridor.
-                    c+=lin(textureLod(tHall,s,lod).rgb,cHall)*mix(k.y,1.,.42*(1.-smoothstep(-3.60,-3.42,p.z)))*power[1]*turn.y;
+                    c+=wood*lin(textureLod(tHall,s,lod).rgb,cHall)*mix(k.y,1.,.42*(1.-smoothstep(-3.60,-3.42,p.z)))*power[1]*turn.y;
                 }
-                if(power[4]>.0005)c+=lin(textureLod(tDawn,s,lod).rgb,cDawn)*power[4]*part*turn.x;
+                if(power[4]>.0005)c+=wood*lin(textureLod(tDawn,s,lod).rgb,cDawn)*power[4]*part*turn.x;
                 if(car.w>.0005){
                     // Headlights in the street: the gap of the curtain, thrown across the ceiling.
                     vec3 l=car.xyz-p;float t=(windowAt[0].x-p.x)/l.x;vec3 q=p+l*t;
@@ -1840,7 +1865,7 @@ class Frame{
                 return z;
             }
             void main(){
-                vec2 m=onPlate(way),sh=spot(m,0.);float z=sharp(sh);
+                vec2 m=onPlate(way),sh=spot(m,0.);bool own=carried;vec2 lit=litAt;float z=sharp(sh)+inner*deep;
                 // The shut door was painted with the quilt in front of it. That piece of quilt must not hide the one that moves.
                 if(m.y<sheet.w){float bare=farAt(vec2(m.x,sheet.x+m.y*sheet.z));if(farAt(vec2(m.x,sheet.y+m.y*sheet.z))<bare-.015)z=max(z,bare);}
                 vec3 p=ofPlate(m,z);
@@ -1854,7 +1879,7 @@ class Frame{
                     s+=texelFetch(tShade,k,0).rgb*b;w+=b;
                 }
                 if(car.w>.0005||beam>.0005){vec3 sx=dFdx(p),sy=dFdy(p);nn=normalize(cross(sx,sy));if(dot(nn,p-eye)>0.)nn=-nn;}
-                vec3 c=stained(lightOn(sh,s/w,p,nn,vec3(1.)),p,sh),g=p-glassAt;
+                carried=own;litAt=lit;vec3 c=stained(lightOn(sh,s/w,p,nn,vec3(1.)),p,sh),g=p-glassAt;
                 // The outline of the bare bed is only as fine as the distances are. It is drawn softly over what lies behind it.
                 if(trace==2.||trace>3.5){
                     float in_=0.,all=0.;vec2 other=m;bool bed=onBed(p);vec2 px=1.5/vec2(textureSize(tDepth,0));vec3 po=p;
@@ -2247,14 +2272,14 @@ class Lids{
     }
     // The rings of one sound: where in the view, how large, and lying on the floor or upright in the air.
     lay(e,i,turned){
-        const v=this.v,f=this.f,H=f.halfH/turned,W=H*f.camera.aspect,[x,y,z]=[e.at.x,e.at.y,e.at.z],c=cos(plate.pitch),s=sin(plate.pitch),h=y-plate.eye[1],D=Math.max(.05,-z*c-h*s),far=Math.hypot(x,h,z);
+        const v=this.v,f=this.f,H=f.halfH/turned,W=H*f.camera.aspect,[x,y,z]=[e.at.x,e.at.y,e.at.z],c=cos(plate.pitch),s=sin(plate.pitch),h=y-plate.eye[1],D=Math.max(.05,h*s-z*c),far=Math.hypot(x,h,z),up=f.peek(x,y,z);
         // Behind the bed it looks out over the edge, where somebody standing there would.
-        const to=vec(x/D,f.peek(x,y,z),-1).applyAxisAngle(vec(1,0,0),plate.pitch).transformDirection(f.camera.matrixWorldInverse),k=Math.max(.05,-to.z)*turned;let a=to.x/k,b=to.y/k;
+        const to=vec(x/D,up,-1).applyAxisAngle(vec(1,0,0),plate.pitch).transformDirection(f.camera.matrixWorldInverse),k=Math.max(.05,-to.z)*turned;let a=to.x/k,b=to.y/k;
         // What is beside her head, or behind it, stays at the edge of the view.
         const edge=.72*W;if(abs(a)>edge)a=Math.sign(a)*(edge+.265*W*(1-exp(-(abs(a)-edge)/(.40*W))));b=clamp(b,-.52*H,.66*H);
         const bed=abs(x)<.62&&h<-.04&&h>-.55&&z<-.05&&z>-2.1,flat=bed||abs(h+.84)<.16||h>1.2,size=Math.min(H,W*1.25)*clamp(.105+.34/(far+.55),.17,.50)*(.84+.26*e.level);
         v.ringAt.value[i].set(a,b,e.age,clamp(.34+.80*e.level,0,1.15));
-        v.ringTo.value[i].set(size,flat?clamp(x/D,-.6,.6):0,flat?clamp(abs(h)/D,.32,.78):.97,bed?-9:Math.min(D,f.ahead(a,b)+.05));
+        v.ringTo.value[i].set(size,flat?clamp(x/D,-.6,.6):0,flat?clamp(abs(h)/D,.32,.78):.97,bed?-9:Math.min(D,f.ahead(x/D,up)+.05));
         v.ringHow.value[i].set(e.life,e.how,e.seed,0);
     }
     // everything: open 0..1, wide 0..1, dt, time, power, door, sounds [{at,age,level,reach}], sink -1..1, heart 0..1, options
@@ -2537,12 +2562,14 @@ class Flow{
         if(!s||this.free){this.all[name]={x:x.clone(),out:x.clone(),v:vec(),tv:vec()};return x}
         const off=()=>{const u=this.t-s.t0;return s.x0.clone().addScaledVector(s.x0.clone().multiplyScalar(s.rate).add(s.v0),u).multiplyScalar(exp(-s.rate*u))};
         if(dt<=1e-6)return s.x0?kind.add(x,off()):x;
-        const moved=kind.sub(x,s.x),jump=moved.clone().addScaledVector(s.tv,-dt).length()>Math.max(limit,limit*2400*dt*dt);
+        // Right after a break it is not known yet how fast it is wanted to go: a run must not count as one break after another,
+        // or the body slides on the way it was going, through whatever is there.
+        const moved=kind.sub(x,s.x),jump=s.tv?moved.clone().addScaledVector(s.tv,-dt).length()>Math.max(limit,limit*2400*dt*dt):moved.length()>Math.max(limit,limit*300*dt);
         if(s.wait){s.v0=s.v.clone().sub(jump?vec():moved.clone().divideScalar(dt)).clampLength(0,limit*110);s.wait=false}
         if(this.fresh||jump){s.x0=kind.sub(kind.add(s.out,s.v.clone().multiplyScalar(dt)),x);s.v0=vec();s.t0=this.t;s.rate=rate;s.wait=true}
         const out=s.x0?kind.add(x,s.wait?s.x0:off()):x.clone();
         if(!s.wait)s.v=kind.sub(out,s.out).divideScalar(dt);
-        s.tv=this.fresh||jump?vec():moved.divideScalar(dt);s.x=x.clone();s.out=out.clone();return out;
+        s.tv=this.fresh||jump?null:moved.divideScalar(dt);s.x=x.clone();s.out=out.clone();return out;
     }
     point(name,x,rate=7,limit=.025){return this.follow(name,x,rate,limit,Flow.points)}
     turn(name,q,rate=7,limit=.13){return this.follow(name,q,rate,limit,Flow.turns)}
@@ -3198,36 +3225,92 @@ function longOf(d,n,K,s,unit){
     let sum=0,c=0;for(let i=0;i<n;i+=Math.max(1,n>>6)){const b=((i&3)*K*s+(i>>2)*4*K*s)*4;for(let k=1;k<K;k++)sum+=Math.hypot(d[b+k*4]-d[b+k*4-4],d[b+k*4+1]-d[b+k*4-3],d[b+k*4+2]-d[b+k*4-2])*unit;c++}
     return sum/Math.max(1,c);
 }
-// A kitchen knife. +y: from the handle to the tip, +x: the edge. The hand is at the origin.
+// A kitchen knife. +y: from the handle to the tip, +x: the edge. The hand is at the origin. The outline is that of a
+// chef's knife: a straight back that falls to the tip, a heel, a belly. Across it is a wedge with a softly curved face, an
+// edge that has been sharpened, and a back two millimetres thick that gets thinner towards the tip.
+// own: x: 0 face, 1 the sharpened edge, 2 back, 3 bolster, 4 handle; y: how far from the back to the edge, or round the handle.
 function forged(light){
-    const pos=[],nor=[],own=[],idx=[],n=22,back=y=>-.0165+.0148*Math.pow(clamp((y-.140)/.112),2.2),edge=y=>.0245-.0258*Math.pow(clamp((y-.060)/.192),3.2);
-    const put=(p,q,o)=>{pos.push(...p);nor.push(...q);own.push(o);return pos.length/3-1};
-    // Two sides that meet in the edge. The back is a millimetre and a half thick.
+    const pos=[],nor=[],own=[],idx=[],tip=.252,back=y=>-.0165+.0150*Math.pow(clamp((y-.135)/.117),2.3);
+    const edge=y=>y<.0632?mix(.0072,.0240,smooth(clamp((y-.0616)/.0016))):.0245-.0260*Math.pow(clamp((y-.066)/.186),2.9);
+    const put=(p,q,k,o)=>{pos.push(...p);nor.push(...vec(...q).normalize().toArray());own.push(k,o);return pos.length/3-1};
+    const rows=[.052,.0600,.0616,.0620,.0624,.0628,.0632,.0640];for(let i=1;i<=44;i++)rows.push(.064+(tip-.064)*Math.pow(i/44,.92));
+    const across=[0,.02,.05,.12,.22,.34,.46,.58,.69,.79,.87,.93],form=[.78,.95,1,.99,.96,.90,.81,.69,.55,.40,.27,.17];
+    const half=y=>mix(.00115,.00046,clamp((y-.06)/.19)),n=across.length;
     for(const s of [1,-1]){
-        const at=pos.length/3;
-        for(let i=0;i<=n;i++){const y=.060+.192*i/n,a=back(y),b=edge(y);[[a,.0009,0],[mix(a,b,.68),.0008,.68],[b,0,1]].forEach(([x,z,o])=>put([x,y,s*z],vec(o>.6?.10:.015,0,s).normalize().toArray(),o))}
-        for(let i=0;i<n;i++)for(let j=0;j<2;j++){const a=at+i*3+j,b=a+1,c=a+3,d=a+4;idx.push(...(s>0?[a,b,c,b,d,c]:[a,c,b,b,c,d]))}
+        const at=pos.length/3,w=n+2;
+        for(const y of rows){
+            const a=back(y),b=edge(y),far=Math.max(1e-4,b-a),h=half(y),x=k=>a+far*k,ground=Math.min(.985,Math.max(.90,1-.0015/far));
+            // The face as light sees it is rounder than it is.
+            for(let j=0;j<n;j++){const p=Math.max(0,j-1),q=Math.min(n-1,j+1),slope=(form[p]-form[q])/(across[q]-across[p])*h/.041;put([x(j===n-1?ground:across[j]),y,s*form[j]*h],[slope*4.2,.05*clamp((y-.10)/.15),s],0,across[j])}
+            put([x(ground),y,s*.17*h],[.42,0,s],1,0);put([b,y,0],[.42,0,s],1,1);
+        }
+        for(let i=0;i<rows.length-1;i++)for(let j=0;j<w-1;j++){if(j===n-1)continue;const a=at+i*w+j,b=a+1,c=a+w,d=c+1;idx.push(...(s>0?[a,b,c,b,d,c]:[a,c,b,b,c,d]))}
     }
-    {const at=pos.length/3;for(let i=0;i<=n;i++){const y=.060+.192*i/n;for(const z of [-.0009,.0009])put([back(y),y,z],[-1,0,0],0)}for(let i=0;i<n;i++){const a=at+i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
-    // The handle: oval, dark wood, with a collar.
-    {const at=pos.length/3,rings=[[-.062,.92],[-.058,1],[.050,.94],[.0505,1.02],[.061,1.0]],m=14;rings.forEach(([y,k],i)=>{for(let j=0;j<=m;j++){const t=2*PI*j/m;put([k*.0140*cos(t)-.001,y,k*.0098*sin(t)],vec(cos(t)/.0140,0,sin(t)/.0098).normalize().toArray(),i>2?3:2)}});
+    {const at=pos.length/3;for(const y of rows){const h=half(y)*.78;for(const z of [-1,0,1])put([back(y)-(z?0:.0002),y,z*h],[-1,0,z*.45],2,.5+.5*z)}for(let i=0;i<rows.length-1;i++)for(const j of [0,1]){const a=at+i*3+j;idx.push(a,a+1,a+3,a+1,a+4,a+3)}}
+    // The handle: two scales on the steel that goes all the way through, thicker at the end, and a bolster that runs into the blade.
+    // Each ring: how far along, half as wide, half as thick, how far out of the middle, which part.
+    {const m=28,rings=[[-.0660,.0060,.0040,.0028,4],[-.0655,.0110,.0068,.0028,4],[-.0630,.0142,.0088,.0027,4],[-.0560,.0154,.0097,.0024,4],[-.0400,.0146,.0098,.0012,4],[-.0150,.0130,.0092,-.0004,4],[.0150,.0128,.0090,-.0014,4],[.0360,.0132,.0089,-.0018,4],[.0420,.0130,.0088,-.0020,4],
+        [.0420,.0133,.0091,-.0020,3],[.0428,.0136,.0093,-.0020,3],[.0480,.0132,.0086,-.0024,3],[.0530,.0124,.0062,-.0032,3],[.0575,.0118,.0032,-.0044,3],[.0600,.0117,.0015,-.0047,3]],at=pos.length/3;
+        rings.forEach(([y,a,b,c,k],i)=>{const p=rings[Math.max(0,i-1)],q=rings[Math.min(rings.length-1,i+1)],fall=(p[2]-q[2])/Math.max(1e-4,q[0]-p[0]);for(let j=0;j<=m;j++){const t=2*PI*j/m,e=.78,u=Math.sign(cos(t))*Math.pow(abs(cos(t)),e),v=Math.sign(sin(t))*Math.pow(abs(sin(t)),e);put([a*u+c,y,b*v],[u/a*.0098,clamp(fall,-1.2,1.2),v/b*.0098],k,j/m)}});
         for(let i=0;i<rings.length-1;i++)for(let j=0;j<m;j++){const a=at+i*(m+1)+j;idx.push(a,a+m+1,a+1,a+1,a+m+1,a+m+2)}
-        const c=put([0,-.063,0],[0,-1,0],2);for(let j=0;j<m;j++)idx.push(c,at+j,at+j+1)}
-    const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(pos,3));q.setAttribute('normal',new T.Float32BufferAttribute(nor,3));q.setAttribute('own',new T.Float32BufferAttribute(own,1));q.setIndex(idx);
-    const m=new T.Mesh(q,new T.ShaderMaterial({uniforms:light.u,side:T.DoubleSide,vertexShader:'attribute float own;varying vec3 P,N,O;varying float part;void main(){O=position;part=own;vec4 p=modelMatrix*vec4(position,1.);P=p.xyz;N=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`
-        varying vec3 P,N,O;varying float part;${glow}
+        const c=put([.0028,-.0663,0],[0,-1,0],4,0);for(let j=0;j<m;j++)idx.push(c,at+j,at+j+1)}
+    const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(pos,3));q.setAttribute('normal',new T.Float32BufferAttribute(nor,3));q.setAttribute('own',new T.Float32BufferAttribute(own,2));q.setIndex(idx);
+    // What is etched into it, as into every other one.
+    let mark=null;const sheet=document.createElement?.('canvas');
+    if(sheet){sheet.width=512;sheet.height=96;const c=sheet.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,512,96);c.fillStyle='#fff';c.textAlign='center';c.font='600 38px Arial,sans-serif';if('letterSpacing' in c)c.letterSpacing='5px';c.fillText('STAINLESS STEEL',256,44);c.font='500 23px Arial,sans-serif';c.fillText('MOLYBDENUM VANADIUM',256,80);mark=new T.CanvasTexture(sheet);mark.anisotropy=8}
+    const m=new T.Mesh(q,new T.ShaderMaterial({uniforms:{...light.u,mark:{value:mark}},side:T.DoubleSide,vertexShader:'attribute vec2 own;varying vec3 P,N,O,Y;varying vec2 part;void main(){O=position;part=own;vec4 p=modelMatrix*vec4(position,1.);P=p.xyz;N=normalize(mat3(modelMatrix)*normal);Y=normalize(mat3(modelMatrix)*vec3(0.,1.,0.));gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`
+        varying vec3 P,N,O,Y;varying vec2 part;uniform sampler2D mark;${glow}
+        float grain(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+        float cloudy(vec2 p){vec2 i=floor(p),f=p-i;f*=f*(3.-2.*f);return mix(mix(grain(i),grain(i+vec2(1.,0.)),f.x),mix(grain(i+vec2(0.,1.)),grain(i+1.),f.x),f.y);}
+        // What a mirror that is a little rough shows in one direction: the room, the window as a pane, and every lamp as a spot.
+        vec3 seen(vec3 r,float rough){
+            vec3 c=roomLight(P,r)*1.25,w=normalize(cross(windowAt[1],windowAt[2])),q;float t=dot(windowAt[0]-P,w)/dot(r,w);
+            if(t>0.&&t<20.){q=P+r*t-windowAt[0];vec2 u=abs(vec2(dot(q,windowAt[1])/dot(windowAt[1],windowAt[1]),dot(q,windowAt[2])/dot(windowAt[2],windowAt[2])));float b=.10+1.6*rough;
+                c+=skyIn*4.2*smoothstep(1.+b,1.-b,u.x)*smoothstep(1.+b,1.-b,u.y)*(.55+.45*smoothstep(.35,.0,abs(u.x-.42)));}
+            float p=mix(150.,26.,clamp(rough*3.,0.,1.)),k=.05*p;
+            for(int i=0;i<2;i++){q=hallAt[i]-P;float d=dot(q,q);c+=hallIn*(i==0?1.:.6)*k*pow(max(0.,dot(r,q/sqrt(d))),p)/max(d,.05);}
+            q=phoneAt-P;float d=max(.0025,dot(q,q));q/=sqrt(d);c+=phoneIn/d*(.55*k*pow(max(0.,dot(r,q)),p)+.10*pow(max(0.,dot(r,q)),5.));
+            return c;
+        }
+        // Brushed from the back to the edge: every lamp is drawn out along the blade.
+        vec3 brushed(vec3 n,vec3 v,float along,float rough){
+            vec3 c=vec3(0.);float all=0.;for(int i=0;i<7;i++){float a=(float(i)-3.)/3.,w=exp(-2.*a*a);c+=w*seen(reflect(-v,normalize(n+Y*a*along)),rough);all+=w;}
+            return c/all;
+        }
+        vec3 soft(vec3 n){return roomLight(P,n)+skyIn*panel(P,n)+lampLight(P,n,hallAt[0],hallIn*.5,.1)+lampLight(P,n,hallAt[1],hallIn*.5,.1)+lampLight(P,n,phoneAt,phoneIn,.2);}
         void main(){
-            vec3 n=normalize(N),v=normalize(eyeAt-P),e;if(part>1.5){
-                e=roomLight(P,n)+skyIn*panel(P,n)+lampLight(P,n,hallAt[0],hallIn*.5,.1)+lampLight(P,n,hallAt[1],hallIn*.5,.1)+lampLight(P,n,phoneAt,phoneIn,.2);
-                gl_FragColor=vec4(e*(part>2.5?vec3(.30):vec3(.030,.020,.015)*(.8+.4*sin(O.y*900.+O.x*300.))),1.);return;
+            vec3 n=normalize(N),v=normalize(eyeAt-P),x=normalize(cross(Y,n));if(dot(n,v)<0.)n=-n;
+            float near=length(eyeAt-P),fine=1.-smoothstep(.35,1.1,near),fresnel=pow(1.-max(0.,dot(n,v)),5.);
+            const vec3 iron=vec3(.60,.61,.63);
+            if(part.x>3.5){
+                // Black laminated wood, a rivet three times, and the steel between the scales.
+                float ring=9.;for(int i=0;i<3;i++)ring=min(ring,length(O.xy-vec2(-.0009+.0010*float(1-i),.026-.033*float(i))));
+                float tang=smoothstep(.0013,.0010,abs(O.z)),pin=smoothstep(.0034,.0031,ring)*smoothstep(.004,.006,abs(O.z)),gap=smoothstep(.0009,.0,abs(ring-.0035))*step(.004,abs(O.z))+smoothstep(.0005,.0,abs(abs(O.z)-.0014));
+                float vein=cloudy(vec2(O.x*900.+O.z*500.,O.y*60.));vec3 wood=soft(n)*mix(vec3(.020,.016,.014),vec3(.052,.038,.030),vein*vein)+seen(reflect(-v,n),.30)*(.035+.5*fresnel);
+                vec3 metal=iron*(brushed(n,v,.10,.22)*.9+soft(n)*.20);float sees=1.-smoothstep(.45,1.3,near);
+                gl_FragColor=vec4(mix(wood,metal,max(tang,pin)*mix(.12,.85,sees))*(1.-.75*clamp(gap,0.,1.)*sees),1.);return;
             }
-            if(dot(n,v)<0.)n=-n;
-            // Brushed steel throws a light along the blade. The ground edge is brighter than the rest.
-            n=normalize(n+vec3(.018*sin(O.y*2600.),0.,.012*sin(O.y*4100.)));vec3 r=reflect(-v,n);
-            vec3 l=normalize(phoneAt-P),h=normalize(l+v);float bevel=smoothstep(.70,.80,part);
-            e=roomLight(P,r)*1.35+skyIn*panel(P,normalize(r+n*.35))*1.7+(lampLight(P,normalize(r+n*.5),hallAt[0],hallIn,.25)+lampLight(P,normalize(r+n*.5),hallAt[1],hallIn*.6,.25))*.9;e*=2.7;
-            float d=max(.0025,dot(phoneAt-P,phoneAt-P));e+=phoneIn/d*(.34*max(0.,dot(n,l))+.75*pow(max(0.,dot(n,h)),26.));
-            gl_FragColor=vec4(e*mix(vec3(.50,.52,.54),vec3(.80,.83,.86),bevel),1.);
+            if(part.x>2.5){gl_FragColor=vec4(iron*(brushed(n,v,.05,.10)*1.9+soft(n)*.12)*(1.+fresnel)*(1.-.6*smoothstep(.0008,.0,abs(O.y-.0422))),1.);return;}
+            if(part.x>1.5){gl_FragColor=vec4(iron*(brushed(n,v,.12,.16)*1.7+soft(n)*.20),1.);return;}
+            if(part.x>.5){
+                // The edge itself has been on a stone: finer than the rest, and at another angle.
+                n=normalize(n+x*.03*(grain(vec2(floor(O.y*9000.),3.))-.5)*fine);
+                gl_FragColor=vec4(vec3(.74,.76,.79)*(brushed(n,v,.16,.07)*2.3+soft(n)*.42)*(.82+.30*cloudy(vec2(O.y*70.,4.))),1.);return;
+            }
+            // Below a line that is never quite straight the harder steel in the middle comes out, and is smoother.
+            float s=part.y,wave=.755+.010*sin(O.y*120.)+.007*sin(O.y*271.+1.)+.012*(cloudy(vec2(O.y*300.,1.))-.5)+.09*smoothstep(.19,.25,O.y),core=smoothstep(wave-.03,wave+.05,s);
+            float hair=grain(vec2(floor(O.y*14000.),floor(O.x*160.)))-.5,hair2=grain(vec2(floor(O.y*5200.),floor(O.x*70.+7.)))-.5;
+            // It has been used: fine scratches, dried water, and where somebody has touched it.
+            vec2 o=O.yx*1000.;float a=o.x*.31+o.y*.95,b=-o.x*.42+o.y*.91,scratch=smoothstep(.985,1.,cloudy(vec2(a*2.3,o.x*.05+3.)))+smoothstep(.988,1.,cloudy(vec2(b*2.9,o.x*.07+9.)));
+            float smear=smoothstep(.52,.80,cloudy(o*.085+vec2(4.,1.7))*.65+cloudy(o*.24+9.)*.35),drop=0.;
+            for(int i=0;i<6;i++){vec2 c=vec2(82.+27.*float(i)+9.*grain(vec2(float(i),2.)),-9.+22.*grain(vec2(float(i),5.)));float r=1.3+1.9*grain(vec2(float(i),8.)),d=length(o-c)+.35*cloudy(o*1.4);drop+=smoothstep(.34,.0,abs(d-r))*.30*smoothstep(.35,.75,cloudy(o*.9+float(i)*7.))+.10*smoothstep(r,r-.8,d);}
+            n=normalize(n+Y*(hair*.055*(1.-.6*core)+hair2*.02)*fine+x*(cloudy(vec2(O.y*46.,O.x*30.))-.5)*.05);
+            float rough=mix(.15,.075,core)+.12*smear+.10*drop*fine;
+            vec3 c=brushed(n,v,mix(.20,.09,core),rough)*mix(1.75,2.35,core)*(1.-.12*smear)+soft(n)*(mix(.30,.27,core)+.05*smear+.10*drop*fine+.14*scratch*fine);
+            c*=1.+.10*(hair+hair2)*fine*(1.-core);c*=1.-.08*smoothstep(.03,.0,abs(s-wave));
+            // The words are etched: dull, and a little darker.
+            vec2 w=vec2((O.y-.076)/.052,(O.x+.0125)/.0098);if(N.x*0.+O.z>0.&&w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)c*=1.-.62*texture2D(mark,vec2(w.x,1.-w.y)).r;
+            gl_FragColor=vec4(iron*c*(1.+fresnel),1.);
         }`}));
     m.frustumCulled=false;m.visible=false;return m;
 }
@@ -3419,21 +3502,28 @@ void main(){
 const her_=vec(0,.86,0),pillow=vec(0,.80,.02);
 // Places in the room: x, z and the way a body faces there (0: towards the head of the bed).
 const spots={
-    man:[[1.30,-4.25,0],[1.29,-3.55,0],[1.12,-2.92,-.35],[.52,-2.34,-.23],[-.46,-2.34,.20],[-1.02,-2.80,-1.72],[.42,-3.02,PI],[1.40,-2.02,1.75],[1.00,-1.78,.12],[-1.08,-1.35,.2],[-1.02,-.44,1.45],[1.02,-.40,-1.45],[.98,-1.80,1.95],
-        [-1.00,-.92,PI/2],[1.00,-.82,-PI/2],[1.92,-2.56,-.62],[.45,-3.57,-.45]],
-    kid:[[.50,-3.52,.0],[.44,-2.95,-.14],[.26,-2.32,-.10],[.96,-1.02,-.9],[.93,-.50,-1.25]],
-    double:[[1.29,-3.92,0],[1.22,-3.30,-.2],[.92,-2.42,-.36],[.98,-.98,-1.0]],
-    sister:[[1.29,-4.30,0],[1.27,-3.55,-.05],[1.12,-2.80,-.25],[1.14,-2.10,-.12],[1.42,-1.64],[1.42,-1.06],[1.02,-.78,-.75]]
+    man:[[1.23,-4.25,0],[1.21,-3.55,0],[1.10,-2.72,-.35],[.52,-2.34,-.23],[-.46,-2.34,.20],[-1.02,-2.80,-1.72],[.36,-3.00,PI],[1.40,-2.02,1.75],[1.00,-1.84,.12],[-1.08,-1.35,.2],[-1.02,-.44,1.45],[1.02,-.40,-1.45],[.98,-1.80,1.95],
+        [-1.00,-.92,PI/2],[1.00,-.82,-PI/2],[1.85,-2.71,-.62],[.415,-3.60,-.30]],
+    kid:[[.44,-3.55,.0],[.44,-2.95,-.14],[.26,-2.32,-.10],[.96,-1.02,-.9],[.93,-.50,-1.25]],
+    double:[[1.20,-3.92,0],[1.16,-3.30,-.2],[.92,-2.42,-.36],[.98,-.98,-1.0]],
+    sister:[[1.24,-4.02,0],[1.21,-3.55,-.05],[1.13,-2.80,-.25],[1.14,-2.10,-.12],[1.46,-1.70],[1.50,-1.02],[1.02,-.78,-.75]]
 };
 const zone=x=>x>.72?1:x<-.72?-1:0,corner={1:[1.05,-2.26],[-1]:[-1.0,-2.28]};
 const throughTable=(a,b)=>{for(let i=0;i<=30;i++){const x=mix(a[0],b[0],i/30),z=mix(a[1],b[1],i/30);if(x>.68&&x<1.28&&z>-1.65&&z<-1.07)return true}return false};
+// The bedroom door: where it hangs, how wide it stands for a body with two arms, and how it stands while he is in the room.
+const hinged=[1.675,-3.564],WIDE=1.36,AJAR=.66;
+// A point of the leaf: so far from its hinge, so high, and so far in front of it, towards the room or (less than nothing) the corridor.
+const onLeaf=(a,far,y,off)=>vec(hinged[0]-far*cos(a)+off*sin(a),y,hinged[1]+far*sin(a)+off*cos(a));
+// The way through it: down the middle of what is open, and out of its reach before turning anywhere.
+const inDoor=p=>p[0]>.86&&p[1]<-2.95,threshold=[1.22,-3.50],clearOf=[1.15,-2.74];
 // From one place to another round the foot of the bed, never across it.
 function round(a,b){
-    const pts=[a.slice(0,2)],za=zone(a[0]),zb=zone(b[0]),out=z=>z>-2.05;
+    const pts=[a.slice(0,2)],za=zone(a[0]),zb=zone(b[0]),out=z=>z>-2.05,far=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])>.35,by=(p,q)=>inDoor(p)&&!inDoor(q)?[threshold,clearOf].filter((w,i)=>far(w,p)&&far(w,q)&&(i||p[1]<threshold[1])):[];
+    pts.push(...by(a,b));
     if(out(a[1])||out(b[1])){if(za!==zb||za===0){if(out(a[1])&&za)pts.push(corner[za]);if(out(b[1])&&zb&&za!==zb)pts.push(corner[zb])}}
-    pts.push(b.slice(0,2));
+    pts.push(...by(b,a).reverse(),b.slice(0,2));
     // The little table stands between the bed and the wall. Nobody walks through it: the way is behind it.
-    for(let i=pts.length-1;i>0;i--)if(throughTable(pts[i-1],pts[i])){const way=[[1.42,-1.68],[1.42,-1.05]];pts.splice(i,0,...(pts[i-1][1]<pts[i][1]?way:way.reverse()))}
+    for(let i=pts.length-1;i>0;i--)if(throughTable(pts[i-1],pts[i])){const way=[[1.48,-1.72],[1.52,-.98]];pts.splice(i,0,...(pts[i-1][1]<pts[i][1]?way:way.reverse()))}
     return pts;
 }
 const yawTo=(x,z,to=her_)=>Math.atan2(to.x-x,to.z-z);
@@ -3492,7 +3582,7 @@ class Actor{
             // An arm swings against its leg like a weight on a string, and bends on the way to the front.
             const sw=Math.asin(clamp(-x*w.arm*(o.swing??.10)*1.35*S/len,-.8,.8)),l=len*(1-.12*clamp(sw/.4,0,1)),lag=-x*w.hand*(o.swing??.10)*1.35*S/len;
             const hangs=vec(x*(o.away??.075)*S,-l*cos(sw),(.035+(o.fore||0))*S+l*sin(sw)).applyQuaternion(ahead).add(arm);
-            if(o.knife?.[0]===s&&!h)hangs.addScaledVector(vec(-x*.02,.13,.17).applyQuaternion(ahead),1);
+            const low=o.knife?.[0]===s&&!h?o.low||0:0;if(o.knife?.[0]===s&&!h)hangs.add(vec(mix(-x*.02,x*.02,low),mix(.13,.02,low),mix(.17,-.07,low)).applyQuaternion(ahead));
             let at=hangs,f=vec(-x*.08,-1,.10+lag+.25*clamp(sw/.4,0,1)).applyQuaternion(turn),k=vec(x,.02,.30).applyQuaternion(turn),curl=o.curl??.27,pole=vec(x*.35,-.2,-1).applyQuaternion(turn);
             if(h){
                 const m=h.k??1;at=hangs.lerp(h.at,m);
@@ -3500,8 +3590,8 @@ class Actor{
                 at.addScaledVector(vec(x,0,.6).applyQuaternion(turn),.06*sin(PI*m));
                 if(h.fingers)f.lerp(h.fingers,m).normalize();if(h.back)k.lerp(h.back,m).normalize();curl=Array.isArray(h.curl)?h.curl:mix(curl,h.curl??curl,m);if(h.pole)pole.lerp(h.pole,m);
             }
-            // A fist round a handle. The blade is turned across his leg.
-            if(o.knife?.[0]===s){curl=1.12;if(!h){f=vec(-x*.10,-1,.22).applyQuaternion(turn);k=vec(x*.62,.05,.78).applyQuaternion(turn)}}
+            // A fist round a handle. The blade is turned across his leg, or along it where there is no room (low).
+            if(o.knife?.[0]===s){curl=1.12;if(!h){f=vec(-x*.10*(1-low),mix(-1,-.87,low),mix(.22,-.50,low)).applyQuaternion(turn);k=vec(x*mix(.62,1,low),.05,mix(.78,.06,low)).applyQuaternion(turn)}}
             if(f_){
                 // Measured from the shoulder: an arm that only hangs goes along with the body.
                 at=keep(s+'at',at.clone().sub(arm),8.5,.025).clone().add(arm);f=keep(s+'f',f.clone().normalize(),9,.12).clone();k=keep(s+'k',k.clone().normalize(),9,.12).clone();pole=keep(s+'pole',pole.clone().normalize(),9,.12).clone();
@@ -3535,11 +3625,11 @@ class Company{
         this.looks=0;this.looked=0;this.coat=0;this.trace=0;
         this.clear();
     }
-    clear(){this.hands=[];this.looks=this.looked=this.coat=this.trace=0;this.standing=undefined;this.folds=[];this.steps=[];this.cracks=[];this.taps=[];this.paws=null;this.necks={};this.bends={};this.clock=-1;this.marks=[];this.who=this.also=null;this.kittenShade=null;this.sink=0;this.near=0;this.hump=null;this.light=null;this.phone=null;this.beam=this.tin=this.fallen=null;this.leaf=0;this.crawled=undefined;this.raid=null;this.hop=null;this.crawl=null;this.changes=[];this.touched=new Set();for(const a of Object.values(this.cast)){a.key='';a.visible=false;a.now=undefined;a.parted=0;a.flow=new Flow()}}
+    clear(){this.hands=[];this.looks=this.looked=this.coat=this.trace=0;this.standing=undefined;this.folds=[];this.steps=[];this.cracks=[];this.taps=[];this.paws=null;this.necks={};this.bends={};this.clock=-1;this.marks=[];this.who=this.also=null;this.kittenShade=null;this.sink=0;this.near=0;this.hump=null;this.light=null;this.phone=null;this.beam=this.tin=this.fallen=null;this.leaf=0;this.crawled=undefined;this.raid=null;this.hop=null;this.crawl=null;this.changes=[];this.touched=new Set();this.slid=this.open_=0;this.shutUp=false;this.within=false;for(const a of Object.values(this.cast)){a.key='';a.visible=false;a.now=undefined;a.parted=0;a.flow=new Flow()}}
     // s, d: numbers of the night. unseen: her eyes are shut, things may change.
     update(s,d,options,unseen){
         const g=attention,v=visit,now=s.phase>=PH.dawn?1000+s.at:score.clock,back=now<this.clock-.02;if(back)this.clear();
-        const was=this.clock;this.clock=now;this.dt=was<0?0:clamp(now-was,0,.1);this.steps.length=0;this.cracks.length=0;this.taps.length=0;this.hands.length=0;this.marks.length=0;this.who=this.also=null;this.kittenShade=null;this.sink=this.near=0;this.hump=this.light=this.phone=this.beam=this.behind=this.hood=this.hem=this.hop=null;this.tin=this.fallen;this.zoom=this.dim=this.lift=1;this.away=this.tears=0;this.view=this.ground=this.glance=this.strands=this.tips=null;this.haul=0;this.stood=null;this.drawn=false;this.cut=false;this.unseen=unseen;if(s.phase<PH.rush)this.raid=null;
+        const was=this.clock;this.clock=now;this.dt=was<0?0:clamp(now-was,0,.1);this.steps.length=0;this.cracks.length=0;this.taps.length=0;this.hands.length=0;this.marks.length=0;this.who=this.also=null;this.kittenShade=null;this.sink=this.near=0;this.hump=this.light=this.phone=this.beam=this.behind=this.hood=this.hem=this.hop=null;this.tin=this.fallen;this.zoom=this.dim=this.lift=1;this.away=this.tears=0;this.view=this.ground=this.glance=this.strands=this.tips=null;this.haul=0;this.stood=null;this.drawn=false;this.cut=false;this.within=false;this.unseen=unseen;if(s.phase<PH.rush)this.raid=null;
         // Somebody on the other side of the closed door comes to it from the side.
         if(visit.feet>.01&&visit.door<.06&&(attention.night===0||attention.night===4))this.behind=[1.22+.85*(1-visit.feet),visit.feet];
         for(const a of Object.values(this.cast))a.visible=false;
@@ -3641,20 +3731,33 @@ class Company{
     }
     // A weight on the bed: x, z, size, depth.
     weigh(x,z,l,w,h,o={}){this.marks.push([x,z,l,w,h,o.turn||0,o.creases??.5,o.edge||1])}
-    door(v){return v.door*1.02}
+    door(v){return v.door*WIDE}
+    // The right door of the closet: how far somebody has pushed it open. It does not come back by itself.
+    opens(k){this.open_=Math.max(this.open_,k);this.slid=.45*this.open_}
+    // Fingers in its hollow, wherever that has got to.
+    onPull(a,k){return k>.001?{Right:{k,at:vec(.630-this.slid,.79,-3.405),fingers:vec(-.55,.80,-.06),back:vec(.10,.05,1),curl:.22}}:undefined}
+    // A flat hand on the leaf, on the side of the room (1) or of the corridor (-1), or round its edge (0), as long as an arm gets there.
+    onDoor(a,s,k,side){
+        const q=this.leaf,at=onLeaf(q,side?.60:.815,1.07,side*.050),arm=a.body.pos[s+'Arm'],long=a.body.arm[0]+a.body.arm[1];k*=1-ramp(.98,1.22,arm.distanceTo(at)/long);
+        return k>.001?{[s]:{k,at,fingers:vec(-.35*cos(q),.9,.35*sin(q)),back:side?vec(side*sin(q),0,side*cos(q)):vec(-cos(q),0,sin(q)),curl:side?.15:.40}}:undefined;
+    }
 
     // ---- night 0
     man(v,g,now){
-        const a=this.cast.man,b=v.beat,t=now-v.since,P=spots.man;this.changes=[...this.touched].filter(Boolean);this.leaf=b>=14||v.shut?v.door:b>=4||v.here?Math.max(v.door,v.here&&b!==13?.66:0):v.door;if(b===5)this.leaf+=.66*ramp(.1,1.15,t);else if(b>5&&b<13)this.leaf+=.66*(1-ramp(.2,2.4,now-(this.inAt??=now)));else if(b===13&&!v.shut)this.leaf+=.66*ramp(0,.5,t)*(1-ramp(v.span-.9,v.span-.3,t));if(b===5)this.inAt=undefined;
+        const a=this.cast.man,b=v.beat,t=now-v.since,P=spots.man;this.changes=[...this.touched].filter(Boolean);this.leaf=b>=14||v.shut?v.door:b>=4||v.here?Math.max(v.door,v.here&&b!==13?AJAR:0):v.door;if(b===5)this.leaf+=(WIDE-AJAR)*ramp(.05,1.0,t);else if(b>5&&b<13)this.leaf+=(WIDE-AJAR)*(1-ramp(.2,2.4,now-(this.inAt??=now)));if(b===5)this.inAt=undefined;
+        // His right hand is free. The other one stays down at his leg wherever there is a door.
+        const right=(k,side)=>this.onDoor(a,'Right',k,side);
         const breathe=.006*sin(now*1.7),look=v.fake;a.bared=.62*look;
         if(b<3)return;
         // He waits behind the leaf. To look he brings the whole face into the gap,
         // and burglar.inc lets nobody be found before it is there.
-        if(b===3||b===4){a.stand([1.25-.14*look,-3.84,-.12]);this.show(a,9,{look:her_,toward:look,tilt:.08*look,lean:.10+.05*look,bow:.12,side:.11*look});return}
-        if(b===5){a.go('in',[[1.25,-3.84],P[1],P[2]],{began:v.since,at:.30,by:2.62,turnTo:-.35,lift:.045,plant:.30,heel:.8});const q=this.leaf,at=vec(1.675-.50*cos(q)-.03*sin(q),1.06,-3.564+.50*sin(q)-.03*cos(q));this.show(a,t,{look:her_,toward:.55,hands:{Left:{k:ramp(.05,.35,t)*(1-ramp(1.1,1.7,t)),at,fingers:vec(-.35*cos(q),.9,.35*sin(q)),back:vec(-sin(q),0,-cos(q)),curl:.15}}});return}
+        if(b===3||b===4){a.stand([1.25-.14*look,-3.84,-.12]);this.show(a,9,{look:her_,toward:look,tilt:.08*look,lean:.10+.05*look,bow:.12,side:.11*look,low:1});return}
+        if(b===5){a.go('in',[[1.21,-3.84],P[1],P[2]],{began:v.since,at:.30,by:2.62,turnTo:-.35,lift:.045,plant:.30,heel:.8});this.show(a,t,{look:her_,toward:.55,low:1-ramp(1.75,2.45,t),hands:right(ramp(.0,.42,t)*(1-ramp(.85,1.40,t)),-1)});return}
         if(!v.here&&b!==13&&!(b===15&&t<1.9))return;
         const from=P[v.from]||P[2],to=P[v.to]||P[2];
-        if(b===15){a.go('out'+v.since,[P[2],[1.27,-3.50],[1.30,-4.30]],{began:v.since,pace:.40,at:.15,turnTo:0});this.show(a,t,{look:vec(1.3,1.3,-4.6),toward:.7});return}
+        if(b===15){
+            // Open as far as it goes, out, and shut behind him.
+            this.leaf*=mix(1,WIDE/AJAR,ramp(0,.34,t));a.go('out'+v.since,[P[2],threshold,P[0]],{began:v.since,by:1.42,at:.12,turnTo:0});this.show(a,t,{look:vec(1.3,1.3,-4.6),toward:.7,low:1,hands:right(ramp(0,.2,t)*(1-ramp(.28,.50,t)),0)});return}
         if(b===16){
             // On the balls of his feet, slowly, and his eyes on the floor in front of them. Then a board gives.
             const q=ramp(.05,.34,t-v.thenAt),w=a.go('gotip'+v.since,round(from,to),{began:v.since,stride:.40*a.k,at:.25,by:v.thenAt,turnTo:to[2],lift:.115,plant:.42,heel:.95,width:.10});w.quiet=true;
@@ -3665,22 +3768,34 @@ class Company{
         if((b===20||b===21)&&t>1.05){
             // Not a step is heard. He goes and stands where the coats hang, or in the closet.
             const coats=b===20,by=coats?3.05:3.75,hide=P[coats?15:16],pts=coats?[P[2],[1.52,-2.92],hide]:[P[2],[.62,-3.02],hide],w=a.go('gotip'+v.since,pts,{began:v.since,at:1.05,by,stride:.42*a.k,turnTo:hide[2],lift:.10,plant:.36,heel:.95});w.quiet=true;
-            const in_=ramp(by-.9,by,t);if(!coats&&t>by-1.0)this.touched?.add('v_closetL');
-            this.show(a,t,{look:between(w.body(t+.5).p.clone().setY(.5),her_,Math.max(look,.5*in_)),toward:mix(.85,1,look),lean:mix(.15,coats?.13:.20,in_),bow:mix(.2,.06,look),crouch:mix(.03,coats?.21:.12,in_),tilt:(coats?-.17:.13)*look+.015*sin(now*.4),side:(coats?.05:0)*look,away:.02,swing:.04});
+            const in_=ramp(by-.9,by,t);if(!coats){this.opens(ramp(by-1.75,by-1.0,t));this.within=t>by-.5}
+            this.show(a,t,{look:between(w.body(t+.5).p.clone().setY(.5),her_,Math.max(look,.5*in_)),toward:mix(.85,1,look),lean:mix(.15,coats?.13:.20,in_),bow:mix(.2,.06,look),crouch:mix(.03,coats?.21:.12,in_),tilt:(coats?-.17:.13)*look+.015*sin(now*.4),side:(coats?.05:0)*look,away:.02,swing:.04,low:coats?0:ramp(by-1.7,by-1.0,t),hands:coats?undefined:this.onPull(a,ramp(by-2.0,by-1.6,t)*(1-ramp(by-1.15,by-.8,t)))});
             // The closet is dark, and the mirror of the dresser does not look into it.
             this.lift=mix(1,coats?1.5:2.4,in_);if(!coats)this.away=in_;this.near=.05;return;
         }
         if(b===14||b===20||b===21){
             // The door is behind him. He has pushed it shut without turning round.
             const q=this.leaf,push=ramp(0,.25,t)*(1-ramp(1.0,1.5,t));if(!a.key.startsWith('go')&&a.key!=='shut')a.go('shut',[P[2]],{began:v.since,face:P[2][2]});
-            this.show(a,this.way(a),{look:her_,toward:look,lean:.05+.03*look,tilt:.10*look+.02*sin(now*.4),bow:.10,crouch:.01,hands:{Left:{k:push,at:vec(1.675-.62*cos(q),1.06,-3.564+.62*sin(q)+.05),fingers:vec(.1,.7,-.7),back:vec(0,.5,.6),curl:.15}}});return;
+            this.show(a,this.way(a),{look:her_,toward:look,lean:.05+.03*look,tilt:.10*look+.02*sin(now*.4),bow:.10,crouch:.01,low:push,hands:right(push,1)});return;
         }
         if(b===6||b===13){
-            const quick=b===13,pts=round(from,b===13?P[0]:to);
-            a.go('go'+v.since,pts,{began:v.since,stride:(quick?.66:.52)*a.k,at:.05,by:v.span-(quick?.45:.16),turnTo:b===13?0:to[2],lift:quick?.06:.045,plant:quick?.20:.30,heel:quick?1:.8});
-            const k=clamp(t/v.span);this.show(a,t,{look:quick?vec(1.3,1.2,-4):her_,toward:quick?.8:.55*ramp(.30,.42,k)*(1-ramp(.62,.74,k)),lean:quick?.15:.07});
+            const quick=b===13,pts=round(from,b===13?P[0]:to),near=quick&&(v.from|0)===2;
+            a.go('go'+v.since,pts,{began:v.since,stride:(quick?.66:.52)*a.k,at:near?.38:.05,by:v.span-(quick?.80:.16),turnTo:b===13?0:to[2],lift:quick?.06:.045,plant:quick?.20:.30,heel:quick?1:.8});
+            const k=clamp(t/v.span);let hands,low=0;
+            if(!quick&&(v.to|0)===6&&v.then===7)hands=this.onPull(a,ramp(v.span-.60,v.span-.05,t));
+            if(quick){
+                // He pulls it open as he gets to it, so that it is out of his way, and shuts it from outside, turned round to her.
+                const w=a.walk;if(w.clears===undefined){w.clears=.42;for(let q=.42;q<v.span;q+=.05){const p=w.body(q).p;if(Math.hypot(p.x-hinged[0],p.z-hinged[1])<1.10){w.clears=q;break}w.clears=q}}
+                const c=w.clears,shut=ramp(v.span-.75,v.span-.25,t);this.leaf=mix(v.shut?0:AJAR,WIDE,ramp(c-.52,c,t))*(1-shut);low=ramp(c-1.1,c-.5,t);
+                hands=right(ramp(c-.80,c-.50,t)*(1-ramp(c-.42,c-.16,t)),0);
+                if(t>v.span-.8)hands=right(ramp(v.span-.75,v.span-.5,t),-1);
+            }
+            // Between the frame and the leaf he keeps his arms to himself.
+            const at=a.walk.body(t).p,slim=ramp(.48,.84,at.x)*ramp(-2.30,-2.80,at.z);
+            this.show(a,t,{look:quick?vec(1.3,1.2,-4):her_,toward:quick?.8:.55*ramp(.30,.42,k)*(1-ramp(.62,.74,k)),lean:quick?.15:.07,low:Math.max(low,slim),hands,away:mix(.075,.035,slim),swing:mix(.10,.035,slim)});
             this.near=.75*ramp(-1.9,-.9,a.eye.z);return;
         }
+        if(b===7&&(v.place|0)===6)this.opens(ramp(.05,1.25,t));
         const p=P[v.place|0]||P[2];if(a.key!=='at'+v.place){const w=a.walk;if(b===19&&a.key==='turn'+v.since);else if(!a.key.startsWith('go')||t>.0&&w.body(99).p.distanceTo(vec(p[0],0,p[1]))>.12)a.go('at'+v.place,[p],{began:now,face:p[2]})}
         if(b===17){
             // Down beside the bed. What is lower than its edge is not to be seen from the pillow. Then a face comes up over it.
@@ -3708,9 +3823,9 @@ class Company{
         if(b===7||b===8&&v.then===7){
             // His hands know what they are doing. The head follows them.
             const r=now*1.0,busy=still?0:1,j=(x,y,z,m=.05)=>vec(x+m*drift(r*1.7,1)*busy,y+m*.5*drift(r*2.3,2)*busy,z+m*drift(r*1.3,3)*busy),m=ramp(0,.8,b===7&&v.then===7?t:9);
-            const goal={5:[j(-1.30,.70,-2.98),j(-1.30,.72,-2.78,.04)],6:[j(.30,.95,-3.40,.03),j(.58,1.08,-3.44,.06)],7:[j(1.74,.72,-2.18,.04),j(1.70,.78,-1.98,.05)],8:[j(.92,.61,-1.42,.03),j(1.08,.63,-1.36,.05)]}[v.place|0];
+            const goal={5:[j(-1.30,.70,-2.98),j(-1.30,.72,-2.78,.04)],6:[j(.44,.98,-3.47,.05),j(.50,1.10,-3.50,.04)],7:[j(1.74,.72,-2.18,.04),j(1.70,.78,-1.98,.05)],8:[j(.92,.61,-1.42,.03),j(1.08,.63,-1.36,.05)]}[v.place|0];
             // What he opens stays open, what he takes is gone. He stands in front of it while it happens.
-            if(b===7&&t>1.5&&this.touched)this.touched.add({5:'v_drawer',6:'v_closetL',7:'v_bag'}[v.place|0]);
+            if(b===7&&this.touched&&(v.place|0)!==6&&t>((v.place|0)===5?.5:1.5))this.touched.add({5:'v_drawer',7:'v_bag'}[v.place|0]);
             const hook=(v.place|0)===7&&b===7?1-ramp(1.7,2.5,t):0;if(hook>0&&goal){goal[0].lerp(vec(1.97,1.44,-2.50),hook);goal[1].lerp(vec(1.97,1.48,-2.64),hook)}
             if(goal){
                 const mid=between(goal[0],goal[1],.5),low=(v.place|0)!==6?ramp(.75,.25,hook):0;
@@ -3719,6 +3834,8 @@ class Company{
                 // He does not straighten up for it: his hands stay where they are, and his eyes low enough to be met.
                 Object.assign(o,{lean:mix(mix(.13,.42*m+.07,low),.06+.10*low,round_),crouch:low*mix(.09*m,.20,round_),look:round_>.01?between(ahead,vec(her_.x,her_.y,her_.z),round_):ahead,toward:Math.max(.92*m,look),bow:mix(.3,.14,round_),yaw:clamp(away,-.62,.62)*round_,twist:clamp(away-clamp(away,-.62,.62),-.72,.72)*round_});
                 o.hands={Right:{k:m,at:goal[0],fingers:mid.clone().sub(vec(a.w?.p.x||0,1.1,a.w?.p.z||0)).normalize(),back:vec(0,.8,.3),curl:.55}};
+                // The door of the closet first, by its hollow, and then into it.
+                if((v.place|0)===6&&b===7){const q=1-ramp(1.15,1.75,t),h=this.onPull(a,1).Right;if(q>0)o.hands.Right={k:Math.max(m,q),at:between(goal[0],h.at,q),fingers:between(o.hands.Right.fingers,h.fingers,q),back:between(o.hands.Right.back,h.back,q),curl:mix(.55,h.curl,q)}}
             }
         }else if(b===9){
             const up=v.lamp,dir=vec(her_.x-p[0],0,her_.z-p[1]).normalize(),at=vec(p[0],1.36+breathe,p[1]).addScaledVector(dir,.40),sideways=vec(dir.z,0,-dir.x);
@@ -3773,7 +3890,7 @@ class Company{
         const kind=g.kind|0,key='w'+g.wave;if(kind>4&&kind!==7){this.herWays(a,kind,x,g.distance,g,now);return}
         // With her hair first: she is beside the bed long before it touches her.
         const D=kind===7?Math.min(1,g.distance*2):g.distance;
-        const far=[1.08,-3.05],ends={1:[x*.40,-2.42],2:[x*.96,x>0?-1.76:-1.22],3:[x*.96,-.86],4:[x*.98,-.42],7:[x*.96,-.52]},starts={1:far,2:[x*.42,-2.45],3:[x*1.02,-2.12],4:[x*1.05,-1.95],7:[x*1.05,-1.95]};
+        const far=[1.08,-3.05],ends={1:[x*.40,-2.42],2:[x*.96,x>0?-1.84:-1.22],3:[x*.96,-.86],4:[x*.98,-.42],7:[x*.96,-.52]},starts={1:far,2:[x*.42,-2.45],3:[x*1.02,-2.12],4:[x*1.05,-1.95],7:[x*1.05,-1.95]};
         const s0=starts[kind],e0=ends[kind],pts=kind===1?[s0,[mix(s0[0],e0[0],.5),-2.86],e0]:round(s0,e0);
         const w=a.go(key,pts,{stride:.33,pace:1,width:.06,lift:.018,plant:.45,heel:.35,turnTo:yawTo(e0[0],e0[1])});
         // Her steps only happen while nobody looks: the way is measured in distance, not in time.
@@ -3807,25 +3924,31 @@ class Company{
     // ---- night 2
     child(v,g,now){
         const a=this.cast.kid,b=v.beat,t=now-v.since,side=v.side||1,lost=this.s?.phase===PH.rush?this.frozen||0:0,seen=b===2&&!lost?0:smooth(v.watch);this.leaf=0;
-        this.changes.length=0;if(v.gap>.05)this.changes.push(v.gap>.35?'v_closetL':'v_closetS');
+        this.changes.length=0;this.closet(v,b,t);
         if(v.gap<.07&&!v.here)return;
         this.other(v,now);
-        const P=spots.kid.map((p,i)=>[p[0]*mix(1,side,ramp(1.1,2.6,i)),p[1],p[2]*mix(1,side,ramp(1.1,2.6,i))]),at=k=>{const i=Math.min(3,Math.floor(k)),f=k-i;return P[i].map((q,c)=>mix(q,P[i+1][c],f))};
-        let T=9;const over=v.high&&b!==15?this.overIt(P):null;if(!over)a.flat=null;
+        const P=spots.kid.map((p,i)=>[p[0]*mix(1,side,ramp(1.1,2.6,i)),p[1],p[2]*mix(1,side,ramp(1.1,2.6,i))]);P[0][1]-=.12*(1-ramp(.25,.44,this.slid));const at=k=>{const i=Math.min(3,Math.floor(k)),f=k-i;return P[i].map((q,c)=>mix(q,P[i+1][c],f))};
+        let T=9,over=v.high&&b!==15?this.overIt(P):null;if(!over)a.flat=null;this.within=v.place<.3||b===14&&t<2||b===12&&t<3.8;
         if(b===12){this.seeks(a,v,now,t,P,at,side);return}
         if(b===13){this.looksIn(a,v,now,t,P,side);return}
         if(b===15){this.letsGo(a,v,t,P,side);return}
         if(b===14&&t<.8){
             // Back into the dark, without a step.
-            a.stand([P[0][0]-.46*ramp(.02,.62,t),P[0][1]-.03*ramp(.02,.40,t),0]);this.away=1;this.near=.2;if(t<.64)this.show(a,9,{look:her_,toward:1,lean:.05,bow:.1,tilt:.1*side,swing:0});return;
+            a.stand([P[0][0]-.10*ramp(.10,.62,t),P[0][1]-.34*ramp(.0,.55,t),0]);this.away=1;this.near=.2;if(t<.64)this.show(a,9,{look:her_,toward:1,lean:.05,bow:.1,tilt:.1*side,swing:0});return;
         }
-        if(over){if(!a.key.startsWith('kc')){if(b===14)a.go('kc'+v.since,[[P[2][0],-4.0],[P[2][0],HANGS]],{began:v.since,at:.85,by:3.85,stride:.36,lift:.055,width:.055,heel:1}).above=over;else{a.stand([P[2][0],HANGS,0]);a.key='kc'+v.since;a.began=now}}}
+        if(over){if(!a.key.startsWith('kc')){if(b===14)a.go('kc'+v.since,[[P[2][0],HANGS-CLIMB],[P[2][0],HANGS]],{began:v.since,at:.85,by:3.85,stride:.42,lift:.055,width:.055,heel:1}).above={of:p=>this.climbs(P[2][0],p.z).of(p)};else{a.stand([P[2][0],HANGS,0]);a.key='kc'+v.since;a.began=now}}}
         else if(b===9){if(a.key!=='k'+v.since){const B=at(v.to);a.go('k'+v.since,this.laps(v,at(v.from),B),{began:v.since,stride:.44,by:v.span-.06,at:.04,turnTo:B[2],lift:.08,width:.055,run:1,heel:1.15})}}
         else if((b===4||b===5||b===6)&&v.from!==v.to&&v.from!==undefined){
-            const q0=b===4?.34:b===5?.38:1.4,q1=b===4?v.span-.42:b===5?1.80:2.74,A=at(b===4?v.from:v.from||0),B=at(b===4?v.to:0),pts=round(A,B);
+            const q0=b===4?.34:b===5?.38:1.4,q1=b===4?v.span-.42:b===5?1.80:2.74,A=at(b===4?v.from:v.from||0),B=b===6?[P[0][0],-3.70,0]:at(b===4?v.to:0),pts=round(A,B),front=[.45,-3.14];
+            // Straight in and straight out of the closet, not round the edge of its door.
+            if((b===4?v.to:0)<.3)pts.splice(-1,0,front);else if(v.from<.3)pts.splice(1,0,front);
             a.go('k'+v.since,pts,{began:v.since,stride:.40,by:q1,at:q0,turnTo:b===4?B[2]:0,lift:.07,width:.055,run:1,heel:1.15});
-        }else{const p=at(v.place);if(!(a.key.startsWith('k')&&b!==1))a.go('s'+v.place.toFixed(2),[p],{began:now,face:p[2],width:.055})}
+        }else if(b===6){if(a.key!=='kg'+v.since)a.go('kg'+v.since,[P[0].slice(0,2),[P[0][0],-3.70]],{began:v.since,at:3.0,by:4.3,stride:.2,face:0,turnTo:0,lift:.03,width:.055})}
+        else{const p=at(v.place);if(!(a.key.startsWith('k')&&b!==1))a.go('s'+v.place.toFixed(2),[p],{began:now,face:p[2],width:.055})}
         if(a.key)T=this.way(a);
+        // On its way up there: out of the closet, up the wall over it, and round the corner.
+        if(over&&b===14)over=this.climbs(P[2][0],a.walk.body(T).p.z);
+        if(b===14&&t<1.1)this.cut=true;
         // Counting: both hands over the face. Then they come down to the chin.
         const p=at(v.place),hide=(b===2?1-ramp(.10,.42,lost):b===3||b===10?1-ramp(.10,.42,t):b===7?1-ramp(.18,.95,t):b===1?ramp(.5,1.2,t):b===9?ramp(.02,.40,t):b===11?ramp(.05,.5,t):b===14?ramp(3.3,3.9,t):0),run=b===4||b===5||b===6||b===9?a.walk.body(T).go:0,leanIn=b===5||b===6?ramp(3.5,4,v.from)*(1-(b===5?ramp(.02,.46,t):ramp(.9,1.46,t))):b===4&&v.to>v.from?ramp(3.5,4,v.to)*ramp(v.span-.72,v.span-.02,t):ramp(3.5,4,v.place);
         // While it counts its neck gives way, further every time. That is how one sees how long there is left. Then it is straight again at once,
@@ -3837,7 +3960,7 @@ class Company{
             this.fold=this.neck('fold',most*(.93*at.filter(q=>done>=q).length/at.length+.07*done),0);
         }else{delete this.necks.fold;if(b!==7&&b!==3)this.fold=0}
         if(v.lap>.001||b===16||b===17){this.onTheBed(a,v,now,t,b,p,b>15?0:hide,Math.max(seen,b===3?ramp(.2,.6,t):b===7?ramp(.3,1.05,t):b===17?1-ramp(0,.36,t):0),b===3?(this.fold||0)*done:this.fold||0);if(b===3&&abs(this.fold||0)>.5&&t>=.05&&t-this.dt<.05)this.cracks.push(['kid',.6]);return}const fold=b===3?(this.fold||0)*done:this.fold||0;if(b===3&&abs(this.fold||0)>.5&&t>=.05&&t-this.dt<.05)this.cracks.push(['kid',.6]);
-        const o={look:over?over.of(her_):her_,toward:mix(b===9?0:.35,1,Math.max(seen,b===3?ramp(.2,.6,t):b===10?ramp(.25,.7,t):b===7?ramp(.3,1.05,t):b===8?1:0))*(1-.7*hide),bow:mix(.10,.42,hide),lean:.04+.10*hide+.12*run,tilt:side*(.05+.28*(v.round%2)*seen+.16*leanIn*seen)*(1-Math.min(1,abs(fold)))+fold,away:.10,curl:.3,swing:.16,twist:.02*this.sway(1,1.4),side:.03*this.sway(1,1.1)+(b===9?-.13*(this.bank||0)*run:0),reachNeck:over?1.7:undefined};
+        const o={look:over?(over.back||over.of)(her_):her_,toward:mix(b===9?0:.35,1,Math.max(seen,b===3?ramp(.2,.6,t):b===10?ramp(.25,.7,t):b===7?ramp(.3,1.05,t):b===8?1:0))*(1-.7*hide),bow:mix(.10,.42,hide),lean:.04+.10*hide+.12*run,tilt:side*(.05+.28*(v.round%2)*seen+.16*leanIn*seen)*(1-Math.min(1,abs(fold)))+fold,away:.10,curl:.3,swing:.16,twist:.02*this.sway(1,1.4),side:.03*this.sway(1,1.1)+(b===9?-.13*(this.bank||0)*run:0),reachNeck:over?1.7:undefined};
         if(leanIn>.01){Object.assign(o,{stoop:leanIn,eyes:vec(side*.34,.82+.01*this.sway(1,1),-.47),bend:.42,crouch:0});this.weigh(side*.55,-.42,.16,.13,-.022*leanIn);this.sink=side*.45*leanIn}
         // Where the face was a moment ago, and how far the feet have carried it since.
         const was=over&&a.flat||a,on=b===9?a.walk.body(T).p.sub(a.walk.body(T-this.dt).p):vec(),face=(k)=>{const q=was.head||quat(),e=was.eye||vec(p[0],1,p[1]);return k.clone().applyQuaternion(q).add(e).add(on)};
@@ -3852,7 +3975,7 @@ class Company{
         }
         // What it is to be seen by has to fall on its face, wherever that is.
         a.bared=(over||v.lap>.5?.55:.30*ramp(3.4,4,v.place))*Math.max(seen,b===3?ramp(.1,.5,t):0);
-        this.near=.20+.74*ramp(1.5,3.6,v.place);this.show(a,T,o);this.away=over?0:1-ramp(.1,.6,v.place);if(over){a.flat={head:a.head.clone(),eye:a.eye.clone(),Left:a.body.pos.LeftArm.clone(),Right:a.body.pos.RightArm.clone()};a.turnOver(over);a.look=her_}
+        this.near=.20+.74*ramp(1.5,3.6,v.place);this.show(a,T,o);this.away=over?over.in||0:1-ramp(.1,.6,v.place);if(over){a.flat={head:a.head.clone(),eye:a.eye.clone(),Left:a.body.pos.LeftArm.clone(),Right:a.body.pos.RightArm.clone()};a.turnOver(over);a.look=her_}
     }
     // ---- night 3
     cold(v,g,now){
@@ -3883,7 +4006,7 @@ class Company{
     // ---- night 4
     double(v,g,now){
         // Counting it sits there as if it hummed. With the noise of a phone, or a voice from the corridor, it stands there and looks.
-        const a=this.cast.double,kind=v.beat,b={12:3,13:4,18:4,19:4}[kind]||kind,t=now-v.since,P=spots.double;this.leaf=v.door*1.02;a.loose=kind>13&&kind<18;a.bared=.42*smooth(v.watch)*ramp(2.4,3,v.place);
+        const a=this.cast.double,kind=v.beat,b={12:3,13:4,18:4,19:4}[kind]||kind,t=now-v.since,P=spots.double;this.leaf=v.door*WIDE;a.loose=kind>13&&kind<18;a.bared=.42*smooth(v.watch)*ramp(2.4,3,v.place);
         if(v.place<-.98||!(v.here||v.place>-1&&now>1.3))return;
         const at=k=>{k=clamp(k,0,3);const i=Math.min(2,Math.floor(k)),f=k-i;return P[i].map((q,c)=>mix(q,P[i+1][c],f))};
         if(kind===14){this.handAlone(a,v,now,t);return}
@@ -3896,7 +4019,7 @@ class Company{
         else if(b===2)a.go('d2'+v.since,[P[0],P[1]],{began:v.since,at:1.32,by:2.26,turnTo:P[1][2],stride:.45,lift:.03,heel:.8});
         else if(b===3&&t>.08||b===6||b===8){
             const from=b===3?v.from:b===6?3:0,to=b===3?v.to:b===6?0:3,q0=b===3?.24:b===6?.34:6.10,q1=b===3?(to>2.5?2.62:1.96):b===6?3.2:8.3;
-            if(from!==to)a.go('d'+b+v.since,round(at(from),b===6?[1.29,-4.1]:at(to)),{began:v.since,stride:.5,by:q1,at:q0,turnTo:b===6?PI:at(to)[2]+(b===3&&v.trick&&to<2.5?PI*.94*(v.side||1):0),lift:.03,heel:.8});
+            if(from!==to)a.go('d'+b+v.since,round(at(from),b===6?[1.20,-4.1]:at(to)),{began:v.since,stride:.5,by:q1,at:q0,turnTo:b===6?PI:at(to)[2]+(b===3&&v.trick&&to<2.5?PI*.94*(v.side||1):0),lift:.03,heel:.8});
             else if(b===3&&v.trick&&to<2.5)a.go('d*'+v.since,[at(to)],{began:v.since,at:.3,by:1.7,face:at(to)[2]+PI*.94*(v.side||1)});
             else if(!a.key.startsWith('d'))a.go('d@'+to,[at(to)],{began:now,face:at(to)[2]});
         }else if(!a.key)a.go('d@'+v.place,[at(v.place)],{began:now,face:at(v.place)[2]});
@@ -3926,11 +4049,11 @@ class Company{
     }
     // ---- the real one
     rescue(s){
-        const here=attention.night===stay,a=this.cast.sister,t=s.at+(here?5.6:0),P=spots.sister;this.leaf=here?0:.95*ramp(1.05,1.72,t);
-        if(t<1.5)return;
+        const here=attention.night===stay,a=this.cast.sister,t=s.at+(here?5.6:0),P=spots.sister;this.leaf=here?0:WIDE*ramp(1.05,1.66,t);
+        if(t<1)return;
         // She has shut her eyes for a moment. Her sister stands in the doorway now and watches the corridor.
         if(t>=RELIEF+.5&&!here){
-            this.trace=attention.night+1;a.go('guards',[[1.27,-3.36,PI]],{began:RELIEF,face:PI});this.haul=0;
+            this.trace=attention.night+1;a.go('guards',[[1.18,-3.36,PI]],{began:RELIEF,face:PI});this.haul=0;
             this.show(a,t,{lean:.03,bow:.05,look:vec(1.9,1.45,-6),toward:.75,face:{browSad:.3}});
             return;
         }
@@ -3940,6 +4063,8 @@ class Company{
         // Frightened for her until she sees that she is awake and breathing.
         const say=this.saying||0;o.face={browSad:.80-.38*calm,browUp:.30,wide:.22*(1-calm),smile:.30*calm,open:.12+.10*down*(1-calm)+.60*say,oo:.3*say*(.5+.5*sin(t*9.1)),ee:.28*say*(.5+.5*sin(t*7.3+2))};
         o.hands={Right:{k:reach_,at:vec(.12,.665,-.50),fingers:vec(-.75,-.12,.45),back:vec(0,1,.1),curl:.16},Left:{k:down,at:vec(.58,.60,-.86),fingers:vec(-.5,-.1,.5),back:vec(0,1,0),curl:.12}};
+        // She has thrown it open with one hand, and is through it while it still swings.
+        const pushed=here?undefined:this.onDoor(a,'Right',1-ramp(1.26,1.74,t),-1);if(pushed)o.hands=pushed;
         this.weigh(.10,-.52,.13,.10,-.022*reach_);this.weigh(.55,-.84,.16,.14,-.05*down);this.sink=.6*down;this.near=down;this.show(a,t,o);
     }
     // Being found. What strike.inc has decided is shown here, and by raid.js.
@@ -4058,7 +4183,7 @@ Object.assign(Company.prototype,{
         a.parted=.46*bare;a.bared=bare;this.cut=true;a.key='c'+g.wave+kind;this.who=a;
         if(kind===5){
             // Along the ceiling, belly to it. There is nobody in the room. Looked at for too long she lets herself down.
-            const w=this.way_(a.key,[[.74,-3.22],[.26,-2.72],[x*.15,-2.05],[x*.10,-1.40],[x*.05,-.84]],{stride:.44,front:.42,back:.34,hands:.29,feet:.27}),s=w.still(w.length*Math.min(1,D/.90)),m=w.at(s),over=overhead(CEILING,m.p.x,m.p.z,m.a),there=over.of(her_);
+            const w=this.way_(a.key,[[.52,-2.78],[.28,-2.52],[x*.15,-2.02],[x*.10,-1.40],[x*.05,-.84]],{stride:.44,front:.42,back:.34,hands:.29,feet:.27}),s=w.still(w.length*Math.min(1,D/.90)),m=w.at(s),over=overhead(CEILING,m.p.x,m.p.z,m.a),there=over.of(her_);
             a.face=this.mood(a,{});
             a.sprawl({yaw:m.a,tip:[1.30,1.46],hip:m.p.clone().addScaledVector(m.d,-.21).setY(.33),look:there,lean:x*.25,...this.onFours(w,s,{knee:[1.2,1,.35],elbow:[1.3,1,-.2]})}).turnOver(over);
             if(k>0){
@@ -4118,6 +4243,8 @@ Object.assign(Company.prototype,{
 // What the child does when it does not simply count. child.inc says when, and for how long.
 // How far from her it hangs from the ceiling.
 const HANGS=-2.24;
+// How long its way up there is, from inside the closet.
+const CLIMB=2.6;
 Object.assign(Company.prototype,{
     // Round and round between the bed and the closet, and from there to where it stops. As many times as it takes until then.
     laps(v,A,B){
@@ -4129,7 +4256,7 @@ Object.assign(Company.prototype,{
     },
     // The other one. It leans out of the dark into the gap of the closet, for as long as the first one counts.
     other(v,now){
-        const a=this.cast.kid2;if(!a||!(v.twin>.01)||v.gap<.35)return;
+        const a=this.cast.kid2;if(!a||!(v.twin>.01)||this.slid<.29)return;this.within=true;
         const k=smooth(clamp(v.twin)),x=mix(.30,.572,k),e=vec(x,.95,-3.50);
         a.stand([x-.03,-3.54,-.12]);a.face={smile:.62*k,wide:.75,browUp:.25,open:.10};
         a.pose(9,{look:her_,toward:1,tilt:.26*k+.02*sin(now*.8),lean:.10,bow:.06,side:-.10*k,away:.02,hands:{Right:{k,at:vec(.505,.80,-3.43),fingers:vec(.25,.95,.15),back:vec(-.3,.1,1),curl:.35,pole:vec(-.6,-.8,-.2)}}});
@@ -4137,6 +4264,26 @@ Object.assign(Company.prototype,{
     },
     // The quilt before its chest, as high as it holds it.
     pulledUp(k,x=0){if(k<=0)return;const up=q=>Math.max(.05,.852-this.high(q,-.985))*k;this.marks.push([x,-.985,.25,.090,up(x),0,.45,1.5],[x+.18,-1.10,.11,.16,.62*up(x+.18),.5,.4,1.6],[x-.18,-1.10,.11,.16,.62*up(x-.18),-.5,.4,1.6])},
+    // Where on that way it is, by how far its feet have come (z, as if it went over the floor). On its back out of the open
+    // closet, head first; up the wall above it; and over the corner, until it hangs the other way up like anything that walks there.
+    climbs(x,z){
+        const k=clamp(1-(HANGS-z)/CLIMB),mid=.52,out=smooth(clamp(k/.34)),up=smooth(clamp((k-.24)/.50)),turn=smooth(clamp((k-.42)/.36)),c0=vec(x,mid,z),wall=mix(-4.15,-3.45+mid+.06,out);
+        // It does not leave the wall before its feet have come up to the corner.
+        const e=.05*smooth(clamp((1-k)/.2)),far=(wall+z)/2+Math.hypot((wall-z)/2,e);
+        const c1=vec(mix(.43,x,smooth(clamp((k-.2)/.55))),mix(1.27,CEILING-mid,up),far);
+        const q=quat().setFromAxisAngle(vec(1,0,0),turn*PI/2).multiply(quat().setFromAxisAngle(vec(0,1,1).normalize(),PI)),i=q.clone().invert();
+        return{q,in:1-ramp(.14,.34,k),of:p=>p.clone().sub(c0).applyQuaternion(q).add(c1),back:p=>p.clone().sub(c1).applyQuaternion(i).add(c0)};
+    },
+    // The door of the closet, as it is heard: it runs open, and it is pushed shut. When it only sounds as if somebody had gone
+    // back in there it does fall shut, and is open again as soon as nobody looks.
+    closet(v,b,t){
+        const wide=clamp(v.gap/.54);if(wide<=0&&b!==6){this.slid=0;this.shutUp=false;return}
+        if(b===8){this.shutUp=t>1.62;this.open_=1-ramp(1.62,2.02,t)}
+        else if(b===6)this.open_=Math.min(1,1-ramp(4.72,5.12,t));
+        else if(this.shutUp){if(this.unseen||b===5||b===12||b===14||v.twin>0)this.open_=this.unseen?1:Math.min(1,this.open_+this.dt*3);if(this.open_>=1)this.shutUp=false}
+        else this.open_=wide;
+        this.slid=.45*this.open_;
+    },
     // Where it hangs: over the place in front of the bed, and everything the other way up.
     overIt(P){return overhead(CEILING,P[2][0],0,0)},
     // It lets go of the ceiling, and on the way down it turns the right way up. Its feet are the first thing on the floor.
@@ -4179,13 +4326,13 @@ Object.assign(Company.prototype,{
         const from=at(v.from>.5?v.from:v.first||2);
         if(t<3.42){
             if(t<.02||v.from>.5)this.set_=v.from;
-            const start=at(this.set_||2);if(a.key!=='kh'+v.since)a.go('kh'+v.since,[start,[P[0][0],-3.40],[P[0][0]-.10,-3.56]],{began:v.since,at:.08,by:1.05,stride:.40,lift:.07,width:.055,run:1,heel:1.15});
-            const in_=ramp(.95,1.3,t),reach=i=>.5+.5*sin(now*5.3+i*2.4),T=this.way(a),hand=i=>({k:in_*.95,at:vec(P[0][0]-.10+i*.10,.62+.42*reach(i),-3.66),fingers:vec(-i*.1,.25,-.95),back:vec(0,.9,.2),curl:.3});
+            const start=at(this.set_||2);if(a.key!=='kh'+v.since)a.go('kh'+v.since,[start,[.46,-3.20],[P[0][0]-.02,-3.56]],{began:v.since,at:.08,by:1.05,stride:.40,lift:.07,width:.055,run:1,heel:1.15});
+            const in_=ramp(.95,1.3,t),reach=i=>.5+.5*sin(now*5.3+i*2.4),T=this.way(a),hand=i=>({k:in_*.95,at:vec(P[0][0]+i*.09,.62+.42*reach(i),-3.66),fingers:vec(-i*.1,.25,-.95),back:vec(0,.9,.2),curl:.3});
             this.show(a,T,{look:vec(.42,.55+.25*sin(now*2.2),-4.2),toward:.9,lean:.05+.16*in_,bow:.15,swing:.18,crouch:.03*in_,hands:{Left:hand(-1),Right:hand(1)}});this.away=in_;this.near=.2;return;
         }
         const goal=P[3],down=ramp(4.45,4.85,t);
         if(down>=1){this.hidden(a,side);return}
-        if(a.key!=='kj'+v.since)a.go('kj'+v.since,round(P[0],goal),{began:v.since,at:3.42,by:4.62,stride:.46,lift:.08,width:.055,run:1,heel:1.15,turnTo:-side*1.2});
+        if(a.key!=='kj'+v.since)a.go('kj'+v.since,[P[0].slice(0,2),[.45,-3.14],...round([.45,-3.0],goal).slice(1)],{began:v.since,at:3.42,by:4.62,stride:.46,lift:.08,width:.055,run:1,heel:1.15,turnTo:-side*1.2});
         this.show(a,this.way(a),{look:her_,toward:.25*(1-down),lean:.13,bow:.3,swing:.2,stoop:down,eyes:vec(side*.88,mix(.80,.30,down),goal[1]),bend:1.2,hands:{}});this.near=.3+.4*ramp(3.6,4.6,t);
     },
     // Below the edge of the bed. That is where its voice comes from.
@@ -4674,7 +4821,7 @@ Object.assign(Company.prototype,{
     },
     // The way out: she gets up if she sat, turns round, and does not look back.
     goesOut(a,D,r,v){
-        const sits=v.beat===14;r.rise=v.place>2.5?.55:sits?.60:.20;const pts=round([r.p.x,r.p.z],[1.28,-3.30]);pts.push([1.30,-4.30]);
+        const sits=v.beat===14;r.rise=v.place>2.5?.55:sits?.60:.20;const pts=round([r.p.x,r.p.z],[1.20,-4.30]);
         r.walk=new Walk(pts,{width:.075,stride:.52,at:r.rise*.6,by:D-.04,legs:a.body.legsOf,lift:.035,turnTo:PI,faceFrom:sits?PI:Math.atan2(r.eye.x-r.p.x,r.eye.z-r.p.z),...(r.feet&&v.place<=2.5?{feet:r.feet}:{})});
     },
     // Flat on the floor, along the bed: from the pillow that is nowhere.
@@ -5201,38 +5348,66 @@ void main(){
 // The night as it looks from the pillow: which lamps are on, where the eyes go,
 // what is heard with them shut, and which of the two views is up.
 // What closed eyes see of a sound: where it was made, and how loud. Never who made it.
+// The rings are made from the recordings as they are played, each of them from its own place: what is not heard leaves none, and
+// what is broken off leaves no more of them.
 class Echoes{
-    constructor(){this.clear();this.known={}}
+    constructor(){this.clear();this.known=new Map()}
     clear(){this.queue=[]}
-    // Where a recording speaks up again after a gap. A pause in a line is a pause in the drawing, too.
-    beats(id,c){
-        const key=id+'/'+c.at+'/'+c.length;if(this.known[key])return this.known[key];
-        const sr=c.buffer.sampleRate,f=c.buffer.getChannelData(0),n=Math.floor(sr/32),from=Math.floor(c.at*sr),loud=[],out=[];
-        for(let i=from;i<Math.min(f.length,from+c.length*sr);i+=n){let e=0;for(let k=i;k<Math.min(f.length,i+n);k+=4)e+=f[k]*f[k];loud.push(e)}
-        const most=Math.max(...loud);let last=-20,said=-20;
-        loud.forEach((e,k)=>{if(e<=most*.03)return;if((k-last>5||k-said>17)&&out.length<8){out.push(k/32);said=k}last=k});
-        return this.known[key]=out.length?out:[0];
+    // Nothing is heard any more, so nothing more is coming.
+    stop(now){this.queue=this.queue.filter(e=>e.t<=now)}
+    // How loud a recording is from one sixty-fourth of a second to the next.
+    curve(c){
+        const key=c.at+'/'+c.length+'/'+c.buffer.length;let e=this.known.get(key);if(e)return e;
+        const sr=c.buffer.sampleRate,f=c.buffer.getChannelData(0),n=Math.floor(sr/64),from=Math.floor(c.at*sr),to=Math.min(f.length,from+c.length*sr);e=[];
+        for(let i=from;i<to;i+=n){let sum=0,m=0;for(let k=i;k<Math.min(to,i+n);k+=4,m++)sum+=f[k]*f[k];e.push(sqrt(sum/m))}
+        this.known.set(key,e);return e;
     }
-    // path: [right, up, towards the foot] from the pillow, or a list with times in front. c: the cut that is played.
+    // by: a recording that plays from clock time by.at on. to: its place (spot, atEar), which may move. A new ring whenever it speaks up again
+    // after a gap, or goes on for half a second. A pause in a line is a pause in the drawing, too.
+    hear(now,clock,by,to,{name,c,from,level}){
+        const e=this.curve(c),i0=Math.floor(from*64),i1=Math.min(e.length,Math.ceil((from+by.duration*by.rate)*64));let most=0,last=-9,said=-9;
+        for(let i=i0;i<i1;i++)most=Math.max(most,e[i]);
+        for(let i=i0;i<i1;i++){
+            if(!(e[i]>most*.17))continue;
+            const k=(i-i0)/64/by.rate;
+            if(k-last>.16||k-said>.53){said=k;this.add(now+by.at-clock+k,by.at+k,this.along(to.way,by.at+k-to.since),level*Math.max(...e.slice(i,Math.min(i1,i+7))),to,name,by)}
+            last=k;
+        }
+    }
+    along(way,t){
+        let i=0;while(i<way.length-2&&way[i+1][0]<t)i++;
+        const a=way[i],b=way[Math.min(i+1,way.length-1)],k=b===a?0:clamp((t-a[0])/Math.max(.01,b[0]-a[0]));return[1,2,3].map(n=>mix(a[n],b[n],k));
+    }
+    // Something that goes on until it is stopped: a hinge, somebody who hums.
+    held(now,clock,node){
+        const q=node.of,e=this.curve(q.c),pos=(q.offset+(clock-node.began)*q.rate)%q.c.length,v=e[Math.min(e.length-1,Math.floor(pos*64))];
+        q.most??=Math.max(...e);if(!(v>q.most*.17))return;
+        const gap=clock-(q.last??-9)>.16;q.last=clock;if(clock-node.began<.05||!(clock-(q.said??-9)>(gap?.45:.95)))return;
+        q.said=clock;this.add(now,clock,node.place,q.level*node.much*Math.max(...e.slice(Math.floor(pos*64),Math.floor(pos*64)+7)),q,q.name,node);
+    }
+    // w: when it is, by the clock of the sound card. loud: how loud the recording itself is then.
+    add(t,w,p,loud,to,id,by){
+        const db=20*Math.log10(loud*(to.ear||Math.pow(heardAt(p,{zone:to.zone}).level,to.bend))+1e-9),far=Math.hypot(...p);if(db<-46)return;
+        const voice=/^say-/.test(id)||!!sound?.library?.[id],soft=/^(cloth|rub|crawl|press|bed|meat|peel|rasp|gurgle|gush|part|shuts|gulp|gnash|scuff|(man|her|kid|sim|my)(In|Out))/.test(id);
+        const level=clamp(.52+.024*(db+30)+(voice?.12:0),.16,1.15),look={how:voice?2:soft?1:0,life:voice?1.45:soft?1.55:1.30,level,reach:clamp(.34+.6*level*(.7+.12*far),.32,1.15),db};
+        // Several small things in one place, one right after the other, are one sound. The loudest of them says when it is.
+        // What is said keeps its own.
+        const one=this.queue.find(e=>e.by!==by&&(e.how===2)===voice&&abs(e.w-w)<.32&&Math.hypot(e.p[0]-p[0],e.p[1]-p[1],e.p[2]-p[2])<.35&&!(e.by?.ends<e.w)&&!(abs(e.w-w)>.14&&db>e.db+7));
+        if(one){if(db>one.db+7||w<one.w)Object.assign(one,{t,w,p,by});if(db>one.db)Object.assign(one,look);return}
+        this.queue.push({t,w,p,by,seed:(this.count=(this.count||0)+1)*1.618%17,...look});
+        while(this.queue.length>80)this.queue.shift();
+    }
+    // Without a sound card there is only what the script says. path: [right, up, towards the foot] from the pillow, or a list with times in front.
     stamp(now,id,path,delay=0,rate=1,c=null,level=.1){
         if(!path)return;
-        const moves=Array.isArray(path[0])?path:[[0,...path]],end=moves.at(-1)[0],place=t=>{
-            let i=0;while(i<moves.length-2&&moves[i+1][0]<t)i++;
-            const a=moves[i],b=moves[Math.min(i+1,moves.length-1)],k=b===a?0:clamp((t-a[0])/Math.max(.01,b[0]-a[0]));return[1,2,3].map(n=>mix(a[n],b[n],k));
-        };
-        const voice=/^say-/.test(id)||!!sound?.library?.[id],soft=/^(cotton|cloth|rub|crawl|press|bed|man|her|kid|sim|my|meat|peel|rasp|gurgle|gush|part|shuts|gulp|gnash)/.test(id);
-        // Something that moves while it can be heard leaves one ring after the other on its way.
-        const at=c&&(voice||c.length>.7)?this.beats(id,c).map(t=>t/rate):end>.5?Array.from({length:Math.min(6,1+Math.floor(end/.42))},(_,i)=>i*.42):[0];
-        for(const t of at){
-            const p=place(t),far=Math.hypot(...p);
-            this.queue.push({t:now+delay+t,p,how:voice?2:soft?1:0,seed:(this.count=(this.count||0)+1)*1.618%17,life:voice?1.45:soft?1.55:1.30,
-                level:clamp(1.5*Math.pow(level/(.9+.42*far),.55),.10,1.15),reach:clamp(.34+.9*Math.sqrt(level)*(.7+.12*far),.32,1.15)});
-        }
-        while(this.queue.length>40)this.queue.shift();
+        const way=Array.isArray(path[0])?path:[[0,...path]],end=way.at(-1)[0];
+        for(let i=0;i<(end>.5?Math.min(6,1+Math.floor(end/.42)):1);i++)this.add(now+delay+i*.42,now+delay+i*.42,this.along(way,i*.42),.5*level,{zone:zoneOf(way[0].slice(1)),bend:.8},id,null);
     }
     at(now){
-        this.queue=this.queue.filter(e=>now-e.t<2.4);
-        return this.queue.filter(e=>now>=e.t).slice(-6).map(e=>({...e,at:vec(e.p[0],plate.eye[1]+e.p[1],-e.p[2]),age:Math.max(.005,now-e.t)}));
+        this.queue=this.queue.filter(e=>now-e.t<2.4&&!(e.by?.ends<e.w));
+        // There is room for six. If there are more, the faintest is left out.
+        const left=e=>e.level*(1-(now-e.t)/e.life);
+        return this.queue.filter(e=>now>=e.t&&now-e.t<e.life*1.5).sort((a,b)=>left(b)-left(a)).slice(0,6).sort((a,b)=>a.t-b.t).map(e=>({...e,at:vec(e.p[0],plate.eye[1]+e.p[1],-e.p[2]),age:Math.max(.005,now-e.t)}));
     }
     get sources(){return []} get visible(){return 0}
 }
@@ -5371,7 +5546,7 @@ class KeyRoom{
         if(!under)this.pocket.amount.value=0;
         if(title){c.clear();c.leaf=this.ajar||0}else this.move(s,d,o);
         this.lamps(s,title?0:now,dt||.016);
-        f.swing(c.leaf);this.leaf?.swing(c.leaf);f.change(c.leaf>.004?c.changes:['shut',...c.changes]);
+        f.swing(c.leaf);this.leaf?.swing(c.leaf);f.slide(c.slid,c.within?.6:0);f.change(c.leaf>.004?c.changes:['shut',...c.changes]);
         f.shine(c.beam);
         f.u.standing.value.set(...(c.behind?[c.behind[0]-.095,c.behind[0]+.085,c.behind[1]]:[9,9,0]));this.clock?.tell(clockText(s.minutes??357));
         const dark=rush&&!!c.view?.dark,cave=dark&&c.view.cave;f.room.visible=!dark;if(this.quilt)this.quilt.mesh.visible=!dark;if(this.clock)this.clock.mesh.visible=!dark;if(dark&&this.leaf)this.leaf.group.visible=false;this.ground.lay(dark&&!cave?c.ground:null);
@@ -5418,7 +5593,7 @@ class KeyRoom{
     // The page after a loss: whoever it was is still there.
     remain(s,d,o,since){
         const c=this.company,f=this.f,dt=this.last<0||since<this.last?0:Math.min(.1,since-this.last);this.last=since;this.calm=o.reduced;this.sunk=0;
-        c.after(since,o);this.lamps(s,score.clock+since,dt||.016);f.swing(c.leaf);this.leaf?.swing(c.leaf);f.change(c.leaf>.004?c.changes:['shut',...c.changes]);
+        c.after(since,o);this.lamps(s,score.clock+since,dt||.016);f.swing(c.leaf);this.leaf?.swing(c.leaf);f.slide(c.slid,c.within?.6:0);f.change(c.leaf>.004?c.changes:['shut',...c.changes]);
         f.room.visible=true;if(this.quilt)this.quilt.mesh.visible=true;if(this.clock)this.clock.mesh.visible=true;this.ground.lay(null);
         f.shine(null);const who=c.who;f.stand(who?who.shapes():[]);f.u.inGlass.value=who?{man:.10,her:.30,kid:.42,cold:.25,sister:.34,tall:.10}[who.name]??.3:1;this.yaw=this.pitch=0;this.zoom=1;f.aim(0,.0,.06,[0,-.01,0]);
         this.glow.lift=1;if(who)this.glow.at(who.eye.x,who.eye.z);this.glow.phone(c.light);this.glow.u.hem.value.set(...(c.hem||[0,0]),c.hem?1:0);this.clay.mesh.visible=!!who&&!who.kit;this.figures?.pose(who,dt);this.quilt?.press(c.marks,0,c.hood);f.shoot(dt||.016);
@@ -7094,7 +7269,7 @@ function otherCue(code,b,mark){
     const own=(kind,level,rate=1,wait=0,how)=>b.ctx&&b.grain(b.one(kind),b.skin,t+wait,level,rate*between_(.96,1.04),how);
     switch(code){
     // A fingertip on glass, under the quilt.
-    case 180:if(b.ctx)b.grain(b.one('tap'),b.spot([.03*sin(score.clock*7),-.10,.19],t,{low:5200}),t,.115,between_(.95,1.12));break;
+    case 180:if(b.ctx)b.grain(b.one('tap'),b.spot([.03*sin(score.clock*7),-.10,.19],t,{low:5200,mine:true}),t,.115,between_(.95,1.12));break;
     case 181:case 192:
         if(g.night>1){b.pulse(.7,.05);break}
         mark(g.night?'すぐそばで、布のこすれる音':'布のこすれる音が止まった',1.29);
@@ -7179,12 +7354,15 @@ class KeyPillow extends Pillow{
         if(down){g.setValueAtTime(level,t+Math.max(up,long-down));g.linearRampToValueAtTime(0,t+long)}
         this.track(src);if(to.done){to.count++;src.addEventListener('ended',to.done,{once:true})}
         src.start(t,Math.max(0,c.at+from),span);
-        return{src,gain,until:t+long,duration:long,line:name,at:t,rate};
+        const made={src,gain,until:t+long,duration:long,line:name,at:t,rate};
+        // Whoever draws what is heard is told of every recording that has a place, and which part of it is played.
+        if(to.way&&this.onHeard)this.onHeard(made,to,{name,c,from,level});
+        return made;
     }
-    hold(g,over=.02){if(!g||!this.ctx||g.until<=this.ctx.currentTime)return;const t=this.ctx.currentTime;g.gain.gain.cancelScheduledValues(t);g.gain.gain.setTargetAtTime(0,t,over);try{g.src.stop(t+over*7)}catch{}}
+    hold(g,over=.02){if(!g||!this.ctx||g.until<=this.ctx.currentTime)return;const t=g.ends=this.ctx.currentTime;g.gain.gain.cancelScheduledValues(t);g.gain.gain.setTargetAtTime(0,t,over);try{g.src.stop(t+over*7)}catch{}}
     playSample(id,level,path=null,delay=0,rate=1,wet=1,low=17000){
         const name=this.one(id),c=this.cutOf(name);
-        if(path&&this.onSource)this.onSource(id,path,delay,rate,c,level);
+        if(!this.ctx&&path&&this.onSource)this.onSource(id,path,delay,rate,null,level);
         if(!this.ctx||!c)return null;
         const a=this.ctx,at=a.currentTime+delay,said=id.startsWith('say-')||!!this.library[id];let to;
         if(path)to=this.spot(path,at,{low,wet,mild:said?.48:.8,said});
@@ -7194,7 +7372,7 @@ class KeyPillow extends Pillow{
     // One mouth: whoever begins a new line breaks off the old one.
     oneMouth(who,v,delay=0){
         if(!v)return 2.2;const t=this.ctx.currentTime,begins=t+delay,last=speaking[who];
-        if(last&&last!==v&&last.until>begins){last.gain.gain.cancelScheduledValues(Math.max(t,begins-.05));last.gain.gain.setTargetAtTime(0,Math.max(t,begins-.05),.018);try{last.src.stop(Math.max(t,begins-.05)+.13)}catch{}last.until=begins}
+        if(last&&last!==v&&last.until>begins){last.gain.gain.cancelScheduledValues(Math.max(t,begins-.05));last.gain.gain.setTargetAtTime(0,Math.max(t,begins-.05),.018);try{last.src.stop(Math.max(t,begins-.05)+.13)}catch{}last.until=begins;last.ends=begins-.04}
         speaking[who]=v;this.mouths.push(v);this.lastVoice=Math.max(this.lastVoice,v.until);return v.duration;
     }
     speak(id,where,delay=0,k=1){
@@ -7205,7 +7383,7 @@ class KeyPillow extends Pillow{
     // Out within a hundredth of a second, so that nothing clicks.
     stop(){
         if(!this.ctx)return;
-        const t=this.ctx.currentTime,m=this.master.gain;this.active=false;
+        const t=this.ctx.currentTime,m=this.master.gain;this.active=false;this.onStop?.();
         m.cancelScheduledValues(t);m.setValueAtTime(m.value,t);m.linearRampToValueAtTime(0,t+.012);m.setValueAtTime(0,t+.022);m.linearRampToValueAtTime(this.level,t+.030);
         for(const n of this.nodes)try{n.stop(t+.016)}catch{}
         this.nodes.clear();this.voice=null;this.testAt=-999;this.lastVoice=-10;for(const k in speaking)delete speaking[k];
@@ -7226,11 +7404,10 @@ class KeyPillow extends Pillow{
 // (art/sound/raid.py and bone.py), and put together anew every time. Dry, and from the place where it happens.
 // What it is that cracks: in a row, hard, not so hard, and how much of a dull joint there is under it.
 const crackOf={bone:['crick','snap','crack',.8],back:['vert','stack','vert',.8],hand:['pop','pop','pop',.28],ice:['ice','ice','ice',.6]};
-// hits: [seconds, how hard, how deep]. shown: closed eyes see where it was.
-KeyPillow.prototype.bones=function(place,hits,{level=1,low=11000,wet=.55,zone,shown=false,of='bone'}={}){
+// hits: [seconds, how hard, how deep].
+KeyPillow.prototype.bones=function(place,hits,{level=1,low=11000,wet=.55,zone,of='bone'}={}){
     if(!this.ctx||!hits.length)return;
     const t=this.ctx.currentTime,e=this.spot(place,t,{low,wet,zone}),k=level*(options.reduced?.7:1),[inRow,loud,soft,under]=crackOf[of];
-    if(shown&&this.onSource)this.onSource('leg',place,hits[0][0],1,null,.34);
     hits.forEach(([when,hard,deep=1],i)=>{
         // In a row there is no time for it to ring. Only the last one does.
         const at=t+when,q=k*hard,r=deep*between_(.95,1.06),row=(hits[i+1]?.[0]??9)-when<.17;
@@ -7351,7 +7528,7 @@ KeyPillow.prototype.ear=function(head){
 };
 // A place for one event, shared by all its grains: straight to the ear, off five walls, and
 // into the room. path: [x,y,d], or [[seconds,x,y,d],…] when it moves.
-KeyPillow.prototype.spot=function(path,at,{low=17000,wet=1,zone=null,mild=.8,to=null,said=false}={}){
+KeyPillow.prototype.spot=function(path,at,{low=17000,wet=1,zone=null,mild=.8,to=null,said=false,mine=false}={}){
     const a=this.ctx,points=typeof path[0]==='number'?[[0,...path]]:path,z=zone||zoneOf(points[0].slice(1)),bend=said||inRoom(z)?mild:1,nodes=[],add=n=>(nodes.push(n),n);
     const sum=add(a.createGain()),dull=add(a.createBiquadFilter()),direct=add(a.createGain()),send=add(a.createGain()),sides=[],bus=to||(z==='quilt'?said?this.wordsIn:this.inside:said?this.words:this.air);
     dull.type='lowpass';dull.Q.value=.3;sum.connect(dull);dull.connect(direct);
@@ -7378,7 +7555,7 @@ KeyPillow.prototype.spot=function(path,at,{low=17000,wet=1,zone=null,mild=.8,to=
         for(const [w,late,g] of sides){const e=echoOf(p,w);set(late,dt,Math.min(.058,e.late));set(g,dt,wet*w.back*Math.pow(levelAt(e.r),bend))}
         if(deep){set(deep.g,dt,1.5*q.close*v);if(deep.pan)set(deep.pan,dt,clamp(p[0]*7,-.95,.95))}
     }
-    const holder={in:sum,count:0,done:()=>{if(--holder.count>0)return;if(head)this.heads--;setTimeout(()=>{for(const n of nodes)n.disconnect()},240)}};
+    const holder={in:sum,way:mine||to&&to===this.room?null:points,since:at,zone:z,bend,count:0,done:()=>{if(--holder.count>0)return;if(head)this.heads--;setTimeout(()=>{for(const n of nodes)n.disconnect()},240)}};
     queueMicrotask(()=>{if(!holder.count){holder.count=1;holder.done()}});
     return holder;
 };
@@ -7392,12 +7569,13 @@ KeyPillow.prototype.keepOn=function(id,level,at,low=9000,offset=0,{rate=1,wet=1,
     if(wet){lp.connect(send);send.connect(beyond[z]?this.echo[z==='hall'?'hall':'entry']:this.echo.room)}
     this.track(src);const began=a.currentTime;src.start(began,Math.max(0,c.at+offset%c.length));
     const node={src,gain,level,until:Infinity,move:(p,k=1,slow=.06)=>{
+        node.place=p;node.much=k;this.onHeld?.(node);
         const t=a.currentTime,q=heardAt(p,{low,wet,zone:z}),v=k*level*Math.pow(q.level,bend);
         if(head){out.positionX.setTargetAtTime(p[0],t,slow);out.positionY.setTargetAtTime(p[1],t,slow);out.positionZ.setTargetAtTime(-p[2],t,slow)}else if(out?.pan)out.pan.setTargetAtTime(q.side*.86,t,slow);
         lp.frequency.setTargetAtTime(q.cut,t,slow);gain.gain.setTargetAtTime(v,t,slow);if(wet)send.gain.setTargetAtTime(k*level*q.wet,t,slow);
     },cut:(slow=.018)=>{const t=a.currentTime;for(const g of [gain.gain,send.gain]){g.cancelScheduledValues(t);g.setTargetAtTime(0,t,slow)}try{src.stop(t+slow*7+.02)}catch{}node.until=t;return(offset+(t-began)*src.playbackRate.value)%c.length}};
     src.addEventListener('ended',()=>{if(head)this.heads--;setTimeout(()=>{gain.disconnect();out?.disconnect();send.disconnect()},120)},{once:true});
-    node.move(at,1,.02);return node;
+    node.of={name:id,c,offset,rate,level,zone:z,bend};node.began=began;node.move(at,1,.02);return node;
 };
 // Turns a knob only when it has somewhere to go, so that a quiet minute costs nothing.
 KeyPillow.prototype.turn=function(name,param,value,slow=.06){
@@ -7450,7 +7628,6 @@ KeyPillow.prototype.tread=function(kind,{at,place,foot=1,strength=1,gap=.6,last=
     const put=(name,when,level,r=1,how)=>{const g=this.grain(name,e,when,level,r,how);if(g)parts.push(g)};
     // Something that has to end when the foot comes down.
     const until=(name,end,level,r)=>{const c=this.cutOf(name);if(!c)return;const whole=c.length/r,have=clamp(lead+end,.02,whole);put(name,t+end-have,level,r,{from:(whole-have)*r,up:whole>have+.004?.02:0})};
-    if(this.onSource)this.onSource('step0',place,t-a.currentTime,1,null,.4*s*k.level);
     if(k.cloth)until('cloth'+Math.floor(Math.random()*4),.05,k.cloth*s*fine,between_(1.45,1.9));
     if(k.brush&&Math.random()<.85)until(this.one('scuff'),.010,k.brush*s*fine*between_(.5,1.2),between_(.9,1.1));
     if(k.slide)until(this.one(k.slide),.006,.30*s*fine,between_(.9,1.05));
@@ -7536,7 +7713,7 @@ function crawling(b,say){
         if(n>climb.step){
             climb.at=now;climb.foot*=-1;
             if(b.ctx&&!breathless){
-                const e=b.spot([[0,x,y,d],[.5,x,y,d-.09]],t,how),loud=mix(.60,1.15,near)*between_(.9,1.1);if(b.onSource)b.onSource('cotton',[x,y,d],0,1,null,.26+.24*near);
+                const e=b.spot([[0,x,y,d],[.5,x,y,d-.09]],t,how),loud=mix(.60,1.15,near)*between_(.9,1.1);
                 b.grain('crawl',e,t,.66*loud,between_(.84,.96),{from:3*Math.random(),length:.44,up:.05,down:.20});b.strands('meat',[x,y,d-.05],[[.05,.36,1,between_(.74,.88)]],{level:.55+.55*near,zone:how.zone,low:how.low*1.5,wet:.3,from:.5*Math.random()});b.grain(b.one('press'),b.spot([x+.13*climb.foot,y,d-.11],t,how),t+.30,.36*loud,between_(.86,.98));
                 // Every pull costs it a joint.
                 if(Math.random()<.62)b.bones([x,y,d-.06],n%3?[[.22,.8,.90],[.33,.9,.80]]:[[.20,.7,1.0],[.29,.8,.88],[.35,.7,1.04],[.46,1,.78]],{level:.95+.60*near,zone:how.zone,low:how.low*1.9,wet:.3,of:'ice'});
@@ -7572,7 +7749,7 @@ function necks(b,say){
     // A little further, and it is one crack. All the way, and it is the whole neck.
     for(const [who,k] of all)if(k>0){
         // The child counts at the same time.
-        const at=c.mouth(),loud=k*(1+.85*ramp(1.6,3.0,Math.hypot(...at)))*(who[0]==='f'?2:1);b.bones(at,[[0,1,.90],[.15,.70,.98],[.228,.86,.84],[.297,.72,1.02],[.42,1,.78]].slice(0,k<.52?1:k<.7?3:5),{level:1.15*loud,low:17000,wet:.6});b.wring(at,k,{level:1.9*loud,wait:.03});if(b.onSource)b.onSource('leg',at,0,1,null,.3);
+        const at=c.mouth(),loud=k*(1+.85*ramp(1.6,3.0,Math.hypot(...at)))*(who[0]==='f'?2:1);b.bones(at,[[0,1,.90],[.15,.70,.98],[.228,.86,.84],[.297,.72,1.02],[.42,1,.78]].slice(0,k<.52?1:k<.7?3:5),{level:1.15*loud,low:17000,wet:.6});b.wring(at,k,{level:1.9*loud,wait:.03});
         if(!(score.clock>=necks.said&&score.clock-necks.said<4)){necks.said=score.clock;say('骨の鳴る音',1.4)}
     }
 }
@@ -7586,7 +7763,6 @@ function paws(b){
 // Several small things in one place: [when, kind, level, speed, how]. They stop when he does.
 KeyPillow.prototype.rummage=function(place,list,{low=12000,wet=1,busy=true}={}){
     if(!this.ctx)return;const t=this.ctx.currentTime,e=this.spot(place,t,{low,wet});
-    if(this.onSource)this.onSource('cotton',place,list[0][0],1,null,.2);
     if(busy)this.busyBeat=null;
     for(const [when,kind,level,rate=1,how] of list){const g=this.grain(this.one(kind),e,t+when,level*between_(.85,1.1),rate*between_(.96,1.04),how);if(g&&busy)this.busy.push(g)}
 };
@@ -7610,22 +7786,21 @@ KeyPillow.prototype.stopBusy=function(){for(const g of this.busy)this.hold(g,.02
 KeyPillow.prototype.sink=function(side,depth){
     if(!this.ctx)return;const t=this.ctx.currentTime,down=depth>.4;if(t-this.sunkAt<1.1)return;this.sunkAt=t;
     const e=this.spot([side*.44,-.34,.60],t,{low:down?2300:3000,wet:.6}),near=this.spot([side*.16,-.12,.34],t,{low:900,wet:.2});
-    if(this.onSource)this.onSource('wood1',[side*.44,-.34,.60],0,1,null,.3*depth);
     this.grain(this.one(down?'bedIn':'bedOut'),e,t,.95*(down?depth:.8),between_(.95,1.03));this.grain(this.one(down?'bedIn':'bedOut'),near,t+.006,.55*(down?depth:.6),.93);
     this.grain(this.one('cloth'),e,t+.05,.12,1);if(down)this.note(52,38,.10*depth,.50,side*.4,.015,.03,'sine',0);
 };
 // A hand on the quilt, and fingers that move along it.
 KeyPillow.prototype.handOnQuilt=function(place,pressure=.6,wait=0){
-    if(!this.ctx)return;const t=this.ctx.currentTime+wait,e=this.spot(place,t,{zone:'quilt',low:3200});if(this.onSource)this.onSource('cotton',place,wait,1,null,.2);
+    if(!this.ctx)return;const t=this.ctx.currentTime+wait,e=this.spot(place,t,{zone:'quilt',low:3200});
     this.grain(this.one('press'),e,t,.85*pressure,between_(.94,1.06));this.grain(this.one('cloth'),e,t+.06,.20*pressure,1.1);
 };
 KeyPillow.prototype.fingersAlong=function(path,level=.4,wait=0){
-    if(!this.ctx)return;const t=this.ctx.currentTime+wait,long=path.at(-1)[0],e=this.spot(path,t,{zone:'quilt',low:4200});if(this.onSource)this.onSource('cotton',path,wait,1,null,.2);
+    if(!this.ctx)return;const t=this.ctx.currentTime+wait,long=path.at(-1)[0],e=this.spot(path,t,{zone:'quilt',low:4200});
     this.grain('rub',e,t,level,between_(.75,.9),{from:between_(0,1.5),length:long*.85,up:.12,down:.25});
 };
 // A sliding door or a drawer: wood along wood, and the end of its way.
 KeyPillow.prototype.slideDoor=function(path,level=1,rate=1,slam=false){
-    if(!this.ctx)return;const t=this.ctx.currentTime,long=path.at(-1)[0],e=this.spot(path,t,{low:5200,wet:1.1});if(this.onSource)this.onSource('wood1',path,0,1,null,.3*level);
+    if(!this.ctx)return;const t=this.ctx.currentTime,long=path.at(-1)[0],e=this.spot(path,t,{low:5200,wet:1.1});
     this.grain('rail',e,t,1.25*level,rate,{from:Math.random(),length:long*rate,up:.09,down:slam?.02:.16});this.grain(this.one('stopper'),e,t+.01,.22*level,1.3);
     this.grain(this.one(slam?'knock':'stopper'),e,t+long-.02,(slam?.85:.42)*level,slam?.84:1.05);
 };
@@ -8829,7 +9004,7 @@ function controls(){
 // Right before a face comes down beside it, everything else in the room stops.
 KeyPillow.prototype.atEar=function(id,level,side,{wait=0,rate=1,low=12500,from=null,slide=.8,cut=0,fade=.05,row=null,both=0}={}){
     const a=this.ctx,name=this.one(id),c=this.cutOf(name),bus=id.startsWith('say-')||this.library[id]?this.words:this.air,k=level*(options.reduced?1:1.62),by=[side*.105,.006,-.012];
-    if(this.onSource)this.onSource(id,by,wait,rate,c,level);
+    if(!a&&this.onSource)this.onSource(id,by,wait,rate,null,level);
     if(!a||!c)return null;
     const t=a.currentTime+wait,nodes=[],add=n=>(nodes.push(n),n),filter=(type,hz,q)=>{const f=add(a.createBiquadFilter());f.type=type;f.frequency.value=hz;f.Q.value=q;return f};
     // This close, the other ear gets next to nothing of it, not even the low
@@ -8842,7 +9017,7 @@ KeyPillow.prototype.atEar=function(id,level,side,{wait=0,rate=1,low=12500,from=n
     sum.gain.setValueAtTime(from?k*.35:k,t);if(from)sum.gain.linearRampToValueAtTime(k,t+slide);
     if(head)for(const [dt,p] of from?[[0,from],[slide,by]]:[[0,by]])for(const [axis,v] of [['positionX',p[0]],['positionY',p[1]],['positionZ',-p[2]]])dt?ear[axis].linearRampToValueAtTime(v,t+dt):ear[axis].setValueAtTime(v,t);
     // row: whatever else comes out of the same place, [seconds, level, speed, kind].
-    const to={in:sum,count:0,done:()=>{if(--to.count>0)return;if(head)this.heads--;setTimeout(()=>{for(const n of nodes)n.disconnect()},120)}};
+    const to={in:sum,way:from?[[0,...from],[slide,...by]]:[[0,...by]],since:t,zone:'room',ear:k,count:0,done:()=>{if(--to.count>0)return;if(head)this.heads--;setTimeout(()=>{for(const n of nodes)n.disconnect()},120)}};
     for(const [when,much,r,kind] of row||[])this.grain(this.one(kind||id),to,t+when,much,r);
     return this.grain(name,to,t,1,rate,cut?{length:cut,down:fade}:undefined);
 };
@@ -9206,18 +9381,18 @@ function setsOut(b){
     const g=attention,who=g.night,a=b.ctx,r=stage.company.setOut();if(!a||options.reduced)return;
     // A moment counted from being found, on the clock of the sound card.
     const now=a.currentTime,T=now+Math.max(0,g.leave-gameState.at-g.hush-heldBack(a)),at=q=>Math.max(now+.002,T+q-g.leave),x=g.flank;
-    // when, what, how loud, where, speed, how. seen: how strong it shows behind closed eyes.
+    // when, what, how loud, where, speed, how.
     const put=(q,kind,level,place,rate=1,how={})=>{
-        const t=at(q);if(how.seen&&b.onSource)b.onSource(kind,typeof place[0]==='number'?place:place[0].slice(1),t-now,1,null,how.seen);
+        const t=at(q);
         return b.grain(b.one(kind),b.spot(place,t,{wet:how.wet??.6,low:how.low}),t,level,rate*between_(.97,1.03),how);
     };
     b.open(Math.max(0,T-now-.05));
     if(who===0){
         // Her eyes are shut. He comes round the bed, to her head, and stops.
-        if(!r.seen&&visit.beat<16||visit.beat>12&&visit.beat<16){put(g.leave+.03,'latchOut',.8,doorway,1,{seen:.3});put(g.leave+.08,'hinge',.55,doorway,1.8,{from:.1,length:.34,down:.1});put(g.leave+.40,'stopper',1.4,doorway,.9)}
+        if(!r.seen&&visit.beat<16||visit.beat>12&&visit.beat<16){put(g.leave+.03,'latchOut',.8,doorway,1,{});put(g.leave+.08,'hinge',.55,doorway,1.8,{from:.1,length:.34,down:.1});put(g.leave+.40,'stopper',1.4,doorway,.9)}
         const way=round([r.p.x,r.p.z],[x*1.02,-.14]).map(p=>[p[0],-p[1]]);let far=0;way.forEach((p,i)=>{if(i)far+=Math.hypot(p[0]-way[i-1][0],p[1]-way[i-1][1])});
-        if(visit.beat===11)put(g.leave+.10,'bedOut',1.0,[.6,-.35,1.3],1.05,{seen:.3});
-        if(far<.7){put(g.leave+.10,'cloth',.55,[x*.9,.2,.5],1.2,{seen:.2});b.tread('man',{at:at(g.stops-.03),place:[x*.98,-.84,.16],foot:x,strength:1.25,gap:.4,last:true,lead:.12})}
+        if(visit.beat===11)put(g.leave+.10,'bedOut',1.0,[.6,-.35,1.3],1.05,{});
+        if(far<.7){put(g.leave+.10,'cloth',.55,[x*.9,.2,.5],1.2,{});b.tread('man',{at:at(g.stops-.03),place:[x*.98,-.84,.16],foot:x,strength:1.25,gap:.4,last:true,lead:.12})}
         else{
             const plan=planWalk({path:way,speed:2.2,stride:.60,side:x,ease:.12,width:.09,seed:1+Math.floor(g.whim*9999)}),l=plan.steps,k=(g.stops-g.leave-.16)/l.at(-1).t;
             l.forEach((s,i)=>{const gap=((l[i+1]||{t:s.t+.5}).t-s.t)*k;b.tread(s.last?'man':'raid',{at:at(g.leave+.16+s.t*k),place:[s.x,-.84,s.y],foot:s.foot,strength:s.last?1.45:.50+.34*(i+1)/l.length,gap,last:s.last,lead:Math.min(.2,gap*.5)})});
@@ -9259,8 +9434,8 @@ function setsOut(b){
     }else{
         // Her slippers to the door, the door, and away down the corridor. Then her eyes are closed, and the bed gives.
         const D=g.empty-g.leave-.22,closed=shutsEyes(g)+.40,liesDown=()=>{
-            put(closed+.05,'bedIn',.52,[x*.42,-.24,.30],.92,{low:5200,seen:.45,length:.62,down:.25});put(closed+.12,'cloth',.40,[x*.34,-.06,.25],.8,{seen:.25,length:.50,down:.2});
-            put(closed+.40,'simOut',.24,[x*.20,-.02,.10],.9,{seen:.22,length:.9*(g.hush-.42-closed-.40),down:.12});
+            put(closed+.05,'bedIn',.52,[x*.42,-.24,.30],.92,{low:5200,length:.62,down:.25});put(closed+.12,'cloth',.40,[x*.34,-.06,.25],.8,{length:.50,down:.2});
+            put(closed+.40,'simOut',.24,[x*.20,-.02,.10],.9,{length:.9*(g.hush-.42-closed-.40),down:.12});
         };
         if(r.low){
             // On the floor, and still. Nobody has gone anywhere.
@@ -9272,7 +9447,7 @@ function setsOut(b){
         if(visit.beat===14){put(g.leave+.02,'cloth',1.1,[[0,-.13,-.06,.40],[.38,.10,-.10,1.70]],1.35,{from:.1,length:.50,up:.03,down:.12});put(g.leave+.30,'bedOut',.9,[.27,-.3,1.8],1.05)}
         if(visit.place>2.5)put(g.leave+.05,'bedOut',.9,[.55,-.3,.8],1.05);
         for(const f of r.walk.falls)if(f.t<D)b.tread('sister',{at:at(g.leave+f.t),place:placeOf(f.p),foot:f.side,strength:.85,gap:.40,lead:.25});
-        put(g.empty-.36,'hinge',.34,doorway,1.2,{from:.4,length:.42,up:.08,down:.1});put(g.empty-.05,'latchIn',1,[1.32,-.02,3.54],.97,{seen:.35});
+        put(g.empty-.36,'hinge',.34,doorway,1.2,{from:.4,length:.42,up:.08,down:.1});put(g.empty-.05,'latchIn',1,[1.32,-.02,3.54],.97,{});
         const away=planWalk({path:[...hallRoute].reverse().slice(1,5).map(p=>[p[0],p[2]]),speed:.95,stride:.46,ease:.05,seed:1+Math.floor(g.whim*9999)});
         b.walk({...away,steps:away.steps.filter(s=>s.t<closed-g.empty-.35)},'sister',{wait:Math.max(0,at(g.empty+.12)-now),level:1.6});
         easesOff(b,at(g.empty+.20),at(closed-.05));liesDown();
@@ -9533,7 +9708,7 @@ function manCue(e,b,mark,part,here){
     case 430:{const at=stage.company.tin?.at,p=at?[at.x,-.82,-at.z]:[here[0]*.8,-.82,here[2]*.8];part('clatter',1.5,p,0,.96);part('knock',.75,p,.01,1.25,5200);b.rummage(p,[[.17,'cap',.55,1.1],[.24,'stopper',.36,1.4]],{busy:false});break}
     case 431:b.rummage([1.98,.55,2.08],[[0,'hanger',.85,1],[.04,'cloth',.60,.8],[.30,'cloth',.42,.95],[.62,'hanger',.34,1.06]],{low:9000,busy:false});break;
     // Her eyes are shut again, and it goes on without being seen.
-    case 433:b.bones(here,[[1.5,.8,.86],[1.72,.5,1.0],[2.5,1,.78],[2.62,.7,.92]],{level:.75,low:9000,wet:.8,shown:true});break;
+    case 433:b.bones(here,[[1.5,.8,.86],[1.72,.5,1.0],[2.5,1,.78],[2.62,.7,.92]],{level:.75,low:9000,wet:.8});break;
     case 432:b.rummage([.30,-.20,3.44],[[0,'stopper',.80,.86],[.06,'cloth',.42,.9],[.34,'stopper',.40,1.1]],{low:7000,busy:false});break;
     case 422:b.walk(planWalk({path:[...hallRoute].reverse().slice(1,5).map(p=>[p[0],p[2]]),speed:.84,stride:.46,ease:.35,seed:1+Math.floor(1e4*Math.random())}),'man',{wait:.30,level:1.7});break;
     }
@@ -11978,7 +12153,7 @@ class CatNight {
         const rustle=(at,id,level,x,rate,span,low=3900,depth=0)=>{
             if(!crosses(at))return;
             const spot=depth?[x*bedUnit,-.10,depth*bedUnit]:[x,-.12,.26];
-            if(mode==='play')stage.lines.stamp(gameState.elapsed,id,spot,0,rate,null,level);
+            if(!a&&mode==='play')stage.lines.stamp(gameState.elapsed,id,spot,0,rate,null,level);
             if(a)b.grain(id,b.spot(spot,a.currentTime,{wet:.19,low}),a.currentTime,level,rate,{up:.024,down:.083,length:span});
         };
         // No paws, purring or voice to identify her in the dark. Alternating
@@ -13038,7 +13213,12 @@ function render(t){
         // Hair is thinner than a pixel. Without several samples it falls apart into
         // dots, on a phone just as on a PC. Slow devices step down while playing.
         stage.target.samples=4;
-        sound.onSource=(id,...how)=>{const s=gameState;if(mode==='play'||mode==='rush')stage.lines.stamp(s.elapsed+(mode==='rush'?attention.hush+Math.min(0,s.at):0),id,...how)};
+        // Rings are drawn when the sound comes out, not when it is sent on its way: earphones without a wire take their time.
+        const clock_=()=>gameState.elapsed+(mode==='rush'?attention.hush+Math.min(0,gameState.at):0),lag=a=>clamp((a.outputLatency||0)+(a.baseLatency||0),0,.3),hears=()=>mode==='play'||mode==='rush';
+        sound.onSource=(id,...how)=>{if(hears())stage.lines.stamp(clock_(),id,...how)};
+        sound.onHeard=(by,to,how)=>{if(hears())stage.lines.hear(clock_()+lag(sound.ctx),sound.ctx.currentTime,by,to,how)};
+        sound.onHeld=node=>{if(hears()&&/^(hinge|tune)$/.test(node.of?.name))stage.lines.held(clock_()+lag(sound.ctx),sound.ctx.currentTime,node)};
+        sound.onStop=()=>stage.lines.stop(clock_());
         checkTalk();
         await stage.prepare();
         bind();configure();stage.resize();
